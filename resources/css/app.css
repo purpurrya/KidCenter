@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #ff6b3d;
+    --color-brand-dark: #e2542a;
+    --color-accent: #3db5ff;
+    --color-ink: #1f2430;
+    --color-muted: #6b7280;
+    --color-surface: #fff8f2;
+
+    --radius-card: 1.25rem;
+}
+
+@layer base {
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-outline {
+    @apply btn border-2 border-brand text-brand hover:bg-brand hover:text-white;
+}
+
+@utility container-site {
+    @apply mx-auto w-full max-w-6xl px-4;
+}
+
+@utility prose-site {
+    @apply space-y-4 leading-relaxed;
+
+    & h2 {
+        @apply mt-8 text-2xl font-bold;
+    }
+    & h3 {
+        @apply mt-6 text-xl font-bold;
+    }
+    & ul {
+        @apply list-disc space-y-1 pl-6;
+    }
+    & ol {
+        @apply list-decimal space-y-1 pl-6;
+    }
+    & a {
+        @apply text-brand underline;
+    }
+}

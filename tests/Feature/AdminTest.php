@@ -1,0 +1,117 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Enums\PageKey;
+use App\Filament\Pages\SiteSettings;
+use App\Filament\Resources\Pages\Pages\CreatePage;
+use App\Filament\Resources\Pages\Pages\ListPages;
+use App\Models\Page;
+use App\Models\SiteSetting;
+use App\Models\User;
+use Database\Seeders\DemoSeeder;
+use Filament\Actions\Testing\TestAction;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
+
+class AdminTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DemoSeeder::class);
+        $this->actingAs(User::factory()->create());
+    }
+
+    public static function screens(): array
+    {
+        return [
+            ['/admin'],
+            ['/admin/pages'],
+            ['/admin/pages/create'],
+            ['/admin/zones'],
+            ['/admin/party-offers'],
+            ['/admin/albums'],
+            ['/admin/faqs'],
+            ['/admin/legal-documents'],
+            ['/admin/menu-items'],
+            ['/admin/menu-categories'],
+            ['/admin/users'],
+            ['/admin/site-settings'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('screens')]
+    public function screen_opens(string $url): void
+    {
+        $this->get($url)->assertOk();
+    }
+
+    #[Test]
+    public function guest_is_redirected_to_login(): void
+    {
+        auth()->logout();
+
+        $this->get('/admin/pages')->assertRedirect('/admin/login');
+    }
+
+    #[Test]
+    public function page_cannot_take_section_address(): void
+    {
+        Livewire::test(CreatePage::class)
+            ->fillForm(['title' => 'Кафе', 'slug' => 'cafe'])
+            ->call('create')
+            ->assertHasFormErrors(['slug' => 'not_in']);
+    }
+
+    #[Test]
+    public function custom_page_is_created(): void
+    {
+        Livewire::test(CreatePage::class)
+            ->fillForm(['title' => 'Аренда зала', 'slug' => 'arenda', 'body' => '<p>Текст</p>'])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $this->get('/arenda')->assertOk();
+    }
+
+    #[Test]
+    public function section_page_cannot_be_deleted(): void
+    {
+        $section = Page::forKey(PageKey::Cafe);
+        $custom = Page::query()->where('slug', 'safety')->first();
+
+        Livewire::test(ListPages::class)
+            ->assertActionHidden(TestAction::make('delete')->table($section))
+            ->assertActionVisible(TestAction::make('delete')->table($custom));
+    }
+
+    #[Test]
+    public function settings_are_saved_without_empty_rows(): void
+    {
+        Livewire::test(SiteSettings::class)
+            ->fillForm([
+                'site_name' => 'Новое имя',
+                'lime_account_url' => 'https://lime.example/account',
+                'phones' => [['number' => '+7 423 111-11-11', 'label' => null]],
+                'messengers' => [['type' => 'telegram', 'value' => '@new']],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $settings = SiteSetting::current();
+        $this->assertSame('Новое имя', $settings->site_name);
+        $this->assertSame('https://lime.example/account', $settings->lime_account_url);
+        $this->assertCount(1, $settings->phones);
+        $this->assertSame([['type' => 'telegram', 'value' => '@new']], $settings->messengers);
+    }
+}

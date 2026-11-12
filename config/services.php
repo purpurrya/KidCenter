@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+
+    'iiko' => [
+        'url' => env('IIKO_API_URL', 'https://api-ru.iiko.services'),
+        'api_login' => env('IIKO_API_LOGIN', ''),
+        'organization_id' => env('IIKO_ORGANIZATION_ID', ''),
+        'sync_minutes' => (int) env('IIKO_SYNC_MINUTES', 15),
+    ],
+
+    'redsms' => [
+        'url' => env('REDSMS_API_URL', 'https://cp.redsms.ru/api'),
+        'login' => env('REDSMS_LOGIN', ''),
+        'api_key' => env('REDSMS_API_KEY', ''),
+        'sender' => env('REDSMS_SENDER', ''),
+        'route' => env('REDSMS_ROUTE', 'sms'),
+    ],
+
+    'max' => [
+        'url' => env('MAX_API_URL', 'https://platform-api.max.ru'),
+        'token' => env('MAX_BOT_TOKEN', ''),
+        'chat_id' => env('MAX_CHAT_ID', ''),
+    ],
+
+];

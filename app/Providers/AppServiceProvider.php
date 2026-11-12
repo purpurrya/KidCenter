@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\Integrations\Iiko\IikoClient;
+use App\Integrations\Max\MaxClient;
+use App\Integrations\RedSms\RedSmsClient;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->singleton(IikoClient::class, fn () => new IikoClient(
+            baseUrl: config('services.iiko.url'),
+            apiLogin: (string) config('services.iiko.api_login'),
+            organizationId: (string) config('services.iiko.organization_id'),
+        ));
+
+        $this->app->singleton(RedSmsClient::class, fn () => new RedSmsClient(
+            baseUrl: config('services.redsms.url'),
+            login: (string) config('services.redsms.login'),
+            apiKey: (string) config('services.redsms.api_key'),
+            sender: (string) config('services.redsms.sender'),
+            route: (string) config('services.redsms.route'),
+        ));
+
+        $this->app->singleton(MaxClient::class, fn () => new MaxClient(
+            baseUrl: config('services.max.url'),
+            token: (string) config('services.max.token'),
+            chatId: (string) config('services.max.chat_id'),
+        ));
+    }
+
+    public function boot(): void
+    {
+        Model::shouldBeStrict(! $this->app->isProduction());
+
+        JsonResource::withoutWrapping();
+    }
+}

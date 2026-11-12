@@ -1,0 +1,55 @@
+x-app: &app
+  build:
+    context: .
+    target: app
+  env_file: .env
+  environment:
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    INERTIA_SSR_URL: http://ssr:13714
+  volumes:
+    - storage:/app/storage/app
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *app
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    command: >
+      sh -c "php artisan migrate --force
+      && php artisan db:seed --force
+      && php artisan storage:link --force
+      && php artisan optimize
+      && php artisan octane:frankenphp --host=0.0.0.0 --port=8000"
+
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+
+  ssr:
+    build:
+      context: .
+      target: ssr
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-kidscenter}
+      POSTGRES_USER: ${DB_USERNAME:-kidscenter}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?задайте DB_PASSWORD в .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  storage:
