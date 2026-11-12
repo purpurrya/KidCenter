@@ -8,6 +8,8 @@ use App\Integrations\Max\MaxClient;
 use App\Integrations\Max\MaxException;
 use App\Integrations\RedSms\RedSmsClient;
 use App\Integrations\RedSms\RedSmsException;
+use App\Integrations\YooKassa\YooKassaClient;
+use App\Integrations\YooKassa\YooKassaException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -26,7 +28,7 @@ Artisan::command('cafe:sync', function (IikoClient $iiko, SyncCafeMenu $sync) {
     return Command::SUCCESS;
 })->purpose('Загрузить цены и стоп-лист кафе из iiko');
 
-Artisan::command('integrations:check', function (RedSmsClient $redSms, MaxClient $max) {
+Artisan::command('integrations:check', function (RedSmsClient $redSms, MaxClient $max, YooKassaClient $yooKassa) {
     $failed = false;
 
     try {
@@ -48,8 +50,16 @@ Artisan::command('integrations:check', function (RedSmsClient $redSms, MaxClient
         $failed = true;
     }
 
+    try {
+        $shop = $yooKassa->me();
+        $this->info("ЮKassa: магазин {$shop['account_id']}".($shop['test'] ? ', тестовый' : ''));
+    } catch (YooKassaException $e) {
+        $this->error($e->getMessage());
+        $failed = true;
+    }
+
     return $failed ? Command::FAILURE : Command::SUCCESS;
-})->purpose('Проверить ключи Red SMS и Max');
+})->purpose('Проверить ключи Red SMS, Max и ЮKassa');
 
 Artisan::command('max:chats', function (MaxClient $max) {
     $chats = $max->recentChats();

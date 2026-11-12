@@ -16,5 +16,11 @@ export default defineConfigWithVueTs(
             '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
         },
     },
+    {
+        files: ['resources/js/site/**/*.vue'],
+        rules: {
+            'vue/block-lang': 'off',
+        },
+    },
     prettier,
 );

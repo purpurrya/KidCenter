@@ -1,0 +1,292 @@
+.button,
+.icon-button,
+.site-header__phone,
+.round-arrow,
+.faq-item,
+.faq-item__toggle,
+.mobile-menu__panel a {
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease,
+        opacity 160ms ease;
+}
+.button:disabled {
+    background: #d5c9b4;
+    color: #70685c;
+    box-shadow: none;
+}
+.button:disabled,
+[aria-disabled='true'] {
+    cursor: not-allowed;
+}
+.button:not(:disabled):active,
+.icon-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+.site-header__logo {
+    transition: opacity 160ms ease;
+}
+.site-header__nav a,
+.site-footer__nav a {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 5px;
+    transition:
+        color 160ms ease,
+        text-decoration-color 160ms ease;
+}
+.site-header__nav a:active,
+.site-footer__nav a:active {
+    color: var(--red);
+}
+.ticket__action {
+    width: 100%;
+    min-height: 52px;
+}
+.ticket__action:active .round-arrow {
+    transform: scale(0.94);
+}
+.ticket__action:focus-visible .round-arrow {
+    background: var(--ink);
+    color: var(--cream);
+}
+.faq-item[open] {
+    background: #fffdf8;
+    box-shadow: none;
+}
+.faq-item[open] .faq-item__toggle {
+    background: var(--ink);
+}
+.faq-item[open] .faq-item__toggle::before {
+    background: var(--cream);
+}
+.faq-item summary:active .faq-item__toggle {
+    transform: scale(0.9);
+}
+.faq-item[open] .faq-item__answer {
+    animation: answer-in 180ms ease-out;
+}
+.faq-item summary:focus-visible {
+    outline-offset: -3px;
+}
+.mobile-menu[open] > summary {
+    background: var(--ink);
+    position: relative;
+}
+.mobile-menu[open] > summary svg {
+    opacity: 0;
+}
+.mobile-menu[open] > summary::before,
+.mobile-menu[open] > summary::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 1.5px;
+    background: var(--cream);
+    transform: rotate(45deg);
+}
+.mobile-menu[open] > summary::after {
+    transform: rotate(-45deg);
+}
+.mobile-menu[open] .mobile-menu__panel {
+    animation: answer-in 160ms ease-out;
+}
+.mobile-menu__panel a {
+    padding-inline: 12px;
+}
+@keyframes answer-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (hover: hover) {
+    .button:not(:disabled):hover {
+        background: #a92e3c;
+        box-shadow: 0 4px 0 #25222018;
+        transform: translateY(-2px);
+    }
+    .button--gold:not(:disabled):hover {
+        background: #d99b12;
+    }
+    .button:not(:disabled):hover:active {
+        transform: translateY(1px);
+        box-shadow: none;
+    }
+    .icon-button:hover {
+        background: #a92e3c;
+    }
+    .site-header__phone:hover {
+        color: var(--red);
+    }
+    .site-header__logo:hover {
+        opacity: 0.78;
+    }
+    .site-header__nav a:hover {
+        color: var(--red);
+        text-decoration-color: currentColor;
+    }
+    .site-footer__nav a:hover {
+        color: var(--gold);
+        text-decoration-color: currentColor;
+    }
+    .mobile-menu__panel a:hover {
+        background: #40c3ba20;
+    }
+    .ticket__action:hover .round-arrow {
+        background: var(--ink);
+        color: var(--cream);
+        transform: translateX(3px);
+    }
+    .faq-item:hover {
+        background: #fffdf8;
+        box-shadow: none;
+    }
+    .faq-item summary:hover .faq-item__toggle {
+        background: var(--ink);
+    }
+    .faq-item summary:hover .faq-item__toggle::before,
+    .faq-item summary:hover .faq-item__toggle::after {
+        background: var(--cream);
+    }
+}
+@media (max-width: 767px) {
+    .site-header__phone {
+        padding: 0;
+        width: 48px;
+        height: 48px;
+    }
+    .site-header__phone:hover,
+    .site-header__phone:focus-visible {
+        background: #fff8eb;
+    }
+}
+.faq-item__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+}
+.faq-item__toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+.faq-item__toggle::before,
+.faq-item__toggle::after {
+    content: none;
+}
+.faq-item__toggle .faq-item__minus,
+.faq-item[open] .faq-item__plus {
+    display: none;
+}
+.faq-item[open] .faq-item__minus {
+    display: block;
+}
+.faq-item[open] .faq-item__toggle {
+    color: var(--cream);
+}
+.direction-card {
+    --card-accent: var(--red);
+}
+.direction-card__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0;
+}
+.direction-card__media img {
+    transition: transform 350ms cubic-bezier(0.2, 0.6, 0.3, 1);
+    border-radius: 0;
+}
+.direction-card h3 {
+    transition: color 200ms ease;
+}
+@media (hover: hover) {
+    .faq-item summary:hover .faq-item__toggle {
+        color: var(--cream);
+    }
+    .direction-card:hover .direction-card__media img {
+        transform: scale(1.055);
+    }
+    .direction-card:hover h3 {
+        color: var(--card-accent);
+    }
+}
+@media (max-width: 767px) {
+    .mobile-menu__panel button {
+        opacity: 1;
+        background: var(--red);
+        color: var(--cream);
+        padding: 16px 12px;
+        margin-top: 12px;
+    }
+}
+.site-header__address {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition:
+        color 160ms ease,
+        text-decoration-color 160ms ease;
+}
+.site-footer__legal button {
+    font: inherit;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+.site-footer__legal a,
+.site-footer__legal button {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition:
+        color 160ms ease,
+        text-decoration-color 160ms ease;
+}
+.social-icon {
+    padding: 0;
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease;
+}
+.social-icon img {
+    transition: filter 160ms ease;
+}
+.social-icon:active {
+    transform: scale(0.94);
+}
+@media (hover: hover) {
+    .site-header__address:hover {
+        color: var(--red);
+        text-decoration-color: currentColor;
+    }
+    .site-footer__legal a:hover,
+    .site-footer__legal button:hover {
+        color: var(--gold);
+        text-decoration-color: currentColor;
+    }
+    .social-icon:hover {
+        background: var(--gold);
+    }
+    .social-icon:hover img {
+        filter: brightness(0.15);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0s !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}

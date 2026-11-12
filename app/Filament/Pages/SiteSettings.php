@@ -54,14 +54,19 @@ class SiteSettings extends Page
                     ->columns(2)
                     ->schema([
                         TextInput::make('site_name')->label('Название')->required(),
-                        TextInput::make('tagline')->label('Подзаголовок'),
+                        Grid::make(2)->schema([
+                            TextInput::make('working_days')->label('Дни работы')->placeholder('Ежедневно'),
+                            TextInput::make('working_hours')->label('Часы')->placeholder('10:00–22:00'),
+                        ]),
                         TextInput::make('lime_account_url')
-                            ->label('Ссылка на личный кабинет в Lime')
+                            ->label('Личный кабинет в Lime')
                             ->url()
-                            ->helperText('Без ссылки кнопки не будет')
-                            ->columnSpanFull(),
-                        Textarea::make('working_hours')->label('Режим работы')->rows(3),
-                        Textarea::make('legal_info')->label('Реквизиты для подвала')->rows(3),
+                            ->helperText('Без ссылки кнопки не будет'),
+                        TextInput::make('lime_booking_url')
+                            ->label('Бронирование в Lime')
+                            ->url()
+                            ->helperText('Для билетов и услуг без своей ссылки'),
+                        Textarea::make('legal_info')->label('Реквизиты для подвала')->rows(3)->columnSpanFull(),
                     ]),
                 Section::make('Контакты')
                     ->columns(2)
@@ -91,7 +96,9 @@ class SiteSettings extends Page
                 Section::make('Как добраться')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('address')->label('Адрес')->columnSpanFull(),
+                        TextInput::make('address')->label('Адрес')->placeholder('Владивосток, Полетаева, 6Д')->columnSpanFull(),
+                        TextInput::make('venue_name')->label('Здание')->placeholder('ТРК «Седанка Сити»'),
+                        TextInput::make('floor')->label('Этаж')->placeholder('4 этаж'),
                         Grid::make(3)
                             ->columnSpanFull()
                             ->schema([
@@ -101,6 +108,7 @@ class SiteSettings extends Page
                             ]),
                         Textarea::make('parking_info')->label('Парковка')->rows(3),
                         Textarea::make('transport_info')->label('Общественный транспорт')->rows(3),
+                        Textarea::make('entrance_info')->label('Как пройти внутри')->rows(3),
                     ]),
                 Section::make('SEO по умолчанию')
                     ->collapsed()

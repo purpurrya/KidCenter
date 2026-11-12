@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\PageKey;
+use App\Enums\ServiceType;
 use App\Filament\Pages\SiteSettings;
 use App\Filament\Resources\Pages\Pages\CreatePage;
 use App\Filament\Resources\Pages\Pages\ListPages;
+use App\Filament\Resources\Services\Pages\CreateService;
 use App\Models\Page;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -37,8 +40,10 @@ class AdminTest extends TestCase
             ['/admin'],
             ['/admin/pages'],
             ['/admin/pages/create'],
-            ['/admin/zones'],
-            ['/admin/party-offers'],
+            ['/admin/tickets'],
+            ['/admin/services'],
+            ['/admin/services/create'],
+            ['/admin/attractions'],
             ['/admin/albums'],
             ['/admin/faqs'],
             ['/admin/legal-documents'],
@@ -93,6 +98,27 @@ class AdminTest extends TestCase
         Livewire::test(ListPages::class)
             ->assertActionHidden(TestAction::make('delete')->table($section))
             ->assertActionVisible(TestAction::make('delete')->table($custom));
+    }
+
+    #[Test]
+    public function quest_created_in_admin_appears_on_site(): void
+    {
+        Livewire::test(CreateService::class)
+            ->fillForm([
+                'type' => ServiceType::Quest->value,
+                'title' => 'Подводная лодка',
+                'price' => 5000,
+                'price_unit' => 'за команду',
+                'age' => '7–11 лет',
+                'activities' => ['Найти перископ'],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $this->get('/quests')->assertInertia(fn (Assert $page) => $page
+            ->where('services.3.title', 'Подводная лодка')
+            ->where('services.3.activities', ['Найти перископ'])
+        );
     }
 
     #[Test]

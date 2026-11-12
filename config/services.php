@@ -25,4 +25,10 @@ return [
         'chat_id' => env('MAX_CHAT_ID', ''),
     ],
 
+    'yookassa' => [
+        'url' => env('YOOKASSA_API_URL', 'https://api.yookassa.ru/v3'),
+        'shop_id' => env('YOOKASSA_SHOP_ID', ''),
+        'secret_key' => env('YOOKASSA_SECRET_KEY', ''),
+    ],
+
 ];

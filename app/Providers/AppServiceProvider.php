@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Integrations\Iiko\IikoClient;
 use App\Integrations\Max\MaxClient;
 use App\Integrations\RedSms\RedSmsClient;
+use App\Integrations\YooKassa\YooKassaClient;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\ServiceProvider;
@@ -33,6 +34,12 @@ class AppServiceProvider extends ServiceProvider
             baseUrl: config('services.max.url'),
             token: (string) config('services.max.token'),
             chatId: (string) config('services.max.chat_id'),
+        ));
+
+        $this->app->singleton(YooKassaClient::class, fn () => new YooKassaClient(
+            baseUrl: config('services.yookassa.url'),
+            shopId: (string) config('services.yookassa.shop_id'),
+            secretKey: (string) config('services.yookassa.secret_key'),
         ));
     }
 

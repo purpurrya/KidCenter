@@ -1,0 +1,349 @@
+.rooms-page {
+    --rooms-unit: max(1px, 0.0694444444vw);
+    width: calc(100% - 104 * var(--rooms-unit));
+    margin-inline: auto;
+    padding-block: calc(48 * var(--rooms-unit)) calc(96 * var(--rooms-unit));
+}
+.rooms-intro {
+    text-align: center;
+}
+.rooms-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #6f665d;
+    min-height: 24px;
+    font-size: calc(16 * var(--rooms-unit));
+}
+.rooms-back svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(180deg);
+}
+.rooms-back:hover {
+    color: var(--ink);
+}
+.rooms-intro h1 {
+    margin-top: calc(24 * var(--rooms-unit));
+    font-size: calc(88 * var(--rooms-unit));
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+.rooms-intro__text > p {
+    margin: calc(24 * var(--rooms-unit)) auto 0;
+    max-width: calc(1000 * var(--rooms-unit));
+    font-size: calc(20 * var(--rooms-unit));
+    line-height: 1.4;
+}
+.rooms-intro__media {
+    position: relative;
+    margin-top: calc(24 * var(--rooms-unit));
+}
+.rooms-intro__image {
+    width: 100%;
+    height: calc(560 * var(--rooms-unit));
+    object-fit: contain;
+}
+.rooms-offers {
+    display: grid;
+    gap: calc(64 * var(--rooms-unit));
+    margin-top: calc(64 * var(--rooms-unit));
+}
+.rooms-offer {
+    display: grid;
+    grid-template-columns: 55.08982% 44.91018%;
+    align-items: end;
+}
+.rooms-offer__image {
+    grid-area: 1 / 1 / 2 / 3;
+    width: 71.85629%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 960 / 764.665;
+    object-fit: cover;
+    align-self: start;
+    margin-bottom: calc(40 * var(--rooms-unit));
+}
+.rooms-offer__card {
+    grid-area: 1 / 2;
+    position: relative;
+    background: #fff;
+    padding: calc(32 * var(--rooms-unit));
+    margin-top: calc(40 * var(--rooms-unit));
+    display: grid;
+    gap: calc(20 * var(--rooms-unit));
+}
+.rooms-offer__heading {
+    display: grid;
+    gap: calc(32 * var(--rooms-unit));
+}
+.rooms-offer h2 {
+    font-size: calc(48 * var(--rooms-unit));
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+}
+.rooms-facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--rooms-unit));
+}
+.rooms-facts dt {
+    line-height: 0;
+}
+.rooms-facts svg {
+    width: calc(32 * var(--rooms-unit));
+    height: calc(32 * var(--rooms-unit));
+}
+.rooms-facts dd {
+    margin: calc(8 * var(--rooms-unit)) 0 0;
+    font-size: calc(22 * var(--rooms-unit));
+    line-height: 1.36;
+    font-weight: 700;
+}
+.rooms-inclusions h3 {
+    font:
+        700 calc(18 * var(--rooms-unit))/1.44 'Ubuntu Sans',
+        sans-serif;
+    text-transform: none;
+}
+.rooms-inclusions ul {
+    list-style: none;
+    padding: 0;
+    margin: calc(8 * var(--rooms-unit)) 0 0;
+    display: grid;
+    gap: calc(10 * var(--rooms-unit));
+}
+.rooms-inclusions li {
+    display: flex;
+    align-items: start;
+    gap: calc(10 * var(--rooms-unit));
+    font-size: calc(18 * var(--rooms-unit));
+    line-height: 1.44;
+}
+.rooms-inclusions svg {
+    color: var(--teal);
+    flex: 0 0 calc(24 * var(--rooms-unit));
+    width: calc(24 * var(--rooms-unit));
+    height: calc(24 * var(--rooms-unit));
+}
+.rooms-offer__action {
+    margin-top: calc(4 * var(--rooms-unit));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: calc(24 * var(--rooms-unit));
+}
+.rooms-price {
+    font-family: var(--display);
+    font-size: calc(56 * var(--rooms-unit));
+    line-height: 1;
+    white-space: nowrap;
+}
+.rooms-offer__action button {
+    background: var(--red);
+    color: #fff;
+    min-height: calc(56 * var(--rooms-unit));
+    padding: calc(16 * var(--rooms-unit)) calc(12 * var(--rooms-unit));
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: calc(24 * var(--rooms-unit));
+    line-height: 1;
+}
+.rooms-offer__action button:hover {
+    background: #ad2f3e;
+}
+.rooms-offer__action button:active {
+    background: #922838;
+}
+.rooms-faq {
+    margin-top: calc(96 * var(--rooms-unit));
+}
+.rooms-faq > h2 {
+    font-size: calc(72 * var(--rooms-unit));
+    line-height: 0.96;
+    text-transform: uppercase;
+}
+.rooms-faq__list {
+    width: 83.23353%;
+    margin: calc(52 * var(--rooms-unit)) auto 0;
+    display: grid;
+    gap: calc(16 * var(--rooms-unit));
+}
+.rooms-faq details {
+    padding: calc(32 * var(--rooms-unit));
+    background: var(--cream);
+}
+.rooms-faq summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    font: calc(32 * var(--rooms-unit))/1.12 var(--display);
+    text-transform: uppercase;
+}
+.rooms-faq summary::-webkit-details-marker {
+    display: none;
+}
+.rooms-faq__toggle {
+    flex: 0 0 calc(36 * var(--rooms-unit));
+    width: calc(36 * var(--rooms-unit));
+    height: calc(36 * var(--rooms-unit));
+    border-radius: 50%;
+    background: var(--teal);
+    display: grid;
+    place-items: center;
+}
+.rooms-faq__toggle svg {
+    width: 24px;
+    height: 24px;
+}
+.rooms-faq__minus,
+.rooms-faq details[open] .rooms-faq__plus {
+    display: none;
+}
+.rooms-faq details[open] .rooms-faq__minus {
+    display: block;
+}
+.rooms-faq details > p {
+    margin-top: calc(16 * var(--rooms-unit));
+    font-size: calc(20 * var(--rooms-unit));
+    line-height: 1.4;
+    text-align: left;
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+    .rooms-page {
+        width: calc(100% - 64px);
+    }
+    .rooms-offer {
+        grid-template-columns: 35% 65%;
+    }
+    .rooms-offer__image {
+        width: 90%;
+    }
+    .rooms-offer__card {
+        padding: 24px;
+    }
+    .rooms-intro h1 {
+        font-size: 72px;
+    }
+    .rooms-faq__list {
+        width: 100%;
+    }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+    .rooms-offer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .rooms-offer__image {
+        width: 100%;
+        margin-bottom: 0;
+    }
+    .rooms-offer__card {
+        width: 85%;
+        align-self: end;
+        margin-top: -80px;
+    }
+    .rooms-offer__action button {
+        white-space: nowrap;
+    }
+}
+@media (max-width: 767px) {
+    .rooms-page {
+        --rooms-unit: 1px;
+        width: calc(100% - 40px);
+        padding-block: 28px 64px;
+    }
+    .rooms-back {
+        font-size: 16px;
+    }
+    .rooms-intro h1 {
+        font-size: 48px;
+        margin-top: 24px;
+    }
+    .rooms-intro__text > p {
+        font-size: 18px;
+        line-height: 26px;
+        margin-top: 24px;
+    }
+    .rooms-intro__image {
+        height: auto;
+        aspect-ratio: 350 / 234;
+    }
+    .rooms-offers {
+        gap: 40px;
+        margin-top: 40px;
+    }
+    .rooms-offer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .rooms-offer__image {
+        width: calc(100% + 40px);
+        margin: 0 -20px;
+        aspect-ratio: 960 / 764.665;
+    }
+    .rooms-offer__card {
+        margin: -28px 0 0;
+        padding: 20px;
+        gap: 20px;
+    }
+    .rooms-offer h2 {
+        font-size: 36px;
+    }
+    .rooms-facts svg {
+        width: 28px;
+        height: 28px;
+    }
+    .rooms-facts dd {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .rooms-offer__action {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .rooms-price {
+        font-size: 56px;
+    }
+    .rooms-offer__action button {
+        width: 100%;
+        min-height: 56px;
+    }
+    .rooms-faq {
+        margin-top: 80px;
+    }
+    .rooms-faq > h2 {
+        font-size: 40px;
+        line-height: 1.05;
+    }
+    .rooms-faq__list {
+        width: 100%;
+        margin-top: 24px;
+        gap: 10px;
+    }
+    .rooms-faq details {
+        padding: 16px;
+    }
+    .rooms-faq summary {
+        font-size: 24px;
+        gap: 10px;
+        min-height: 44px;
+        text-align: left;
+    }
+    .rooms-faq__toggle {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+    .rooms-faq details > p {
+        font-size: 18px;
+        line-height: 26px;
+        margin-top: 10px;
+    }
+}

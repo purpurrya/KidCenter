@@ -1,0 +1,175 @@
+.motion-ready [data-reveal='stretch']:not(.is-visible),
+.motion-ready [data-reveal='arch']:not(.is-visible),
+.motion-ready [data-reveal='ticket']:not(.is-visible),
+.motion-ready [data-reveal='fade']:not(.is-visible),
+.motion-ready [data-reveal='hero']:not(.is-visible) .hero__illustration img,
+.motion-ready [data-reveal='hero']:not(.is-visible) .brand-star,
+.motion-ready [data-reveal='tickets']:not(.is-visible) .tickets__mascot,
+.motion-ready [data-reveal='tickets']:not(.is-visible) .brand-star {
+    opacity: 0;
+}
+.motion-ready [data-reveal='catalogue-intro']:not(.is-visible) .brand-star,
+.motion-ready [data-reveal='section-hero']:not(.is-visible) > img,
+.motion-ready [data-reveal='section-hero']:not(.is-visible) .brand-star {
+    opacity: 0;
+}
+.motion-ready [data-reveal='hero'].is-visible .brand-star,
+.motion-ready [data-reveal='section-hero'].is-visible .brand-star,
+.motion-ready [data-reveal='catalogue-intro'].is-visible .brand-star {
+    animation:
+        star-burst 800ms cubic-bezier(0.18, 0.8, 0.3, 1.08) calc(280ms + var(--star-delay, 0ms)) both,
+        var(--idle-animation, star-idle) var(--idle-duration, 6s) ease-in-out calc(1080ms + var(--star-delay, 0ms)) infinite;
+}
+.brand-star--1 {
+    --idle-duration: 6.4s;
+    --star-delay: 0ms;
+}
+.brand-star--2 {
+    --idle-duration: 7.3s;
+    --star-delay: 110ms;
+}
+.brand-star--3 {
+    --idle-duration: 5.8s;
+    --star-delay: 220ms;
+}
+.brand-star--4 {
+    --idle-duration: 8.1s;
+    --star-delay: 330ms;
+}
+.brand-star--5 {
+    --idle-duration: 6.9s;
+    --star-delay: 440ms;
+}
+.motion-ready [data-reveal='arch'].is-visible {
+    animation: arch-in 700ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
+.ticket {
+    --ticket-angle: 0deg;
+    --ticket-entry-angle: -4deg;
+}
+.ticket--weekend,
+.ticket--evening {
+    --ticket-entry-angle: 4deg;
+}
+.motion-ready [data-reveal='ticket'].is-visible {
+    animation: ticket-in 850ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay, 0ms) both;
+}
+.motion-ready [data-reveal='tickets'].is-visible .tickets__mascot {
+    animation: mascot-in 750ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.motion-ready [data-reveal='tickets'].is-visible .brand-star {
+    animation:
+        star-pop 600ms ease-out var(--star-delay, 0ms) both,
+        var(--idle-animation, star-idle) var(--idle-duration, 6s) ease-in-out calc(600ms + var(--star-delay, 0ms)) infinite;
+}
+.motion-ready [data-reveal='fade'].is-visible {
+    animation: content-in 650ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+@keyframes star-burst {
+    from {
+        opacity: 0;
+        transform: translate(var(--burst-x, 0px), var(--burst-y, 40px)) scale(0.15) rotate(calc(var(--rotate, 0deg) - 40deg));
+    }
+    30% {
+        opacity: 1;
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(var(--rotate, 0deg));
+    }
+}
+@keyframes star-pop {
+    from {
+        opacity: 0;
+        transform: rotate(calc(var(--rotate, 0deg) - 15deg)) scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(var(--rotate, 0deg)) scale(1);
+    }
+}
+@keyframes arch-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@keyframes ticket-in {
+    0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.86) rotate(var(--ticket-entry-angle));
+    }
+    28% {
+        opacity: 1;
+    }
+    70% {
+        transform: translateY(-5px) scale(1.018) rotate(var(--ticket-angle));
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(var(--ticket-angle));
+    }
+}
+@keyframes mascot-in {
+    from {
+        opacity: 0;
+        translate: 0 22px;
+        scale: 0.92;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+@keyframes content-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 767px) {
+    .ticket,
+    .ticket--weekend {
+        --ticket-angle: 0deg;
+    }
+}
+.motion-ready [data-reveal='signpost']:not(.is-visible) img {
+    opacity: 0;
+}
+.motion-ready [data-reveal='signpost'].is-visible img {
+    animation: signpost-up 1000ms cubic-bezier(0.2, 0.75, 0.3, 1) 180ms both;
+}
+@keyframes signpost-up {
+    0% {
+        opacity: 0;
+        transform: translate(-24px, 120px) rotate(-18deg);
+    }
+    25% {
+        opacity: 1;
+    }
+    72% {
+        transform: translate(0, -4px) rotate(13deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(10deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal] .brand-star,
+    [data-reveal] img,
+    .tickets__mascot {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}

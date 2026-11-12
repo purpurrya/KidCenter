@@ -15,26 +15,32 @@ class GetLayoutData
     public function __construct(
         private readonly FormatPhoneLink $phoneLink,
         private readonly FormatMessengerLink $messengerLink,
+        private readonly BuildRouteLinks $routeLinks,
     ) {}
 
     public function handle(): array
     {
         $settings = SiteSetting::current();
-
-        $pages = Page::query()->published()->ordered()
-            ->where(fn ($query) => $query->where('show_in_menu', true)->orWhere('show_in_footer', true))
-            ->get();
+        $routes = $this->routeLinks->handle($settings);
 
         return [
             'site' => [
                 'name' => $settings->site_name,
-                'tagline' => $settings->tagline,
                 'email' => $settings->email,
                 'address' => $settings->address,
+                'venue' => $settings->venue_name,
+                'floor' => $settings->floor,
+                'workingDays' => $settings->working_days,
                 'workingHours' => $settings->working_hours,
                 'legalInfo' => $settings->legal_info,
                 'accountUrl' => $settings->lime_account_url,
+                'bookingUrl' => $settings->lime_booking_url,
                 'privacyUrl' => $this->privacyUrl(),
+                'routeUrl' => $routes['yandex'] ?? null,
+                'coordinates' => $settings->hasCoordinates()
+                    ? [(float) $settings->longitude, (float) $settings->latitude]
+                    : null,
+                'mapZoom' => $settings->map_zoom,
             ],
             'phones' => collect($settings->phones)
                 ->filter(fn (array $phone) => filled($phone['number']))
@@ -56,11 +62,11 @@ class GetLayoutData
                     ];
                 })
                 ->values(),
-            'menu' => $pages->where('show_in_menu', true)
-                ->map(fn (Page $page) => ['title' => $page->navTitle(), 'href' => $page->url()])
-                ->values(),
             'footer' => [
-                'pages' => $pages->where('show_in_footer', true)
+                'pages' => Page::query()->published()->ordered()
+                    ->whereNull('key')
+                    ->where('show_in_footer', true)
+                    ->get()
                     ->map(fn (Page $page) => ['title' => $page->navTitle(), 'href' => $page->url()])
                     ->values(),
                 'documents' => LegalDocument::query()->published()->ordered()

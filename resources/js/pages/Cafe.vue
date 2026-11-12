@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PageHero from '@/components/PageHero.vue';
+import { ref } from 'vue';
 import SeoHead from '@/components/SeoHead.vue';
 import type { MenuCategory, SectionPage, Seo } from '@/types';
 
@@ -9,48 +9,114 @@ defineProps<{
     categories: MenuCategory[];
 }>();
 
-const price = (value: number) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(value);
+const active = ref('all');
+const money = (value: number) => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
+
+function navigateCategory(event: MouseEvent, id: string) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+
+    event.preventDefault();
+    active.value = id;
+    const hash = id === 'all' ? '#cafe-menu' : '#cafe-' + id;
+
+    if (location.hash !== hash) {
+        history.pushState(history.state, '', hash);
+    }
+
+    document.getElementById(hash.slice(1))?.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+}
 </script>
 
 <template>
     <SeoHead :seo="seo" />
-    <PageHero :page="page" />
-
-    <div class="container-site mt-8">
-        <div v-if="page.body" class="prose-site" v-html="page.body" />
-
-        <nav v-if="categories.length > 1" class="sticky top-16 z-30 -mx-4 mt-8 flex gap-2 overflow-x-auto bg-white px-4 py-3">
-            <a
-                v-for="category in categories"
-                :key="category.id"
-                :href="`#menu-${category.id}`"
-                class="btn shrink-0 border border-black/10 text-sm"
-            >
-                {{ category.name }}
-            </a>
-        </nav>
-
-        <section v-for="category in categories" :id="`menu-${category.id}`" :key="category.id" class="mt-10 scroll-mt-32">
-            <h2 class="text-2xl font-extrabold">{{ category.name }}</h2>
-            <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-                <li
-                    v-for="item in category.items"
-                    :key="item.id"
-                    class="flex gap-4 rounded-card bg-surface p-4"
-                    :class="{ 'opacity-50': !item.available }"
+    <section class="cafe-page cafe-page--menu-only" aria-labelledby="cafe-title">
+        <header class="cafe-page__intro" data-reveal="fade">
+            <h1 id="cafe-title">Кафе <span>и меню</span></h1>
+        </header>
+        <div class="cafe-page__layout">
+            <div id="cafe-menu" class="cafe-catalogue">
+                <nav v-if="categories.length > 1" class="cafe-categories" aria-label="Категории меню">
+                    <a
+                        href="#cafe-menu"
+                        :aria-current="active === 'all' ? 'location' : undefined"
+                        @click="navigateCategory($event, 'all')"
+                        >Все</a
+                    >
+                    <a
+                        v-for="category in categories"
+                        :key="category.id"
+                        :href="'#cafe-' + category.id"
+                        :aria-current="active === category.id ? 'location' : undefined"
+                        @click="navigateCategory($event, category.id)"
+                        >{{ category.title }}</a
+                    >
+                </nav>
+                <section
+                    v-for="category in categories"
+                    :id="'cafe-' + category.id"
+                    :key="category.id"
+                    class="cafe-menu-section"
+                    :aria-labelledby="'cafe-heading-' + category.id"
                 >
-                    <img v-if="item.image" :src="item.image" :alt="item.name" class="size-20 shrink-0 rounded-xl object-cover" />
-                    <div class="flex-1">
-                        <div class="flex justify-between gap-3">
-                            <h3 class="font-bold">{{ item.name }}</h3>
-                            <span v-if="item.price !== null" class="font-bold whitespace-nowrap">{{ price(item.price) }} ₽</span>
-                        </div>
-                        <p v-if="item.weight" class="text-sm text-muted">{{ item.weight }}</p>
-                        <p v-if="item.description" class="mt-1 text-sm">{{ item.description }}</p>
-                        <p v-if="!item.available" class="mt-1 text-sm font-semibold">Сейчас нет в наличии</p>
+                    <h2 :id="'cafe-heading-' + category.id">{{ category.title }}</h2>
+                    <div class="cafe-products" :aria-label="category.title">
+                        <article
+                            v-for="product in category.products"
+                            :key="product.id"
+                            class="cafe-product"
+                            :class="{ 'cafe-product--unavailable': !product.available }"
+                            data-reveal="arch"
+                        >
+                            <img
+                                v-if="product.image"
+                                class="cafe-product__image"
+                                :src="product.image"
+                                :alt="product.title"
+                                width="512"
+                                height="512"
+                                loading="lazy"
+                            />
+                            <div class="cafe-product__body">
+                                <h3>{{ product.title }}</h3>
+                                <p v-if="product.description" class="cafe-product__description">{{ product.description }}</p>
+                                <p v-if="product.size" class="cafe-product__size">{{ product.size }}</p>
+                                <div class="cafe-product__actions">
+                                    <strong v-if="product.unitPrice !== null">{{ money(product.unitPrice) }}</strong>
+                                    <span v-if="!product.available" class="cafe-product__stop">Нет в наличии</span>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                </li>
-            </ul>
-        </section>
-    </div>
+                </section>
+            </div>
+        </div>
+    </section>
 </template>
+
+<style scoped>
+.cafe-page--menu-only .cafe-page__layout {
+    display: block;
+}
+.cafe-product--unavailable {
+    opacity: 0.55;
+}
+.cafe-product__stop {
+    font-size: 14px;
+    color: var(--muted);
+}
+@media (min-width: 1100px) {
+    .cafe-page--menu-only .cafe-products {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1099px) {
+    .cafe-page--menu-only {
+        padding-bottom: 64px;
+    }
+}
+</style>

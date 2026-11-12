@@ -1,80 +1,70 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import CallbackForm from '@/components/CallbackForm.vue';
-import ContactsBlock from '@/components/ContactsBlock.vue';
-import PageHero from '@/components/PageHero.vue';
 import SeoHead from '@/components/SeoHead.vue';
-import type { SectionPage, Seo } from '@/types';
+import ContactConnect from '@/site/components/contacts/ContactConnect.vue';
+import VenueMap from '@/site/components/VenueMap.vue';
+import type { Seo } from '@/types';
 
-const props = defineProps<{
-    page: SectionPage;
+defineProps<{
     seo: Seo;
-    location: {
-        address: string | null;
-        parking: string | null;
-        transport: string | null;
-        routes: { yandex: string; dgis: string; apple: string; geo: string; widget: string } | null;
-    };
+    travel: { icon: string; title: string; text: string }[];
 }>();
 
-const routeHref = ref(props.location.routes?.yandex);
-const platform = ref<'android' | 'ios' | null>(null);
-
-onMounted(() => {
-    const userAgent = navigator.userAgent;
-
-    if (/android/i.test(userAgent)) {
-        platform.value = 'android';
-        routeHref.value = props.location.routes?.geo;
-    } else if (/iphone|ipad|ipod/i.test(userAgent)) {
-        platform.value = 'ios';
-    }
-});
+const site = computed(() => usePage().props.layout.site);
+const [city, ...street] = (site.value.address ?? '').split(',');
 </script>
 
 <template>
     <SeoHead :seo="seo" />
-    <PageHero :page="page" />
-
-    <div class="container-site mt-8 grid gap-8 lg:grid-cols-2">
-        <div class="flex flex-col gap-6">
-            <ContactsBlock />
-
-            <section v-if="location.address">
-                <h2 class="text-xl font-extrabold">Адрес</h2>
-                <p class="mt-2">{{ location.address }}</p>
-
-                <div v-if="location.routes" class="mt-4 flex flex-wrap gap-2">
-                    <a :href="routeHref" class="btn-primary" target="_blank" rel="noopener">Как добраться</a>
-                    <a :href="location.routes.yandex" class="btn-outline" target="_blank" rel="noopener">Яндекс.Карты</a>
-                    <a :href="location.routes.dgis" class="btn-outline" target="_blank" rel="noopener">2ГИС</a>
-                    <a v-if="platform === 'ios'" :href="location.routes.apple" class="btn-outline">Apple Карты</a>
+    <div class="contacts-page">
+        <h1 class="contacts-page__title" data-reveal="fade">Где нас <span>найти</span></h1>
+        <section class="contacts-page__location" aria-label="Адрес и карта">
+            <VenueMap />
+            <div class="contacts-page__card" data-reveal="fade">
+                <div class="contacts-page__address">
+                    <p class="contacts-page__label">Адрес</p>
+                    <p class="contacts-page__value contacts-page__address-value">
+                        {{ city }},<br />{{ street.join(',').trim() }}
+                    </p>
                 </div>
-            </section>
-
-            <section v-if="location.parking">
-                <h2 class="text-xl font-extrabold">Парковка</h2>
-                <p class="mt-2 whitespace-pre-line">{{ location.parking }}</p>
-            </section>
-
-            <section v-if="location.transport">
-                <h2 class="text-xl font-extrabold">Общественный транспорт</h2>
-                <p class="mt-2 whitespace-pre-line">{{ location.transport }}</p>
-            </section>
-        </div>
-
-        <iframe
-            v-if="location.routes"
-            :src="location.routes.widget"
-            title="Карта"
-            class="min-h-96 w-full rounded-card border-0"
-            loading="lazy"
-        />
-    </div>
-
-    <div class="container-site mt-10">
+                <div class="contacts-page__details">
+                    <div v-if="site.venue || site.floor">
+                        <p class="contacts-page__label">{{ site.venue }}</p>
+                        <p class="contacts-page__value">{{ site.floor }}</p>
+                    </div>
+                    <div>
+                        <p class="contacts-page__label">{{ site.workingDays }}</p>
+                        <p class="contacts-page__value contacts-page__hours">{{ site.workingHours }}</p>
+                    </div>
+                </div>
+                <a
+                    v-if="site.routeUrl"
+                    class="contacts-page__route"
+                    :href="site.routeUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Построить маршрут
+                </a>
+                <div class="contacts-page__signpost" data-reveal="fade" aria-hidden="true">
+                    <img src="/images/contacts/signpost.webp" alt="" width="185" height="259" />
+                </div>
+            </div>
+        </section>
+        <section v-if="travel.length" class="contacts-page__travel" aria-label="Как добраться">
+            <div class="contacts-page__travel-grid">
+                <article v-for="card in travel" :key="card.icon" class="contacts-page__travel-card" data-reveal="arch">
+                    <img :src="`/images/contacts/${card.icon}-fill.svg`" alt="" width="48" height="48" loading="lazy" />
+                    <div>
+                        <h3>{{ card.title }}</h3>
+                        <p>{{ card.text }}</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <ContactConnect />
         <CallbackForm />
     </div>
-
-    <div v-if="page.body" class="container-site mt-10 prose-site" v-html="page.body" />
 </template>

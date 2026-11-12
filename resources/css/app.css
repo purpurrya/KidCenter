@@ -1,58 +1,83 @@
-@import 'tailwindcss';
+@import './site/main.css';
+@import './site/ui-states.css';
+@import './site/fluid.css';
+@import './site/details.css';
+@import './site/playful.css';
+@import './site/motion.css';
+@import './site/elastic-stars.css';
+@import './site/mobile-home.css';
+@import './site/catalogue.css';
+@import './site/fields.css';
+@import './site/space.css';
+@import './site/rooms.css';
+@import './site/quests.css';
+@import './site/packages.css';
+@import './site/animators.css';
+@import './site/cafe.css';
+@import './site/contacts.css';
+@import './site/venue-map.css';
 
-@source '../../storage/framework/views/*.php';
-
-@theme {
-    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
-
-    --color-brand: #ff6b3d;
-    --color-brand-dark: #e2542a;
-    --color-accent: #3db5ff;
-    --color-ink: #1f2430;
-    --color-muted: #6b7280;
-    --color-surface: #fff8f2;
-
-    --radius-card: 1.25rem;
+.text-page {
+    display: grid;
+    gap: 24px;
+    max-width: 880px;
+    padding-block: 48px 96px;
 }
 
-@layer base {
-    body {
-        @apply bg-white font-sans text-ink antialiased;
-    }
+.text-page h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+    text-transform: uppercase;
 }
 
-@utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition;
+.text-page__lead {
+    font-size: 20px;
 }
 
-@utility btn-primary {
-    @apply btn bg-brand text-white hover:bg-brand-dark;
+.text-page__meta {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-@utility btn-outline {
-    @apply btn border-2 border-brand text-brand hover:bg-brand hover:text-white;
+.text-page .button {
+    justify-self: start;
 }
 
-@utility container-site {
-    @apply mx-auto w-full max-w-6xl px-4;
+.text-page__body {
+    display: grid;
+    gap: 16px;
+    font-size: 18px;
+    line-height: 1.5;
 }
 
-@utility prose-site {
-    @apply space-y-4 leading-relaxed;
+.text-page__body :where(h2, h3) {
+    margin-top: 16px;
+    font-size: 32px;
+    text-align: left;
+}
 
-    & h2 {
-        @apply mt-8 text-2xl font-bold;
-    }
-    & h3 {
-        @apply mt-6 text-xl font-bold;
-    }
-    & ul {
-        @apply list-disc space-y-1 pl-6;
-    }
-    & ol {
-        @apply list-decimal space-y-1 pl-6;
-    }
-    & a {
-        @apply text-brand underline;
-    }
+.text-page__body :where(ul, ol) {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.text-page__body a,
+.text-page__list a {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.text-page__list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 20px;
+}
+
+.text-page__list span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
 }

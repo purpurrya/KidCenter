@@ -16,14 +16,14 @@ class MenuCategoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'items' => $this->items->map(fn (MenuItem $item) => [
-                'id' => $item->id,
-                'name' => $item->name,
+            'id' => (string) $this->id,
+            'title' => $this->name,
+            'products' => $this->items->map(fn (MenuItem $item) => [
+                'id' => (string) $item->id,
+                'title' => $item->name,
                 'description' => $item->description,
-                'weight' => $item->weight,
-                'price' => $item->price !== null ? (float) $item->price : null,
+                'size' => $item->weight,
+                'unitPrice' => $item->price !== null ? (float) $item->price : null,
                 'image' => Media::url($item->image),
                 'available' => ! $item->in_stop_list,
             ]),

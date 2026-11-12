@@ -7,105 +7,140 @@ namespace Database\Seeders;
 use App\Enums\LegalDocumentKind;
 use App\Enums\PageKey;
 use App\Models\Album;
+use App\Models\Attraction;
 use App\Models\Faq;
 use App\Models\LegalDocument;
 use App\Models\MenuCategory;
 use App\Models\Page;
-use App\Models\PartyOffer;
+use App\Models\Service;
 use App\Models\SiteSetting;
+use App\Models\Ticket;
 use App\Models\User;
-use App\Models\Zone;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Только для локальной разработки.
+ */
 class DemoSeeder extends Seeder
 {
     public function run(): void
     {
         $this->call(DatabaseSeeder::class);
 
-        SiteSetting::current()->update([
-            'site_name' => 'Детский центр',
-            'tagline' => 'Игры, праздники и кафе для детей от 0 до 14 лет',
-            'email' => 'hello@example.ru',
-            'phones' => [['number' => '+7 (423) 200-00-00', 'label' => 'администратор']],
-            'messengers' => [
-                ['type' => 'telegram', 'value' => '@kidscenter'],
-                ['type' => 'whatsapp', 'value' => '+7 900 000-00-00'],
-                ['type' => 'max', 'value' => 'https://max.ru/'],
-            ],
-            'address' => 'Владивосток, ул. Примерная, 1',
-            'latitude' => 43.115536,
-            'longitude' => 131.885485,
-            'working_hours' => 'Ежедневно с 10:00 до 21:00',
-            'parking_info' => 'Бесплатная парковка у входа.',
-            'transport_info' => 'Остановка «Центр», автобусы 31, 49.',
-        ]);
+        $content = json_decode(File::get(database_path('seeders/demo/content.json')), true);
 
-        Page::query()->where('key', PageKey::Home)->update([
-            'title' => 'Детский центр во Владивостоке',
-            'lead' => 'Игровые зоны, квесты и дни рождения под ключ',
-        ]);
+        $this->seedSettings();
+        $this->seedPages();
+        $this->seedLegalDocuments();
 
-        Page::query()->firstOrCreate(['slug' => 'safety'], [
-            'title' => 'Безопасность',
-            'body' => '<p>Текст предоставит заказчик.</p>',
-            'show_in_footer' => true,
-        ]);
-
-        Page::query()->firstOrCreate(['slug' => 'rules'], [
-            'title' => 'Правила посещения',
-            'body' => '<p>Текст предоставит заказчик.</p>',
-            'show_in_footer' => true,
-        ]);
-
-        foreach ([
-            ['Мягкая зона', 'soft', 0, 3],
-            ['Лабиринт', 'maze', 3, 10],
-            ['Батуты', 'trampolines', 5, 14],
-        ] as $sort => [$name, $slug, $from, $to]) {
-            Zone::query()->firstOrCreate(['slug' => $slug], [
-                'name' => $name, 'age_from' => $from, 'age_to' => $to, 'sort' => $sort,
-                'summary' => 'Описание появится, когда заказчик пришлёт тексты.',
-            ]);
+        foreach ($content['tickets'] as $sort => $ticket) {
+            Ticket::query()->firstOrCreate(['title' => $ticket['title']], [...$ticket, 'sort' => $sort]);
         }
 
-        foreach ([
-            ['Входной билет', 'Свободная игра во всех зонах', 700],
-            ['Праздник под ключ', 'Пакет с аниматором, квестом и угощением', 15000],
-            ['Пати-комната', 'Бронирование комнаты для праздника', 3000],
-        ] as $sort => [$title, $description, $price]) {
-            PartyOffer::query()->firstOrCreate(['title' => $title], [
-                'description' => $description,
-                'price_from' => $price,
-                'booking_url' => 'https://example.ru/lime-widget',
+        foreach ($content['services'] as $sort => $service) {
+            Service::query()->firstOrCreate(['type' => $service['type'], 'title' => $service['title']], [
+                ...$service,
+                'image' => $this->image($service['image'] ?? null),
                 'sort' => $sort,
             ]);
         }
 
-        $drinks = MenuCategory::query()->firstOrCreate(['name' => 'Напитки']);
-        $drinks->items()->firstOrCreate(['name' => 'Морс'], ['price' => 150, 'weight' => '300 мл']);
-        $drinks->items()->firstOrCreate(['name' => 'Какао'], ['price' => 180, 'weight' => '250 мл']);
+        foreach ($content['faq'] as $sort => $faq) {
+            Faq::query()->firstOrCreate(['section' => $faq['section'], 'question' => $faq['question']], [
+                'answer' => $faq['answer'],
+                'sort' => $sort,
+            ]);
+        }
 
-        Faq::query()->firstOrCreate(
-            ['question' => 'С какого возраста можно приходить?'],
-            ['answer' => '<p>С рождения, малыши до 3 лет — с взрослым.</p>'],
-        );
+        foreach ($content['attractions'] as $sort => $attraction) {
+            Attraction::query()->firstOrCreate(['title' => $attraction['title']], [
+                ...$attraction,
+                'image' => $this->image($attraction['image']),
+                'sort' => $sort,
+            ]);
+        }
 
-        LegalDocument::query()->firstOrCreate(['slug' => 'offer'], [
-            'kind' => LegalDocumentKind::Offer,
-            'title' => 'Публичный договор',
-            'body' => '<p>Текст предоставит заказчик.</p>',
-        ]);
+        foreach ($content['menu'] as $sort => $category) {
+            $model = MenuCategory::query()->firstOrCreate(['name' => $category['name']], ['sort' => $sort]);
 
-        LegalDocument::query()->firstOrCreate(['slug' => 'privacy-policy'], [
-            'kind' => LegalDocumentKind::Privacy,
-            'title' => 'Политика обработки персональных данных',
-            'body' => '<p>Текст предоставит заказчик.</p>',
-        ]);
+            foreach ($category['items'] as $itemSort => $item) {
+                $model->items()->firstOrCreate(['name' => $item['name']], [
+                    ...$item,
+                    'image' => $this->image($item['image']),
+                    'sort' => $itemSort,
+                ]);
+            }
+        }
 
         $this->seedGallery();
         $this->seedAdmin();
+    }
+
+    private function seedSettings(): void
+    {
+        SiteSetting::current()->update([
+            'site_name' => 'Балаганчик',
+            'email' => 'hello@example.ru',
+            'phones' => [['number' => '+7 (423) 200-00-00', 'label' => null]],
+            'messengers' => [
+                ['type' => 'telegram', 'value' => '@balaganchik'],
+                ['type' => 'vk', 'value' => 'balaganchik'],
+            ],
+            'address' => 'Владивосток, Полетаева, 6Д',
+            'venue_name' => 'ТРК «Седанка Сити»',
+            'floor' => '4 этаж',
+            'working_days' => 'Ежедневно',
+            'working_hours' => '10:00–22:00',
+            'latitude' => 43.212514,
+            'longitude' => 131.951206,
+            'parking_info' => 'Постройте маршрут до ТРК «Седанка Сити» на Полетаева, 6Д. На месте следуйте указателям парковки торгового центра.',
+            'transport_info' => 'Выберите пункт назначения «Седанка Сити», Полетаева, 6Д, в приложении с расписанием. Проверьте остановку и время обратной поездки.',
+            'entrance_info' => 'Войдите в ТРК «Седанка Сити» и поднимитесь на 4 этаж. Внутри ориентируйтесь на вывеску «Балаганчик».',
+            'lime_booking_url' => 'https://example.ru/lime',
+            'lime_account_url' => 'https://example.ru/lime/account',
+            'seo_title' => 'Балаганчик — детский центр в Седанка Сити',
+        ]);
+    }
+
+    private function seedPages(): void
+    {
+        $leads = [
+            PageKey::Space->value => 'Горки, лабиринты и город профессий — для первых открытий малышей и больших приключений детей постарше.',
+            PageKey::Rooms->value => 'Пространство для поздравлений, торта и паузы между играми — для вашей компании',
+            PageKey::Quests->value => 'Командные приключения с загадками и заданиями — для тех, кто любит разгадывать и действовать вместе',
+            PageKey::Packages->value => 'Встреча друзей, семейный повод или день рождения — выберите, как провести время вместе.',
+            PageKey::Animators->value => 'Игровые программы с ведущими для вашей компании',
+        ];
+
+        foreach ($leads as $key => $lead) {
+            Page::query()->where('key', $key)->whereNull('lead')->update(['lead' => $lead]);
+        }
+
+        foreach (['safety' => 'Безопасность', 'rules' => 'Правила посещения'] as $slug => $title) {
+            Page::query()->firstOrCreate(['slug' => $slug], [
+                'title' => $title,
+                'body' => '<p>Текст предоставит заказчик.</p>',
+                'show_in_footer' => true,
+            ]);
+        }
+    }
+
+    private function seedLegalDocuments(): void
+    {
+        $documents = [
+            'privacy-policy' => [LegalDocumentKind::Privacy, 'Политика конфиденциальности'],
+            'offer' => [LegalDocumentKind::Offer, 'Пользовательское соглашение'],
+        ];
+
+        foreach ($documents as $slug => [$kind, $title]) {
+            LegalDocument::query()->firstOrCreate(['slug' => $slug], [
+                'kind' => $kind,
+                'title' => $title,
+                'body' => '<p>Текст предоставит заказчик.</p>',
+            ]);
+        }
     }
 
     private function seedGallery(): void
@@ -116,14 +151,14 @@ class DemoSeeder extends Seeder
             return;
         }
 
-        foreach (['#ff6b3d', '#3db5ff', '#ffc83d', '#7ed957'] as $sort => $color) {
-            $path = "gallery/demo-{$sort}.svg";
+        $slides = [
+            '/images/space/gallery.webp' => 'Игровое пространство: горки, лабиринт и бассейн с шариками',
+            '/images/attractions.webp' => 'Ребёнок на горке у бассейна с шариками',
+            '/images/toddlers.webp' => 'Зона для малышей с мягкими игровыми модулями',
+        ];
 
-            Storage::disk('public')->put($path, <<<SVG
-                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="100%" height="100%" fill="{$color}"/></svg>
-                SVG);
-
-            $album->photos()->create(['path' => $path, 'sort' => $sort]);
+        foreach (array_keys($slides) as $sort => $image) {
+            $album->photos()->create(['path' => $this->image($image), 'caption' => $slides[$image], 'sort' => $sort]);
         }
     }
 
@@ -137,5 +172,23 @@ class DemoSeeder extends Seeder
         }
 
         User::query()->updateOrCreate(['email' => $email], ['name' => 'Админ', 'password' => $password]);
+    }
+
+    /**
+     * Картинки из макета копируются в хранилище, чтобы в админке их можно было заменить.
+     */
+    private function image(?string $publicPath): ?string
+    {
+        if ($publicPath === null) {
+            return null;
+        }
+
+        $path = 'demo/'.ltrim(str_replace('/images/', '', $publicPath), '/');
+
+        if (! Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->put($path, File::get(public_path($publicPath)));
+        }
+
+        return $path;
     }
 }

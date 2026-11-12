@@ -1,0 +1,428 @@
+.quests-page {
+    --q: 1px;
+    padding: 48px 3.611111% 96px;
+}
+.quests-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+}
+.quests-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #6f665d;
+    font-size: 16px;
+    line-height: 24px;
+    min-height: 24px;
+}
+.quests-back svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(180deg);
+}
+.quests-back:hover {
+    color: var(--red);
+}
+.quests-intro h1 {
+    font-size: calc(88 * var(--q));
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+.quests-intro > p {
+    font-size: calc(20 * var(--q));
+    line-height: 1.4;
+    max-width: calc(1000 * var(--q));
+}
+.quests-intro__illustration {
+    position: relative;
+    width: 100%;
+}
+.quests-intro__image {
+    width: 100%;
+    height: calc(560 * var(--q));
+    object-fit: contain;
+}
+.quests-offers {
+    display: flex;
+    flex-direction: column;
+    gap: calc(64 * var(--q));
+    margin-top: calc(64 * var(--q));
+}
+.quest-offer {
+    display: grid;
+    grid-template-columns: 55.08982% 16.76647% 28.14371%;
+    align-items: end;
+    padding-bottom: calc(40 * var(--q));
+}
+.quest-offer__photo {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 764.665;
+    object-fit: cover;
+}
+.quest-offer__card {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    position: relative;
+    margin-bottom: calc(-40 * var(--q));
+    background: #fff;
+    padding: calc(32 * var(--q));
+    display: flex;
+    flex-direction: column;
+    gap: calc(20 * var(--q));
+}
+.quest-offer h2 {
+    font-size: calc(48 * var(--q));
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: left;
+}
+.quest-offer__title-facts {
+    display: flex;
+    flex-direction: column;
+    gap: calc(32 * var(--q));
+}
+.quests-page ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.quest-offer__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(12 * var(--q));
+}
+.quest-offer__facts li {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--q));
+    font-size: calc(22 * var(--q));
+    font-weight: 700;
+    line-height: 1.36;
+}
+.quest-offer__facts svg {
+    width: calc(32 * var(--q));
+    height: calc(32 * var(--q));
+}
+.quest-offer__story,
+.quest-offer__activities {
+    font-size: calc(18 * var(--q));
+    line-height: 1.44445;
+}
+.quest-offer__activities > p {
+    margin-bottom: calc(12 * var(--q));
+}
+.quest-offer__activities ul {
+    display: flex;
+    flex-direction: column;
+    gap: calc(10 * var(--q));
+}
+.quest-offer__activities li {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(10 * var(--q));
+}
+.quest-offer__activities svg {
+    width: calc(24 * var(--q));
+    height: calc(24 * var(--q));
+    flex-shrink: 0;
+    color: var(--teal);
+}
+.quest-offer__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(12 * var(--q));
+    margin-top: calc(4 * var(--q));
+}
+.quest-offer__price {
+    display: flex;
+    align-items: baseline;
+    gap: calc(8 * var(--q));
+}
+.quest-offer__price > span {
+    font-family: var(--display);
+    font-size: calc(56 * var(--q));
+    white-space: nowrap;
+    line-height: 1;
+}
+.quest-offer__price small {
+    font-size: calc(18 * var(--q));
+    color: #6f665d;
+    line-height: 1.22;
+}
+.quests-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(56 * var(--q));
+    padding: calc(12 * var(--q)) calc(20 * var(--q));
+    background: var(--red);
+    color: #fff;
+    font: calc(24 * var(--q))/1 var(--display);
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+.quests-button:hover {
+    background: #ac2939;
+}
+.quests-button:active {
+    background: #942131;
+}
+.quests-page :is(a, button, summary):focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+}
+.quests-faq {
+    margin-top: calc(96 * var(--q));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(52 * var(--q));
+}
+.quests-faq > h2 {
+    font-size: calc(72 * var(--q));
+    line-height: 0.96;
+    text-transform: uppercase;
+    text-align: center;
+}
+.quests-faq__list {
+    width: 83.23353%;
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--q));
+}
+.quests-faq details {
+    background: #fffcf6;
+    padding: calc(32 * var(--q));
+}
+.quests-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(24 * var(--q));
+    list-style: none;
+    font: calc(32 * var(--q))/1.1 var(--display);
+    text-transform: uppercase;
+    text-align: left;
+}
+.quests-faq summary::-webkit-details-marker {
+    display: none;
+}
+.quests-faq__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(36 * var(--q));
+    height: calc(36 * var(--q));
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.quests-faq__toggle svg {
+    width: 66.6667%;
+    height: 66.6667%;
+}
+.quests-faq .quests-faq__minus,
+.quests-faq details[open] .quests-faq__plus {
+    display: none;
+}
+.quests-faq details[open] .quests-faq__minus {
+    display: block;
+}
+.quests-faq details > p {
+    font-size: calc(20 * var(--q));
+    line-height: 1.4;
+    margin-top: calc(16 * var(--q));
+    text-align: left;
+}
+@media (min-width: 1441px) {
+    .quests-page {
+        --q: 0.069444444vw;
+        padding-top: calc(48 * var(--q));
+        padding-bottom: calc(96 * var(--q));
+    }
+    .quests-intro {
+        gap: calc(24 * var(--q));
+    }
+}
+@media (min-width: 768px) and (max-width: 1250px) {
+    .quest-offer {
+        grid-template-columns: 43% 25% 32%;
+    }
+    .quest-offer__card {
+        padding: 24px;
+    }
+    .quest-offer h2 {
+        font-size: 40px;
+    }
+    .quest-offer__facts li {
+        font-size: 18px;
+    }
+    .quest-offer__actions {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .quests-button {
+        width: 100%;
+    }
+    .quest-offer__photo {
+        align-self: start;
+    }
+    .quest-offer__card {
+        margin-top: 80px;
+    }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    .quests-intro__image {
+        height: 48vw;
+    }
+    .quest-offer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 0;
+    }
+    .quest-offer__photo {
+        width: 100%;
+    }
+    .quest-offer__card {
+        width: min(600px, calc(100% - 40px));
+        margin: -56px 0 0;
+        padding: 32px;
+    }
+    .quest-offer__actions {
+        flex-wrap: nowrap;
+    }
+    .quests-button {
+        width: auto;
+    }
+}
+@media (max-width: 767px) {
+    .quests-page {
+        padding: 28px 20px 64px;
+    }
+    .quests-intro h1 {
+        font-size: 48px;
+        line-height: 0.9;
+    }
+    .quests-intro > p {
+        font-size: 18px;
+        line-height: 26px;
+        max-width: 450px;
+    }
+    .quests-intro__break {
+        display: none;
+    }
+    .quests-intro__image {
+        height: auto;
+        aspect-ratio: 350 / 234;
+    }
+    .quests-offers {
+        margin-top: 40px;
+        gap: 40px;
+    }
+    .quest-offer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+    }
+    .quest-offer__photo {
+        width: calc(100% + 40px);
+        max-width: none;
+        aspect-ratio: 390 / 310.645;
+    }
+    .quest-offer__card {
+        width: 100%;
+        margin: -28px 0 0;
+        padding: 20px;
+        gap: 20px;
+    }
+    .quest-offer h2 {
+        font-size: 36px;
+        line-height: 1;
+    }
+    .quest-offer__title-facts {
+        gap: 32px;
+    }
+    .quest-offer__facts {
+        gap: 12px;
+    }
+    .quest-offer__facts li {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .quest-offer__facts svg {
+        width: 28px;
+        height: 28px;
+    }
+    .quest-offer__story,
+    .quest-offer__activities {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .quest-offer__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin-top: 4px;
+    }
+    .quest-offer__price > span {
+        font-size: 56px;
+    }
+    .quests-button {
+        width: 100%;
+    }
+    .quests-faq {
+        margin-top: 80px;
+        gap: 24px;
+    }
+    .quests-faq > h2 {
+        font-size: 40px;
+        line-height: 42px;
+    }
+    .quests-faq__list {
+        width: 100%;
+        gap: 10px;
+    }
+    .quests-faq details {
+        padding: 16px;
+    }
+    .quests-faq summary {
+        font-size: 28px;
+        gap: 10px;
+    }
+    .quests-faq__toggle {
+        width: 44px;
+        height: 44px;
+    }
+    .quests-faq details > p {
+        margin-top: 10px;
+        font-size: 18px;
+        line-height: 26px;
+    }
+}
+@media (max-width: 359px) {
+    .quest-offer__facts {
+        gap: 8px;
+    }
+    .quest-offer__facts li {
+        font-size: 16px;
+    }
+    .quest-offer__price {
+        gap: 6px;
+    }
+    .quest-offer__price > span {
+        font-size: 48px;
+    }
+    .quest-offer__price small {
+        font-size: 16px;
+    }
+}

@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Детский центр')
+            ->brandName('Балаганчик')
             ->colors([
                 'primary' => Color::Orange,
             ])

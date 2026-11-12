@@ -4,12 +4,12 @@
     "tabWidth": 4,
     "printWidth": 130,
     "htmlWhitespaceSensitivity": "css",
-    "plugins": ["prettier-plugin-tailwindcss"],
-    "tailwindStylesheet": "resources/css/app.css",
     "overrides": [
         {
             "files": "**/*.yaml",
-            "options": { "tabWidth": 2 }
+            "options": {
+                "tabWidth": 2
+            }
         }
     ]
 }

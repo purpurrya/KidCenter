@@ -1,6 +1,9 @@
 import { createInertiaApp } from '@inertiajs/vue3';
 import { createSSRApp, h, type DefineComponent } from 'vue';
 import SiteLayout from '@/layouts/SiteLayout.vue';
+import { interceptLinks } from '@/site/router';
+
+interceptLinks();
 
 void createInertiaApp({
     title: (title) => title,
@@ -17,6 +20,6 @@ void createInertiaApp({
             .mount(el);
     },
     progress: {
-        color: '#ff6b3d',
+        color: '#c83b4a',
     },
 });

@@ -1,4 +1,3 @@
-import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
@@ -18,12 +17,14 @@ export default defineConfig({
                 },
             },
         }),
-        tailwindcss(),
     ],
     resolve: {
         alias: {
             '@': '/resources/js',
         },
+    },
+    ssr: {
+        noExternal: ['maplibre-gl'],
     },
     server: {
         watch: {

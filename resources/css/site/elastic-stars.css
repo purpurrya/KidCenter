@@ -1,0 +1,37 @@
+.hero__illustration,
+.tickets__mascot {
+    pointer-events: none;
+}
+.hero__content {
+    pointer-events: none;
+}
+.hero h1 {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    pointer-events: auto;
+}
+.hero__actions a {
+    pointer-events: auto;
+}
+.tickets__cards {
+    pointer-events: none;
+}
+.tickets__cards .ticket {
+    pointer-events: auto;
+}
+.hero__illustration img,
+.tickets__mascot img,
+.direction-card__media img {
+    backface-visibility: hidden;
+    outline: 1px solid transparent;
+}
+.site-footer__credit-logo {
+    display: block;
+    flex-shrink: 0;
+    width: 54px;
+    height: 24px;
+    background-color: currentColor;
+    mask: url('/images/credit.svg') center / contain no-repeat;
+    transition: background-color 160ms ease;
+}

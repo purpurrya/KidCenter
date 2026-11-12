@@ -20,54 +20,76 @@ export interface SectionPage {
 export interface Layout {
     site: {
         name: string;
-        tagline: string | null;
         email: string | null;
         address: string | null;
+        venue: string | null;
+        floor: string | null;
+        workingDays: string | null;
         workingHours: string | null;
         legalInfo: string | null;
         accountUrl: string | null;
+        bookingUrl: string | null;
         privacyUrl: string | null;
+        routeUrl: string | null;
+        coordinates: [number, number] | null;
+        mapZoom: number;
     };
     phones: { number: string; label: string | null; href: string }[];
     messengers: { type: 'max' | 'telegram' | 'whatsapp' | 'vk'; label: string; href: string }[];
-    menu: Link[];
     footer: {
         pages: Link[];
         documents: Link[];
     };
 }
 
-export interface Zone {
+export interface Ticket {
     id: number;
-    slug: string;
-    name: string;
-    age: string;
-    ageFrom: number;
-    ageTo: number;
-    summary: string | null;
-    description: string | null;
-    image: string | null;
-}
-
-export interface PartyOffer {
-    id: number;
+    variant: 'weekday' | 'weekend' | 'evening';
     title: string;
-    description: string | null;
-    priceFrom: number | null;
-    image: string | null;
-    buttonLabel: string;
+    days: string | null;
+    price: string;
+    unit: string;
+    features: string[];
     bookingUrl: string | null;
 }
 
+export interface Service {
+    id: string;
+    title: string;
+    description: string | null;
+    price: number;
+    priceUnit: string | null;
+    facts: { icon: 'cakeFill' | 'timerFill' | 'usersFill'; text: string }[];
+    activities: string[];
+    included: { title: string; details: string }[];
+    tone: 'red' | 'gold' | 'teal' | null;
+    image: string | null;
+    imageAlt: string;
+    bookingUrl: string | null;
+}
+
+export interface Attraction {
+    id: string;
+    group: 'younger' | 'older';
+    title: string;
+    age: string;
+    image: string | null;
+}
+
+export interface Faq {
+    question: string;
+    answer: string;
+}
+
 export interface MenuCategory {
-    id: number;
-    name: string;
-    items: {
-        id: number;
-        name: string;
+    id: string;
+    title: string;
+    products: {
+        id: string;
+        title: string;
         description: string | null;
-        weight: string | null;
-        price: number | null;
+        size: string | null;
+        unitPrice: number | null;
         image: string | null;
         available: boolean;
     }[];

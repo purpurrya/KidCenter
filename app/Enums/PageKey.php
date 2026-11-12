@@ -9,11 +9,13 @@ use Filament\Support\Contracts\HasLabel;
 enum PageKey: string implements HasLabel
 {
     case Home = 'home';
-    case Zones = 'zones';
-    case Parties = 'parties';
+    case Tickets = 'tickets';
+    case Space = 'space';
+    case Rooms = 'rooms';
+    case Quests = 'quests';
+    case Packages = 'packages';
+    case Animators = 'animators';
     case Cafe = 'cafe';
-    case Gallery = 'gallery';
-    case Faq = 'faq';
     case Contacts = 'contacts';
     case Documents = 'documents';
 
@@ -21,11 +23,13 @@ enum PageKey: string implements HasLabel
     {
         return match ($this) {
             self::Home => 'Главная',
-            self::Zones => 'Зоны и активности',
-            self::Parties => 'Дни рождения и праздники',
-            self::Cafe => 'Кафе и меню',
-            self::Gallery => 'Фотогалерея',
-            self::Faq => 'Вопросы и ответы',
+            self::Tickets => 'Билеты и услуги',
+            self::Space => 'Пространство',
+            self::Rooms => 'Пати-комнаты',
+            self::Quests => 'Квесты',
+            self::Packages => 'Праздничные пакеты',
+            self::Animators => 'Аниматоры',
+            self::Cafe => 'Кафе',
             self::Contacts => 'Контакты',
             self::Documents => 'Документы',
         };
@@ -33,6 +37,6 @@ enum PageKey: string implements HasLabel
 
     public function routeName(): string
     {
-        return $this === self::Home ? 'home' : $this->value;
+        return $this->value;
     }
 }

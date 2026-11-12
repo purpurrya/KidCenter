@@ -1,0 +1,369 @@
+.animators-page {
+    --animators-scale: 1;
+    --animators-gutter: 52px;
+    padding: 32px var(--animators-gutter) 96px;
+    color: var(--ink);
+}
+.animators-intro,
+.animators-intro__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.animators-intro {
+    gap: 24px;
+}
+.animators-intro__text {
+    gap: 20px;
+}
+.animators-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+.animators-back svg {
+    width: 24px;
+    height: 24px;
+    transform: rotate(180deg);
+}
+.animators-back:hover {
+    color: var(--red);
+}
+.animators-intro h1 {
+    font-size: calc(88px * var(--animators-scale));
+    line-height: 0.96;
+    text-transform: uppercase;
+}
+.animators-intro__text > p {
+    font-size: 20px;
+    line-height: 1.35;
+}
+.animators-intro__scene {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: calc(560px * var(--animators-scale));
+}
+.animators-intro__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.animators-programs {
+    display: flex;
+    flex-direction: column;
+    gap: calc(64px * var(--animators-scale));
+    margin-top: calc(64px * var(--animators-scale));
+}
+.animators-program {
+    display: grid;
+    grid-template-columns: minmax(0, 736fr) minmax(0, 600fr);
+    align-items: end;
+}
+.animators-program__media {
+    grid-area: 1 / 1 / 2 / 3;
+    width: 71.856287%;
+    padding-bottom: calc(40px * var(--animators-scale));
+}
+.animators-program__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 764.665;
+    object-fit: cover;
+}
+.animators-program__card {
+    position: relative;
+    grid-area: 1 / 2 / 2 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: calc(24px * var(--animators-scale));
+    padding: calc(32px * var(--animators-scale));
+    background: #fff;
+    font-size: calc(18px * var(--animators-scale));
+    line-height: 1.35;
+    min-width: 0;
+}
+.animators-program__heading {
+    display: flex;
+    flex-direction: column;
+    gap: calc(32px * var(--animators-scale));
+}
+.animators-program h2 {
+    font-size: calc(48px * var(--animators-scale));
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: left;
+}
+.animators-facts,
+.animators-activities ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.animators-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.animators-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.animators-facts svg {
+    width: calc(32px * var(--animators-scale));
+    height: calc(32px * var(--animators-scale));
+}
+.animators-facts span,
+.animators-activities > p {
+    font-weight: 700;
+}
+.animators-activities {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.animators-activities ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.animators-activities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.animators-activities svg {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    color: #159b93;
+}
+.animators-program__purchase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.animators-program__price {
+    font: calc(48px * var(--animators-scale))/1 var(--display);
+    white-space: nowrap;
+}
+.animators-program__purchase button {
+    padding: 16px 20px;
+    min-height: 56px;
+    background: var(--red);
+    color: var(--cream);
+    font: calc(24px * var(--animators-scale))/1 var(--display);
+    text-transform: uppercase;
+}
+.animators-program__purchase button:hover {
+    background: #ae2939;
+}
+.animators-program__purchase button:active {
+    background: #982233;
+}
+.animators-faq {
+    margin-top: calc(96px * var(--animators-scale));
+}
+.animators-faq > h2 {
+    font-size: calc(72px * var(--animators-scale));
+    line-height: 0.96;
+    text-align: center;
+    text-transform: uppercase;
+}
+.animators-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 83.233533%;
+    margin: calc(52px * var(--animators-scale)) auto 0;
+}
+.animators-faq details {
+    padding: calc(32px * var(--animators-scale));
+    background: #fffcf6;
+}
+.animators-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 36px;
+    list-style: none;
+    font: calc(32px * var(--animators-scale))/1.15 var(--display);
+    text-transform: uppercase;
+    text-align: left;
+}
+.animators-faq summary::-webkit-details-marker {
+    display: none;
+}
+.animators-faq__toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+}
+.animators-faq__toggle::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+}
+.animators-faq__toggle svg {
+    width: 24px;
+    height: 24px;
+}
+.animators-faq__minus,
+.animators-faq details[open] .animators-faq__plus {
+    display: none;
+}
+.animators-faq details[open] .animators-faq__minus {
+    display: block;
+}
+.animators-faq details > p {
+    margin-top: 16px;
+    font-size: calc(18px * var(--animators-scale));
+    line-height: 1.35;
+    text-align: left;
+}
+@media (min-width: 1441px) {
+    .animators-page {
+        --animators-scale: calc(100vw / 1440px);
+        --animators-gutter: 3.611111vw;
+        padding-top: 2.222222vw;
+        padding-bottom: 6.666667vw;
+    }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    .animators-page {
+        --animators-gutter: 32px;
+    }
+    .animators-program {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .animators-program__media {
+        width: 100%;
+        padding-bottom: 0;
+    }
+    .animators-program__card {
+        width: min(700px, calc(100% - 48px));
+        align-self: flex-end;
+        padding: 32px;
+        margin-top: -28px;
+    }
+    .animators-program h2 {
+        font-size: 40px;
+    }
+    .animators-faq__list {
+        width: 100%;
+    }
+}
+@media (max-width: 767px) {
+    .animators-page {
+        --animators-gutter: 20px;
+        padding: 16px 20px 64px;
+    }
+    .animators-intro__text {
+        gap: 16px;
+    }
+    .animators-intro h1 {
+        font-size: 48px;
+    }
+    .animators-intro__text > p {
+        font-size: 18px;
+        max-width: 350px;
+    }
+    .animators-intro__scene {
+        height: auto;
+        aspect-ratio: 350 / 234;
+        max-height: 400px;
+    }
+    .animators-programs {
+        gap: 40px;
+        margin-top: 40px;
+    }
+    .animators-program {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .animators-program__media {
+        width: calc(100% + 40px);
+        margin-inline: -20px;
+        padding: 0;
+    }
+    .animators-program__card {
+        margin-top: -28px;
+        padding: 20px;
+        gap: 24px;
+        font-size: 18px;
+    }
+    .animators-program h2 {
+        font-size: 36px;
+    }
+    .animators-facts svg {
+        width: 28px;
+        height: 28px;
+    }
+    .animators-program__purchase {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    .animators-program__price {
+        font-size: 48px;
+    }
+    .animators-faq {
+        margin-top: 80px;
+    }
+    .animators-faq > h2 {
+        font-size: 40px;
+        line-height: 1.05;
+    }
+    .animators-faq__list {
+        width: 100%;
+        gap: 10px;
+        margin-top: 24px;
+    }
+    .animators-faq details {
+        padding: 16px;
+    }
+    .animators-faq summary {
+        font-size: 24px;
+        min-height: 44px;
+        gap: 12px;
+    }
+    .animators-faq__toggle {
+        flex-basis: 44px;
+        height: 44px;
+    }
+    .animators-faq__toggle::before {
+        inset: -2px;
+    }
+    .animators-faq details > p {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+}
+@media (max-width: 359px) {
+    .animators-program__card {
+        padding: 16px;
+    }
+    .animators-facts {
+        gap: 6px;
+        font-size: 16px;
+    }
+}

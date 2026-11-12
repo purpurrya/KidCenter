@@ -1,0 +1,255 @@
+@media (min-width: 1441px) {
+    .container {
+        width: calc(100% - 7.222vw);
+        max-width: none;
+    }
+    .site-header__inner {
+        grid-template-columns: clamp(344px, 23.889vw, 500px) minmax(280px, 1fr) auto;
+        column-gap: clamp(24px, 1.667vw, 44px);
+        padding-block: clamp(32px, 2.222vw, 56px) 25px;
+    }
+    .site-header__wordmark img {
+        width: 100%;
+        height: auto;
+    }
+    .site-header__meta {
+        font-size: clamp(14px, 0.973vw, 18px);
+        gap: clamp(24px, 1.667vw, 36px);
+    }
+    .site-header__nav {
+        font-size: clamp(18px, 1.25vw, 24px);
+        gap: 24px;
+    }
+    .site-header__phone {
+        font-size: clamp(24px, 1.667vw, 30px);
+    }
+    .site-header__actions {
+        gap: clamp(24px, 1.667vw, 36px);
+    }
+    .site-header__cart {
+        width: clamp(48px, 3.333vw, 64px);
+    }
+    :root {
+        --header-control: clamp(48px, 3.333vw, 64px);
+    }
+    .site-header__cart {
+        width: var(--header-control);
+    }
+    .site-header__cart svg {
+        width: clamp(24px, 1.667vw, 32px);
+        height: clamp(24px, 1.667vw, 32px);
+    }
+    .site-header.is-compact .site-header__inner {
+        padding-block: 1.111vw;
+        gap: 1.945vw;
+    }
+    .site-header.is-compact .site-header__mark {
+        width: clamp(44px, 3.056vw, 64px);
+        height: clamp(36px, 2.5vw, 52px);
+    }
+    .site-header.is-compact .site-header__nav {
+        font-size: clamp(18px, 1.25vw, 24px);
+    }
+    .site-header.is-compact .site-header__actions {
+        gap: clamp(24px, 1.667vw, 36px);
+    }
+    .button {
+        font-size: clamp(24px, 1.667vw, 32px);
+        min-height: clamp(65px, 4.514vw, 90px);
+        padding: 1.389vw 1.945vw;
+    }
+    .button--small {
+        font-size: clamp(24px, 1.667vw, 28px);
+        min-height: 53px;
+        padding: 15px 24px;
+    }
+    .site-header__phone,
+    .site-header__cart,
+    .site-header__account {
+        height: clamp(48px, 3.333vw, 64px);
+        min-height: clamp(48px, 3.333vw, 64px);
+    }
+    .hero {
+        max-width: none;
+        height: 70.764vw;
+    }
+    .hero__content {
+        padding-top: 3.889vw;
+    }
+    .hero h1 {
+        font-size: clamp(96px, 6.667vw, 180px);
+    }
+    .hero__actions {
+        margin-top: 1.875vw;
+        gap: 1.111vw;
+    }
+    .hero__illustration {
+        width: 100%;
+    }
+    h2 {
+        font-size: clamp(72px, 5vw, 120px);
+    }
+    .directions {
+        padding-top: 5.556vw;
+        padding-bottom: 6.32vw;
+    }
+    .directions__grid {
+        gap: 3.333vw 1.667vw;
+        margin-top: 5.556vw;
+    }
+    .direction-card h3 {
+        font-size: clamp(40px, 2.778vw, 64px);
+        margin-top: 1.667vw;
+    }
+    .tickets {
+        max-width: none;
+        height: 63.889vw;
+    }
+    .tickets__mascot {
+        width: 31.042vw;
+        height: 40.556vw;
+    }
+    .tickets__cards {
+        padding-top: 31.945vw;
+        gap: 1.667vw;
+    }
+    .ticket-row {
+        gap: 1.667vw;
+    }
+    .ticket {
+        min-height: 31.528vw;
+    }
+    .ticket__main {
+        padding: 1.667vw 1.667vw 2.153vw;
+    }
+    .ticket h3 {
+        font-size: clamp(40px, 2.778vw, 64px);
+    }
+    .ticket__price {
+        margin-top: 1.667vw;
+    }
+    .ticket__price strong {
+        font-size: clamp(88px, 6.111vw, 144px);
+    }
+    .ticket__days,
+    .ticket__features,
+    .ticket__price > span {
+        font-size: clamp(18px, 1.25vw, 24px);
+        line-height: clamp(26px, 1.806vw, 34px);
+    }
+    .ticket__features {
+        margin-top: 1.667vw;
+        gap: 12px;
+    }
+    .ticket__stub {
+        min-height: 6.528vw;
+        padding-inline: 1.667vw;
+    }
+    .ticket__perforation {
+        left: 1.667vw;
+        right: 1.667vw;
+    }
+    .ticket__action {
+        font-size: clamp(28px, 1.945vw, 40px);
+    }
+    .round-arrow {
+        width: clamp(52px, 3.611vw, 72px);
+        height: clamp(52px, 3.611vw, 72px);
+    }
+    .brand-star--1 {
+        --size: clamp(112px, 7.778vw, 200px);
+        top: 12.847vw;
+    }
+    .brand-star--2 {
+        --size: clamp(142px, 9.861vw, 250px);
+        top: 5.903vw;
+    }
+    .brand-star--3 {
+        --size: clamp(64px, 4.444vw, 112px);
+        top: 65.486vw;
+    }
+    .brand-star--4 {
+        --size: clamp(66px, 4.583vw, 116px);
+        top: 69.097vw;
+    }
+    .brand-star--5 {
+        --size: clamp(30px, 2.083vw, 54px);
+        top: 72.083vw;
+    }
+    .brand-stars--tickets .brand-star--3 {
+        top: 24.306vw;
+    }
+    .brand-stars--tickets .brand-star--4 {
+        --size: clamp(29px, 2.014vw, 52px);
+        top: 26.806vw;
+    }
+    .brand-stars--tickets .brand-star--5 {
+        --size: clamp(35px, 2.431vw, 64px);
+        top: 3.819vw;
+    }
+    .visit-faq {
+        padding-top: 1.806vw;
+        padding-bottom: 6.667vw;
+    }
+    .visit-faq__list {
+        width: 77.222%;
+        max-width: none;
+        margin-top: 3.611vw;
+        gap: 1.111vw;
+    }
+    .faq-item summary,
+    .faq-item__question {
+        min-height: 6.945vw;
+        font-size: clamp(34px, 2.361vw, 48px);
+        padding: 2.083vw 2.222vw;
+    }
+    .faq-item__answer {
+        font-size: clamp(20px, 1.389vw, 26px);
+        padding: 0 2.222vw 2.083vw;
+    }
+    .contacts h2 {
+        margin-bottom: 4.444vw;
+    }
+    .contacts__body {
+        height: max(631px, 43.819vw);
+    }
+    .contact-card {
+        top: 4.306vw;
+        width: clamp(480px, 33.333vw, 720px);
+        padding: 3.333vw;
+        gap: 1.945vw;
+    }
+    .contact-card p {
+        font-size: clamp(16px, 1.111vw, 22px);
+    }
+    .contact-card strong {
+        font-size: clamp(48px, 3.333vw, 72px);
+    }
+    .contact-card .button {
+        font-size: clamp(28px, 1.945vw, 36px);
+    }
+    .contact-card__signpost {
+        width: 12.847vw;
+        height: 17.986vw;
+        right: -3.472vw;
+    }
+    .site-footer__inner {
+        grid-template-columns: 11.25vw 10vw 22vw 168px;
+        padding-top: 4.444vw;
+        gap: 4.444vw 28px;
+    }
+    .site-footer__logo img {
+        width: 100%;
+        height: auto;
+    }
+    .site-footer__nav {
+        font-size: clamp(24px, 1.667vw, 32px);
+    }
+    .site-footer__contacts {
+        font-size: clamp(16px, 1.111vw, 22px);
+    }
+    .site-footer__legal,
+    .site-footer__credit {
+        font-size: clamp(14px, 0.973vw, 18px);
+    }
+}

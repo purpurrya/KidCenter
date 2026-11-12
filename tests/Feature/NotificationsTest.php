@@ -8,6 +8,7 @@ use App\Actions\Notifications\NotifyStaff;
 use App\Integrations\Max\MaxClient;
 use App\Integrations\RedSms\RedSmsClient;
 use App\Integrations\RedSms\RedSmsException;
+use App\Integrations\YooKassa\YooKassaClient;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
@@ -25,9 +26,12 @@ class NotificationsTest extends TestCase
             'services.redsms.sender' => 'KIDS',
             'services.max.token' => 'bot-token',
             'services.max.chat_id' => '-100500',
+            'services.yookassa.shop_id' => 'shop',
+            'services.yookassa.secret_key' => 'secret',
         ]);
         $this->app->forgetInstance(RedSmsClient::class);
         $this->app->forgetInstance(MaxClient::class);
+        $this->app->forgetInstance(YooKassaClient::class);
     }
 
     #[Test]
@@ -81,11 +85,16 @@ class NotificationsTest extends TestCase
         Http::fake([
             'cp.redsms.ru/*' => Http::response(['success' => true, 'info' => ['balance' => 1425]]),
             'platform-api.max.ru/*' => Http::response(['user_id' => 1, 'name' => 'Детский центр', 'username' => 'kids_bot']),
+            'api.yookassa.ru/*' => Http::response(['account_id' => '100500', 'test' => true, 'status' => 'enabled', 'fiscalization_enabled' => false]),
         ]);
 
         $this->artisan('integrations:check')
             ->expectsOutputToContain('баланс 1425')
             ->expectsOutputToContain('@kids_bot')
+            ->expectsOutputToContain('магазин 100500, тестовый')
             ->assertSuccessful();
+
+        Http::assertSent(fn (Request $request) => str_starts_with($request->url(), 'https://api.yookassa.ru/v3/me')
+            && $request->header('Authorization')[0] === 'Basic '.base64_encode('shop:secret'));
     }
 }
