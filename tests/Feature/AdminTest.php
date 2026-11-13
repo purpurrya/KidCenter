@@ -7,7 +7,9 @@ namespace Tests\Feature;
 use App\Enums\PageKey;
 use App\Enums\ServiceType;
 use App\Filament\Pages\SiteSettings;
+use App\Filament\Resources\Albums\Pages\CreateAlbum;
 use App\Filament\Resources\Pages\Pages\CreatePage;
+use App\Filament\Resources\Pages\Pages\EditPage;
 use App\Filament\Resources\Pages\Pages\ListPages;
 use App\Filament\Resources\Services\Pages\CreateService;
 use App\Models\Page;
@@ -16,6 +18,8 @@ use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -98,6 +102,35 @@ class AdminTest extends TestCase
         Livewire::test(ListPages::class)
             ->assertActionHidden(TestAction::make('delete')->table($section))
             ->assertActionVisible(TestAction::make('delete')->table($custom));
+    }
+
+    #[Test]
+    public function section_page_hides_fields_it_does_not_use(): void
+    {
+        Livewire::test(EditPage::class, ['record' => Page::forKey(PageKey::Cafe)->getKey()])
+            ->assertActionHidden('delete')
+            ->assertFormFieldHidden('body')
+            ->assertFormFieldHidden('show_in_footer')
+            ->assertFormFieldVisible('lead')
+            ->assertFormFieldVisible('image');
+    }
+
+    #[Test]
+    public function album_photos_go_to_space_gallery(): void
+    {
+        Storage::fake('public');
+
+        Livewire::test(CreateAlbum::class)
+            ->fillForm([
+                'title' => 'Выпускной',
+                'photos' => [['path' => [UploadedFile::fake()->image('party.jpg')], 'caption' => 'Торт']],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $this->get('/space')->assertInertia(fn (Assert $page) => $page
+            ->where('slides', fn ($slides) => collect($slides)->contains('alt', 'Торт'))
+        );
     }
 
     #[Test]

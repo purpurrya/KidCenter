@@ -28,7 +28,7 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $modelLabel = 'сотрудник';
+    protected static ?string $modelLabel = 'сотрудника';
 
     protected static ?string $pluralModelLabel = 'Сотрудники';
 
@@ -49,7 +49,7 @@ class UserResource extends Resource
                     ->minLength(8)
                     ->required(fn (string $operation) => $operation === 'create')
                     ->dehydrated(fn (?string $state) => filled($state))
-                    ->helperText('Пусто — не менять'),
+                    ->helperText(fn (string $operation) => $operation === 'edit' ? 'Пусто — не менять' : null),
             ])
             ->columns(1);
     }

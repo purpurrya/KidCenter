@@ -15,7 +15,6 @@ class EnsureSystemPages
             Page::query()->firstOrCreate(['key' => $key], [
                 'slug' => $key->value,
                 'title' => $key->getLabel(),
-                'show_in_menu' => $key !== PageKey::Home,
                 'sort' => $sort,
             ]);
         }

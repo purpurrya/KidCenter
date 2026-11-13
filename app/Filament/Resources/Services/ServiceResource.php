@@ -27,9 +27,9 @@ class ServiceResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $modelLabel = 'услуга';
+    protected static ?string $modelLabel = 'услугу';
 
-    protected static ?string $pluralModelLabel = 'Комнаты, квесты, пакеты, аниматоры';
+    protected static ?string $pluralModelLabel = 'Услуги';
 
     protected static bool $hasTitleCaseModelLabel = false;
 

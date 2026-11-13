@@ -29,7 +29,7 @@ class MenuCategoryResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
-    protected static ?string $modelLabel = 'категория';
+    protected static ?string $modelLabel = 'категорию';
 
     protected static ?string $pluralModelLabel = 'Категории меню';
 

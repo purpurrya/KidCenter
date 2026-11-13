@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Albums\Schemas;
 
-use App\Filament\Support\Fields;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
@@ -21,7 +20,7 @@ class AlbumForm
                 Section::make()
                     ->columns(2)
                     ->schema([
-                        Fields::titleWithSlug('title', 'Название'),
+                        TextInput::make('title')->label('Название')->required()->maxLength(255),
                         Toggle::make('is_published')->label('Опубликован')->default(true),
                     ]),
                 Repeater::make('photos')
@@ -31,7 +30,7 @@ class AlbumForm
                     ->grid(3)
                     ->addActionLabel('Добавить фото')
                     ->schema([
-                        FileUpload::make('path')->label('')->image()->disk('public')->directory('gallery')->required(),
+                        FileUpload::make('path')->hiddenLabel()->image()->disk('public')->directory('gallery')->required(),
                         TextInput::make('caption')->label('Подпись'),
                     ]),
             ])

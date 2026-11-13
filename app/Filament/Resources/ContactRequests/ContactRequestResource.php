@@ -29,7 +29,7 @@ class ContactRequestResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Заявки';
 
-    protected static ?string $modelLabel = 'заявка';
+    protected static ?string $modelLabel = 'заявку';
 
     protected static ?string $pluralModelLabel = 'Заявки';
 
@@ -72,7 +72,7 @@ class ContactRequestResource extends Resource
                 TextColumn::make('created_at')->label('Получена')->dateTime('d.m.Y H:i')->sortable(),
                 TextColumn::make('name')->label('Имя')->searchable(),
                 TextColumn::make('phone')->label('Телефон')->searchable()->copyable(),
-                TextColumn::make('comment')->label('Комментарий')->limit(60)->placeholder('—'),
+                TextColumn::make('comment')->label('Комментарий')->limit(80)->wrap()->placeholder('—'),
                 TextColumn::make('status')->label('Статус')->badge(),
             ])
             ->filters([
@@ -84,6 +84,8 @@ class ContactRequestResource extends Resource
                     ->label('Обработана')
                     ->icon(Heroicon::OutlinedCheck)
                     ->color('success')
+                    ->modalHeading('Заявка обработана')
+                    ->modalSubmitActionLabel('Сохранить')
                     ->visible(fn (ContactRequest $record) => $record->status === ContactRequestStatus::New)
                     ->schema([
                         Textarea::make('note')->label('Заметка')->placeholder('Перезвонили, записали на субботу'),

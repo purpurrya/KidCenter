@@ -35,12 +35,12 @@ class ServiceForm
                     ->schema([
                         Select::make('type')->label('Раздел')->options(ServiceType::class)->required()->live(),
                         TextInput::make('title')->label('Название')->required()->maxLength(255),
-                        Textarea::make('description')->label('Описание')->rows(3),
+                        Textarea::make('description')->label('Описание')->rows(3)->hidden($is(ServiceType::Room)),
                         Grid::make(2)->schema([
                             TextInput::make('price')->label('Цена')->numeric()->minValue(0)->suffix('₽')->required(),
-                            TextInput::make('price_unit')->label('За что')->placeholder('за команду'),
+                            TextInput::make('price_unit')->label('За что')->placeholder('за команду')->hidden($is(ServiceType::Room, ServiceType::Animator)),
                         ]),
-                        Grid::make(3)->schema([
+                        Grid::make(3)->hidden($is(ServiceType::Package))->schema([
                             TextInput::make('age')->label('Возраст')->placeholder('6–9 лет'),
                             TextInput::make('duration')->label('Длительность')->placeholder('45 минут'),
                             TextInput::make('participants')->label('Участники')->placeholder('2–8 детей'),

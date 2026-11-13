@@ -60,6 +60,7 @@ const icons = { telegram: '/images/telegram.svg', vk: '/images/vk.svg' };
             </div>
             <div class="site-footer__legal">
                 <span class="site-footer__copyright">© {{ site.name }} {{ year }}</span>
+                <span v-if="site.legalInfo" class="site-footer__requisites">{{ site.legalInfo }}</span>
                 <a v-for="document in layout.footer.documents" :key="document.href" :href="document.href">{{ document.title }}</a>
             </div>
             <div class="site-footer__credit">
@@ -75,6 +76,14 @@ const icons = { telegram: '/images/telegram.svg', vk: '/images/vk.svg' };
     font-size: 12px;
     font-weight: 700;
     color: var(--cream);
+}
+.site-footer__legal {
+    flex-wrap: wrap;
+}
+.site-footer__requisites {
+    flex-basis: 100%;
+    order: 1;
+    white-space: pre-line;
 }
 @media (min-width: 768px) {
     .site-footer__nav {

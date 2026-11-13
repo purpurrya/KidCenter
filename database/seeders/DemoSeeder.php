@@ -142,7 +142,7 @@ class DemoSeeder extends Seeder
 
     private function seedGallery(): void
     {
-        $album = Album::query()->firstOrCreate(['slug' => 'space'], ['title' => 'Пространство']);
+        $album = Album::query()->firstOrCreate(['title' => 'Пространство']);
 
         if ($album->photos()->exists()) {
             return;

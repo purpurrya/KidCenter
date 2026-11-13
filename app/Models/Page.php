@@ -18,7 +18,6 @@ use Illuminate\Database\Eloquent\Model;
  * @property ?string $body
  * @property ?string $image
  * @property bool $is_published
- * @property bool $show_in_menu
  * @property bool $show_in_footer
  * @property ?string $seo_title
  * @property ?string $seo_description
@@ -40,7 +39,6 @@ class Page extends Model
         return [
             'key' => PageKey::class,
             'is_published' => 'boolean',
-            'show_in_menu' => 'boolean',
             'show_in_footer' => 'boolean',
         ];
     }

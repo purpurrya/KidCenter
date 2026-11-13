@@ -27,7 +27,7 @@ class PageResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $modelLabel = 'страница';
+    protected static ?string $modelLabel = 'страницу';
 
     protected static ?string $pluralModelLabel = 'Страницы';
 

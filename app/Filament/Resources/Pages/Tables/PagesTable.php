@@ -23,9 +23,8 @@ class PagesTable
                     ->label('Заголовок')
                     ->searchable()
                     ->description(fn (Page $record) => $record->key?->getLabel() ?? '/'.$record->slug),
-                IconColumn::make('is_published')->label('Опубликована')->boolean(),
-                IconColumn::make('show_in_menu')->label('В меню')->boolean(),
-                IconColumn::make('show_in_footer')->label('В подвале')->boolean(),
+                IconColumn::make('is_published')->label('Опубликована')->boolean()->state(fn (Page $record) => $record->key ? null : $record->is_published),
+                IconColumn::make('show_in_footer')->label('В подвале')->boolean()->state(fn (Page $record) => $record->key ? null : $record->show_in_footer),
                 TextColumn::make('updated_at')->label('Изменена')->dateTime('d.m.Y H:i')->sortable(),
             ])
             ->recordActions([

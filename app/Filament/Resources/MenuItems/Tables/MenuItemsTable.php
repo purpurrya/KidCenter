@@ -26,7 +26,7 @@ class MenuItemsTable
                 TextColumn::make('name')->label('Название')->searchable(),
                 TextColumn::make('price')->label('Цена')->money('RUB'),
                 IconColumn::make('in_stop_list')
-                    ->label('Стоп-лист')
+                    ->label('Наличие')
                     ->boolean()
                     ->trueIcon('heroicon-o-no-symbol')
                     ->trueColor('danger')

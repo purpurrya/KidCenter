@@ -7,10 +7,11 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
 const site = computed(() => usePage().props.layout.site);
 const venueCoordinates = site.value.coordinates ?? [131.951206, 43.212514];
+const venueZoom = site.value.mapZoom ?? initialZoom;
 const root = ref(null);
 const host = ref(null);
 const state = ref('waiting');
-const zoom = ref(initialZoom.toFixed(1));
+const zoom = ref(venueZoom.toFixed(1));
 let map, observer, resizeObserver, timer;
 let disposed = false;
 let generation = 0;
@@ -19,7 +20,7 @@ function camera() {
     const desktop = window.matchMedia('(min-width: 768px)').matches;
     return {
         center: venueCoordinates,
-        zoom: initialZoom,
+        zoom: venueZoom,
         bearing: 0,
         pitch: 0,
         padding: {

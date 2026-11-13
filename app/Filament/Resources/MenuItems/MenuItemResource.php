@@ -27,7 +27,7 @@ class MenuItemResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
-    protected static ?string $modelLabel = 'позиция меню';
+    protected static ?string $modelLabel = 'позицию меню';
 
     protected static ?string $pluralModelLabel = 'Меню';
 
