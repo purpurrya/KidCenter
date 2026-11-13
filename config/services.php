@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 return [
-
     'iiko' => [
         'url' => env('IIKO_API_URL', 'https://api-ru.iiko.services'),
         'api_login' => env('IIKO_API_LOGIN', ''),

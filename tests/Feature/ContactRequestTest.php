@@ -108,8 +108,12 @@ class ContactRequestTest extends TestCase
             $this->post('/contact-requests', ['name' => 'Анна', 'phone' => '+79001234567', 'consent' => true]);
         }
 
-        $this->post('/contact-requests', ['name' => 'Анна', 'phone' => '+79001234567', 'consent' => true])
-            ->assertTooManyRequests();
+        $this->from('/contacts')
+            ->post('/contact-requests', ['name' => 'Анна', 'phone' => '+79001234567', 'consent' => true])
+            ->assertRedirect('/contacts')
+            ->assertSessionHasErrors('phone');
+
+        $this->assertSame(5, ContactRequest::query()->count());
     }
 
     #[Test]

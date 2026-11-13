@@ -6,6 +6,7 @@ export interface Link {
 export interface Seo {
     title: string;
     description: string | null;
+    keywords: string | null;
     image: string | null;
     canonical: string;
 }

@@ -1,12 +1,15 @@
 x-app: &app
-  build:
-    context: .
-    target: app
+  image: kidscenter-app
   env_file: .env
   environment:
     DB_CONNECTION: pgsql
     DB_HOST: db
+    DB_PORT: 5432
+    DB_DATABASE: ${DB_DATABASE:-kidscenter}
+    DB_USERNAME: ${DB_USERNAME:-kidscenter}
+    DB_PASSWORD: ${DB_PASSWORD}
     INERTIA_SSR_URL: http://ssr:13714
+    LOG_CHANNEL: stderr
   volumes:
     - storage:/app/storage/app
   depends_on:
@@ -17,6 +20,9 @@ x-app: &app
 services:
   app:
     <<: *app
+    build:
+      context: .
+      target: app
     ports:
       - "${APP_PORT:-8000}:8000"
     command: >
@@ -28,7 +34,13 @@ services:
 
   scheduler:
     <<: *app
+    pull_policy: never
     command: php artisan schedule:work
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_started
 
   ssr:
     build:

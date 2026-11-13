@@ -140,4 +140,25 @@ class AdminTest extends TestCase
         $this->assertCount(1, $settings->phones);
         $this->assertSame([['type' => 'telegram', 'value' => '@new']], $settings->messengers);
     }
+
+    #[Test]
+    public function settings_accept_phone_with_brackets(): void
+    {
+        Livewire::test(SiteSettings::class)
+            ->fillForm(['phones' => [['number' => '+7 (423) 200-00-00', 'label' => 'администратор']]])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('+7 (423) 200-00-00', SiteSetting::current()->phones[0]['number']);
+    }
+
+    #[Test]
+    public function validation_messages_are_in_russian(): void
+    {
+        Livewire::test(SiteSettings::class)
+            ->fillForm(['site_name' => '', 'phones' => [['number' => 'позвоните', 'label' => null]]])
+            ->call('save')
+            ->assertHasFormErrors(['site_name' => 'required'])
+            ->assertSee('Заполните поле');
+    }
 }

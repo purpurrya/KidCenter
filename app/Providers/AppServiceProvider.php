@@ -8,8 +8,11 @@ use App\Integrations\Iiko\IikoClient;
 use App\Integrations\Max\MaxClient;
 use App\Integrations\RedSms\RedSmsClient;
 use App\Integrations\YooKassa\YooKassaClient;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -48,5 +51,11 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
 
         JsonResource::withoutWrapping();
+
+        RateLimiter::for('contact-requests', fn (Request $request) => Limit::perMinutes(10, 5)
+            ->by($request->ip())
+            ->response(fn () => back()->withErrors([
+                'phone' => 'Слишком много заявок с этого устройства. Попробуйте позже или позвоните нам.',
+            ])));
     }
 }

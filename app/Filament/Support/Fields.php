@@ -54,6 +54,7 @@ class Fields
             ->schema([
                 TextInput::make('seo_title')->label('Заголовок страницы (title)')->maxLength(255),
                 TextInput::make('seo_description')->label('Описание (description)')->maxLength(300),
+                TextInput::make('seo_keywords')->label('Ключевые слова (keywords)')->placeholder('через запятую')->maxLength(300),
             ]);
     }
 }

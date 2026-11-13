@@ -19,8 +19,7 @@ class SitemapController extends Controller
                 'lastmod' => $document->updated_at,
             ]));
 
-        return response()
-            ->view('sitemap', ['urls' => $urls])
+        return response('<?xml version="1.0" encoding="UTF-8"?>'."\n".view('sitemap', ['urls' => $urls])->render())
             ->header('Content-Type', 'application/xml');
     }
 }

@@ -57,7 +57,7 @@ export function createElasticStarController() {
         current.state.grabbed = false;
         current.state.element.classList.remove('is-pulled');
         current.state.element.dataset.elasticState = 'settling';
-        targets(current.state, rest); // velocities are deliberately preserved
+        targets(current.state, rest);
         if (current.state.element.hasPointerCapture(current.pointerId)) {
             current.state.element.releasePointerCapture(current.pointerId);
         }

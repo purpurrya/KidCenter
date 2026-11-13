@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { router, usePage } from '@inertiajs/vue3';
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import SiteFooter from '@/site/components/SiteFooter.vue';
 import SiteHeader from '@/site/components/SiteHeader.vue';
 import VisitContactsSection from '@/site/components/VisitContactsSection.vue';
 import { mountPageEntrance } from '@/site/composables/useEntranceMotion';
 import { usePlayfulButtons } from '@/site/composables/usePlayfulButtons';
 import { useTypograph } from '@/site/composables/useTypograph';
-import { page as route, setCurrentUrl } from '@/site/router';
+import { useSiteRoute } from '@/site/router';
 
-const inertiaPage = usePage();
-
-setCurrentUrl(inertiaPage.url);
-watch(() => inertiaPage.url, setCurrentUrl);
+const route = useSiteRoute();
 
 const withContacts = computed(() => ['space', 'rooms', 'quests', 'packages', 'animators'].includes(route.value));
 

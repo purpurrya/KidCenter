@@ -29,6 +29,7 @@ class GetSection
                 title: $key === PageKey::Home ? null : ($page?->seo_title ?: $page?->title ?: $key->getLabel()),
                 description: $page?->seo_description ?: $page?->lead,
                 image: $page?->image,
+                keywords: $page?->seo_keywords,
             ),
         ];
     }

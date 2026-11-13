@@ -74,7 +74,12 @@ class SiteSettings extends Page
                         Repeater::make('phones')
                             ->label('Телефоны')
                             ->schema([
-                                TextInput::make('number')->label('Номер')->tel()->required(),
+                                TextInput::make('number')
+                                    ->label('Номер')
+                                    ->type('tel')
+                                    ->required()
+                                    ->rule('regex:/^\+?[\d\s()\-]{5,25}$/')
+                                    ->validationMessages(['regex' => 'Номер может содержать цифры, пробелы, скобки, дефис и плюс в начале.']),
                                 TextInput::make('label')->label('Подпись')->placeholder('администратор'),
                             ])
                             ->columns(2)
@@ -115,6 +120,7 @@ class SiteSettings extends Page
                     ->schema([
                         TextInput::make('seo_title')->label('Заголовок главной (title)'),
                         TextInput::make('seo_description')->label('Описание (description)')->maxLength(300),
+                        TextInput::make('seo_keywords')->label('Ключевые слова (keywords)')->placeholder('через запятую')->maxLength(300),
                         FileUpload::make('og_image')->label('Картинка для соцсетей')->image()->disk('public')->directory('site'),
                     ]),
             ]);

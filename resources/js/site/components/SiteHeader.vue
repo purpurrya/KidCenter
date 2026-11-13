@@ -2,9 +2,10 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import UiIcon from './UiIcon.vue';
-import { cataloguePath, page, sectionHref } from '../router';
+import { cataloguePath, sectionHref, useSiteRoute } from '../router';
 import { trapDialogTab } from '../composables/trapDialogTab';
 
+const page = useSiteRoute();
 const layout = computed(() => usePage().props.layout);
 const site = computed(() => layout.value.site);
 const phone = computed(() => layout.value.phones[0] ?? null);
@@ -33,7 +34,7 @@ let desktop;
 let previousOverflow;
 
 function linkHref(item) {
-    return item.path || sectionHref(item.hash);
+    return item.path || sectionHref(page.value, item.hash);
 }
 
 function measure() {

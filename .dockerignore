@@ -5,9 +5,15 @@ vendor
 public/build
 public/hot
 public/storage
+public/frankenphp-worker.php
 bootstrap/ssr
+bootstrap/cache/*
+!bootstrap/cache/.gitignore
+storage/app/public/*
+!storage/app/public/.gitignore
 storage/logs/*
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
 database/database.sqlite
+.phpunit.result.cache

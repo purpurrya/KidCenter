@@ -183,5 +183,17 @@ class PublicPagesTest extends TestCase
             ->assertHeader('Content-Type', 'application/xml')
             ->assertSee(url('/party-rooms'))
             ->assertSee(url('/documents/offer'));
+
+        $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', $this->get('/sitemap.xml')->getContent());
+    }
+
+    #[Test]
+    public function seo_keywords_come_from_page_or_site_defaults(): void
+    {
+        SiteSetting::current()->update(['seo_keywords' => 'детский центр, Владивосток']);
+        Page::query()->where('slug', 'safety')->update(['seo_keywords' => 'безопасность, правила']);
+
+        $this->get('/safety')->assertInertia(fn (Assert $page) => $page->where('seo.keywords', 'безопасность, правила'));
+        $this->get('/cafe')->assertInertia(fn (Assert $page) => $page->where('seo.keywords', 'детский центр, Владивосток'));
     }
 }

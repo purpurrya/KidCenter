@@ -27,7 +27,7 @@ Route::get('/documents', [DocumentController::class, 'index'])->name('documents'
 Route::get('/documents/{slug}', [DocumentController::class, 'show'])->name('documents.show');
 
 Route::post('/contact-requests', ContactRequestController::class)
-    ->middleware('throttle:5,10')
+    ->middleware('throttle:contact-requests')
     ->name('contact-requests.store');
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

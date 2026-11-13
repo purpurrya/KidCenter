@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $show_in_footer
  * @property ?string $seo_title
  * @property ?string $seo_description
+ * @property ?string $seo_keywords
  */
 #[Guarded(['id'])]
 class Page extends Model

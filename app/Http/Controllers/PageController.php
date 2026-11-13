@@ -27,6 +27,7 @@ class PageController extends Controller
                 title: $page->seo_title ?: $page->title,
                 description: $page->seo_description ?: $page->lead ?: $page->body,
                 image: $page->image,
+                keywords: $page->seo_keywords,
             ),
         ]);
     }

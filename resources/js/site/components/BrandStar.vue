@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useElasticStar } from '../composables/useElasticStars';
 
 const props = defineProps({
-    index: { type: Number, default: undefined }, // optional composition slot
+    index: { type: Number, default: undefined },
     size: { type: [Number, String], default: undefined },
     color: { type: String, default: undefined },
     rotation: { type: Number, default: undefined },

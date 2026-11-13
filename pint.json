@@ -23,5 +23,8 @@
         "bootstrap/cache",
         "bootstrap/ssr",
         "storage"
+    ],
+    "notPath": [
+        "public/frankenphp-worker.php"
     ]
 }

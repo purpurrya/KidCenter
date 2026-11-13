@@ -1,5 +1,5 @@
-import { router } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
 export const cataloguePath = '/tickets-and-services/';
 
@@ -15,16 +15,20 @@ const routes = {
     '/contacts': 'contacts',
 };
 
-const currentPath = ref('/');
+export function routeName(url) {
+    const path = new URL(url, 'http://localhost').pathname.replace(/\/+$/, '') || '/';
 
-export const page = computed(() => routes[currentPath.value.replace(/\/+$/, '') || '/'] ?? 'page');
-
-export function setCurrentUrl(url) {
-    currentPath.value = new URL(url, 'http://localhost').pathname;
+    return routes[path] ?? 'page';
 }
 
-export function sectionHref(hash) {
-    return page.value === 'home' ? `#${hash}` : `/#${hash}`;
+export function useSiteRoute() {
+    const inertiaPage = usePage();
+
+    return computed(() => routeName(inertiaPage.url));
+}
+
+export function sectionHref(route, hash) {
+    return route === 'home' ? `#${hash}` : `/#${hash}`;
 }
 
 export function navigate(href) {

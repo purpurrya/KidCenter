@@ -20,9 +20,6 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Только для локальной разработки.
- */
 class DemoSeeder extends Seeder
 {
     public function run(): void
@@ -174,9 +171,6 @@ class DemoSeeder extends Seeder
         User::query()->updateOrCreate(['email' => $email], ['name' => 'Админ', 'password' => $password]);
     }
 
-    /**
-     * Картинки из макета копируются в хранилище, чтобы в админке их можно было заменить.
-     */
     private function image(?string $publicPath): ?string
     {
         if ($publicPath === null) {

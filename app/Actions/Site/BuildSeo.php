@@ -11,10 +11,9 @@ use Illuminate\Support\Str;
 class BuildSeo
 {
     /**
-     * @param  ?string  $description  можно передать HTML, из него возьмётся начало текста
-     * @return array{title: string, description: ?string, image: ?string, canonical: string}
+     * @return array{title: string, description: ?string, keywords: ?string, image: ?string, canonical: string}
      */
-    public function handle(?string $title = null, ?string $description = null, ?string $image = null): array
+    public function handle(?string $title = null, ?string $description = null, ?string $image = null, ?string $keywords = null): array
     {
         $settings = SiteSetting::current();
 
@@ -25,6 +24,7 @@ class BuildSeo
                 ? "{$title} — {$settings->site_name}"
                 : ($settings->seo_title ?: $settings->site_name),
             'description' => $this->excerpt($description) ?: $settings->seo_description,
+            'keywords' => $keywords ?: $settings->seo_keywords,
             'image' => $image ? Storage::disk('public')->url($image) : null,
             'canonical' => url()->current(),
         ];
