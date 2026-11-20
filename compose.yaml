@@ -24,7 +24,7 @@ services:
       context: .
       target: app
     ports:
-      - "${APP_PORT:-8000}:8000"
+      - "${APP_PORT:-80}:8000"
     command: >
       sh -c "php artisan migrate --force
       && php artisan db:seed --force

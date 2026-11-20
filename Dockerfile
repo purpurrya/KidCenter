@@ -23,7 +23,8 @@ CMD ["node", "bootstrap/ssr/ssr.js"]
 
 FROM dunglas/frankenphp:1-php8.4 AS app
 RUN install-php-extensions pdo_pgsql intl zip pcntl opcache bcmath gd \
-    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf 'upload_max_filesize = 20M\npost_max_size = 25M\nmemory_limit = 256M\n' > "$PHP_INI_DIR/conf.d/app.ini"
 WORKDIR /app
 COPY --from=vendor /app /app
 COPY --from=assets /app/public/build ./public/build

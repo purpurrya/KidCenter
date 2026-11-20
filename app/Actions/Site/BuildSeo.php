@@ -36,6 +36,6 @@ class BuildSeo
             return null;
         }
 
-        return Str::of(strip_tags($html))->squish()->limit(160)->value();
+        return Str::of(strip_tags(str_replace('<', ' <', $html)))->squish()->limit(160)->value();
     }
 }

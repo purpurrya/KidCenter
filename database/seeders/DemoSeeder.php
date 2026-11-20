@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Actions\Content\EnsureSystemPages;
 use App\Enums\LegalDocumentKind;
 use App\Enums\PageKey;
 use App\Models\Album;
@@ -22,15 +23,15 @@ use Illuminate\Support\Facades\Storage;
 
 class DemoSeeder extends Seeder
 {
-    public function run(): void
+    public function run(EnsureSystemPages $systemPages): void
     {
-        $this->call(DatabaseSeeder::class);
+        $systemPages->handle();
 
         $content = json_decode(File::get(database_path('seeders/demo/content.json')), true);
 
         $this->seedSettings();
-        $this->seedPages();
-        $this->seedLegalDocuments();
+        $this->seedPages($content['pages']);
+        $this->seedLegalDocuments($content['documents']);
 
         foreach ($content['tickets'] as $sort => $ticket) {
             Ticket::query()->firstOrCreate(['title' => $ticket['title']], [...$ticket, 'sort' => $sort]);
@@ -77,9 +78,15 @@ class DemoSeeder extends Seeder
 
     private function seedSettings(): void
     {
-        SiteSetting::current()->update([
+        $settings = SiteSetting::current();
+
+        if (filled($settings->address)) {
+            return;
+        }
+
+        $settings->update([
             'site_name' => 'Балаганчик',
-            'email' => 'hello@example.ru',
+            'email' => 'feip@feip.co',
             'phones' => [['number' => '+7 (423) 200-00-00', 'label' => null]],
             'messengers' => [
                 ['type' => 'telegram', 'value' => '@balaganchik'],
@@ -101,7 +108,8 @@ class DemoSeeder extends Seeder
         ]);
     }
 
-    private function seedPages(): void
+    /** @param  array<string, string>  $bodies */
+    private function seedPages(array $bodies): void
     {
         $leads = [
             PageKey::Space->value => 'Горки, лабиринты и город профессий — для первых открытий малышей и больших приключений детей постарше.',
@@ -118,13 +126,14 @@ class DemoSeeder extends Seeder
         foreach (['safety' => 'Безопасность', 'rules' => 'Правила посещения'] as $slug => $title) {
             Page::query()->firstOrCreate(['slug' => $slug], [
                 'title' => $title,
-                'body' => '<p>Текст предоставит заказчик.</p>',
+                'body' => $bodies[$slug],
                 'show_in_footer' => true,
             ]);
         }
     }
 
-    private function seedLegalDocuments(): void
+    /** @param  array<string, string>  $bodies */
+    private function seedLegalDocuments(array $bodies): void
     {
         $documents = [
             'privacy-policy' => [LegalDocumentKind::Privacy, 'Политика конфиденциальности'],
@@ -135,7 +144,7 @@ class DemoSeeder extends Seeder
             LegalDocument::query()->firstOrCreate(['slug' => $slug], [
                 'kind' => $kind,
                 'title' => $title,
-                'body' => '<p>Текст предоставит заказчик.</p>',
+                'body' => $bodies[$slug],
             ]);
         }
     }

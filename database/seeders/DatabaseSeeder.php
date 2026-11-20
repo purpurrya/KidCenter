@@ -14,5 +14,9 @@ class DatabaseSeeder extends Seeder
     {
         SiteSetting::current();
         $systemPages->handle();
+
+        if (config('app.demo_content')) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }

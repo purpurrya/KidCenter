@@ -196,4 +196,12 @@ class PublicPagesTest extends TestCase
         $this->get('/safety')->assertInertia(fn (Assert $page) => $page->where('seo.keywords', 'безопасность, правила'));
         $this->get('/cafe')->assertInertia(fn (Assert $page) => $page->where('seo.keywords', 'детский центр, Владивосток'));
     }
+
+    #[Test]
+    public function description_from_text_keeps_spaces_between_blocks(): void
+    {
+        Page::query()->where('slug', 'safety')->update(['lead' => null, 'body' => '<p>Первый абзац.</p><h2>Заголовок</h2><ul><li>Пункт</li></ul>']);
+
+        $this->get('/safety')->assertInertia(fn (Assert $page) => $page->where('seo.description', 'Первый абзац. Заголовок Пункт'));
+    }
 }

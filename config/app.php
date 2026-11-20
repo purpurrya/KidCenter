@@ -13,6 +13,8 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'Asia/Vladivostok'),
 
+    'demo_content' => (bool) env('DEMO_CONTENT', false),
+
     'locale' => env('APP_LOCALE', 'ru'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
