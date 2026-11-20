@@ -21,7 +21,7 @@ COPY --from=assets /app/bootstrap/ssr ./bootstrap/ssr
 EXPOSE 13714
 CMD ["node", "bootstrap/ssr/ssr.js"]
 
-FROM dunglas/frankenphp:1-php8.4 AS app
+FROM dunglas/frankenphp:1-php8.4 AS prod
 RUN install-php-extensions pdo_pgsql intl zip pcntl opcache bcmath gd \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && printf 'upload_max_filesize = 20M\npost_max_size = 25M\nmemory_limit = 256M\n' > "$PHP_INI_DIR/conf.d/app.ini"
