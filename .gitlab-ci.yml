@@ -1,0 +1,16 @@
+stages:
+  # - image
+  - deploy
+
+
+
+# ---------------------------------------------------------------------------
+# Deploy
+# ---------------------------------------------------------------------------
+
+include:
+  - project: ci/feip-dev-php-gitlab-ci-config
+    file:
+      - argocd/deploy.develop.yaml
+      - argocd/deploy.master.yaml
+      
