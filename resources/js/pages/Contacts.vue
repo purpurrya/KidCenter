@@ -46,7 +46,7 @@ const [city, ...street] = (site.value.address ?? '').split(',');
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Построить маршрут
+                    Как добраться
                 </a>
                 <div class="contacts-page__signpost" data-reveal="fade" aria-hidden="true">
                     <img src="/images/contacts/signpost.webp" alt="" width="185" height="259" />

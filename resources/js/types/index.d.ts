@@ -28,7 +28,6 @@ export interface Layout {
         workingDays: string | null;
         workingHours: string | null;
         legalInfo: string | null;
-        accountUrl: string | null;
         bookingUrl: string | null;
         privacyUrl: string | null;
         routeUrl: string | null;
@@ -100,8 +99,10 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             layout: Layout;
+            customer: { phone: string } | null;
             flash: {
                 contactRequestSent: boolean;
+                loginCodeSent: string | null;
             };
         };
     }

@@ -26,7 +26,7 @@ const street = computed(() => site.value.address?.split(',').slice(1).join(',').
                     <strong>{{ site.workingHours }}</strong>
                 </div>
                 <a v-if="site.routeUrl" class="button" :href="site.routeUrl" target="_blank" rel="noopener noreferrer"
-                    >Построить маршрут</a
+                    >Как добраться</a
                 >
                 <div class="contact-card__signpost-window" data-reveal="signpost" aria-hidden="true">
                     <img

@@ -4,11 +4,13 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import UiIcon from './UiIcon.vue';
 import { cataloguePath, sectionHref, useSiteRoute } from '../router';
 import { trapDialogTab } from '../composables/trapDialogTab';
+import { useAccountLogin } from '../composables/useAccountLogin';
 
 const page = useSiteRoute();
 const layout = computed(() => usePage().props.layout);
 const site = computed(() => layout.value.site);
 const phone = computed(() => layout.value.phones[0] ?? null);
+const { openAccount } = useAccountLogin();
 const nav = [
     { label: 'Пространство', path: '/space/', route: 'space' },
     { label: 'Билеты и услуги', path: cataloguePath, route: 'tickets' },
@@ -73,6 +75,16 @@ function onClosed() {
     else document.getElementById('main')?.focus({ preventScroll: true });
     restoreFocus = true;
 }
+async function openFromMenu() {
+    if (menu.value?.open) {
+        const closed = new Promise((resolve) => menu.value.addEventListener('close', resolve, { once: true }));
+        await closeMenu(true);
+        await closed;
+    }
+    await nextTick();
+    openAccount();
+}
+
 function closeForNavigation() {
     restoreFocus = false;
     closeMenu();
@@ -222,15 +234,9 @@ onBeforeUnmount(() => {
                 <a v-if="phone" class="site-header__phone" :href="phone.href" :aria-label="'Позвонить: ' + phone.number">
                     <UiIcon name="phoneFill" /><span>{{ phone.number }}</span>
                 </a>
-                <a
-                    v-if="site.accountUrl"
-                    class="button button--small site-header__account"
-                    :href="site.accountUrl"
-                    target="_blank"
-                    rel="noopener"
+                <a class="button button--small site-header__account" href="/account/" @click.prevent="openAccount"
+                    >Личный кабинет</a
                 >
-                    Личный кабинет
-                </a>
                 <button
                     ref="burger"
                     type="button"
@@ -282,15 +288,7 @@ onBeforeUnmount(() => {
             </nav>
             <div class="mobile-drawer__bottom">
                 <a v-if="phone" :href="phone.href" class="mobile-drawer__phone"><UiIcon name="phoneFill" />{{ phone.number }}</a>
-                <a
-                    v-if="site.accountUrl"
-                    class="button mobile-drawer__account"
-                    :href="site.accountUrl"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    Личный кабинет
-                </a>
+                <a class="button mobile-drawer__account" href="/account/" @click.prevent="openFromMenu">Личный кабинет</a>
             </div>
         </dialog>
     </Teleport>

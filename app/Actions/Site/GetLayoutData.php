@@ -33,7 +33,6 @@ class GetLayoutData
                 'workingDays' => $settings->working_days,
                 'workingHours' => $settings->working_hours,
                 'legalInfo' => $settings->legal_info,
-                'accountUrl' => $settings->lime_account_url,
                 'bookingUrl' => $settings->lime_booking_url,
                 'privacyUrl' => $this->privacyUrl(),
                 'routeUrl' => $routes['yandex'] ?? null,

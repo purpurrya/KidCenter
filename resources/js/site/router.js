@@ -13,6 +13,8 @@ const routes = {
     '/animators': 'animators',
     '/cafe': 'cafe',
     '/contacts': 'contacts',
+    '/account': 'account',
+    '/account/children': 'account-children',
 };
 
 export function routeName(url) {

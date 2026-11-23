@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Account\AccountController;
+use App\Http\Controllers\Account\ChildController;
+use App\Http\Controllers\Account\LoginController;
 use App\Http\Controllers\ContactRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
@@ -29,6 +32,20 @@ Route::get('/documents/{slug}', [DocumentController::class, 'show'])->name('docu
 Route::post('/contact-requests', ContactRequestController::class)
     ->middleware('throttle:contact-requests')
     ->name('contact-requests.store');
+
+Route::middleware('throttle:login-codes')->group(function (): void {
+    Route::post('/account/code', [LoginController::class, 'code'])->name('account.code');
+    Route::post('/account/login', [LoginController::class, 'login'])->name('account.login');
+});
+
+Route::middleware('auth:customer')->prefix('account')->group(function (): void {
+    Route::get('/', [AccountController::class, 'visits'])->name('account');
+    Route::get('/children', [AccountController::class, 'children'])->name('account.children');
+    Route::post('/children', [ChildController::class, 'store'])->name('account.children.store');
+    Route::put('/children/{child}', [ChildController::class, 'update'])->whereNumber('child')->name('account.children.update');
+    Route::delete('/children/{child}', [ChildController::class, 'destroy'])->whereNumber('child')->name('account.children.destroy');
+    Route::post('/logout', [LoginController::class, 'logout'])->name('account.logout');
+});
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 

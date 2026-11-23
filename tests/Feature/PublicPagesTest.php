@@ -121,13 +121,12 @@ class PublicPagesTest extends TestCase
     #[Test]
     public function layout_has_contacts_and_lime_links(): void
     {
-        SiteSetting::current()->update(['lime_account_url' => 'https://lime.example/account']);
+        SiteSetting::current()->update(['lime_booking_url' => 'https://lime.example/booking']);
 
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->where('layout.phones.0.href', 'tel:+74232000000')
             ->where('layout.messengers.0.href', 'https://t.me/balaganchik')
-            ->where('layout.site.accountUrl', 'https://lime.example/account')
-            ->where('layout.site.bookingUrl', null)
+            ->where('layout.site.bookingUrl', 'https://lime.example/booking')
             ->where('layout.site.legalInfo', fn (string $info) => str_contains($info, 'ИНН'))
             ->where('layout.site.routeUrl', 'https://yandex.ru/maps/?rtext=~43.212514%2C131.951206&rtt=auto')
             ->where('layout.site.coordinates', [131.951206, 43.212514])

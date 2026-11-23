@@ -29,7 +29,7 @@ class Page extends Model
     use Publishable;
 
     public const RESERVED_SLUGS = [
-        'admin', 'tickets-and-services', 'space', 'party-rooms', 'quests', 'party-packages',
+        'admin', 'account', 'tickets-and-services', 'space', 'party-rooms', 'quests', 'party-packages',
         'animators', 'cafe', 'contacts', 'documents', 'contact-requests', 'storage', 'images',
         'fonts', 'build', 'sitemap.xml', 'robots.txt', 'up', 'livewire',
     ];

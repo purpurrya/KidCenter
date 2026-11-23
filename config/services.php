@@ -16,6 +16,7 @@ return [
         'api_key' => env('REDSMS_API_KEY', ''),
         'sender' => env('REDSMS_SENDER', ''),
         'route' => env('REDSMS_ROUTE', 'sms'),
+        'test_code' => env('REDSMS_TEST_CODE', ''),
     ],
 
     'max' => [

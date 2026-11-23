@@ -2,10 +2,12 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { cataloguePath } from '../router';
+import { useAccountLogin } from '../composables/useAccountLogin';
 
 const layout = computed(() => usePage().props.layout);
 const site = computed(() => layout.value.site);
 const year = new Date().getFullYear();
+const { openAccount } = useAccountLogin();
 
 const links = computed(() => [
     { label: 'Пространство', path: '/space/' },
@@ -30,7 +32,7 @@ const icons = { telegram: '/images/telegram.svg', vk: '/images/vk.svg' };
             </picture>
             <nav class="site-footer__nav" aria-label="Навигация в подвале">
                 <a v-for="item in links" :key="item.path" :href="item.path">{{ item.label }}</a>
-                <a v-if="site.accountUrl" :href="site.accountUrl" target="_blank" rel="noopener">Личный кабинет</a>
+                <a href="/account/" @click.prevent="openAccount">Личный кабинет</a>
             </nav>
             <div class="site-footer__contacts">
                 {{ site.address }}<br />{{ [site.venue, site.floor].filter(Boolean).join(', ') }}<br /><span>{{
@@ -89,6 +91,9 @@ const icons = { telegram: '/images/telegram.svg', vk: '/images/vk.svg' };
     .site-footer__nav {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 32px;
+    }
+    .site-footer__legal {
+        contain: inline-size;
     }
 }
 @media (min-width: 1280px) {

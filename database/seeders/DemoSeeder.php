@@ -135,8 +135,8 @@ class DemoSeeder extends Seeder
     private function seedLegalDocuments(array $bodies): void
     {
         $documents = [
-            'privacy-policy' => [LegalDocumentKind::Privacy, 'Политика конфиденциальности'],
-            'offer' => [LegalDocumentKind::Offer, 'Пользовательское соглашение'],
+            'privacy-policy' => [LegalDocumentKind::Privacy, 'Политика обработки персональных данных'],
+            'offer' => [LegalDocumentKind::Offer, 'Публичный договор'],
         ];
 
         foreach ($documents as $slug => [$kind, $title]) {

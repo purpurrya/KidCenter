@@ -16,6 +16,7 @@
 @import './site/cafe.css';
 @import './site/contacts.css';
 @import './site/venue-map.css';
+@import './site/account.css';
 
 .text-page {
     display: grid;

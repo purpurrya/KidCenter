@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Customer;
 use App\Models\User;
 
 return [
@@ -15,6 +16,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'customer' => [
+            'driver' => 'session',
+            'provider' => 'customers',
+        ],
     ],
 
     'providers' => [
@@ -23,6 +29,10 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
+        'customers' => [
+            'driver' => 'eloquent',
+            'model' => Customer::class,
+        ],
     ],
 
     'passwords' => [

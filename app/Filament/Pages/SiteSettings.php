@@ -58,10 +58,6 @@ class SiteSettings extends Page
                             TextInput::make('working_days')->label('Дни работы')->placeholder('Ежедневно'),
                             TextInput::make('working_hours')->label('Часы')->placeholder('10:00–22:00'),
                         ]),
-                        TextInput::make('lime_account_url')
-                            ->label('Личный кабинет в Lime')
-                            ->url()
-                            ->helperText('Без ссылки кнопки не будет'),
                         TextInput::make('lime_booking_url')
                             ->label('Бронирование в Lime')
                             ->url()

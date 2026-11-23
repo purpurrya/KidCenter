@@ -57,5 +57,11 @@ class AppServiceProvider extends ServiceProvider
             ->response(fn () => back()->withErrors([
                 'phone' => 'Слишком много заявок с этого устройства. Попробуйте позже или позвоните нам.',
             ])));
+
+        RateLimiter::for('login-codes', fn (Request $request) => Limit::perMinutes(10, 10)
+            ->by($request->ip())
+            ->response(fn () => back()->withErrors([
+                'phone' => 'Слишком много попыток. Попробуйте через несколько минут.',
+            ])));
     }
 }

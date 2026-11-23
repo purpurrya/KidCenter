@@ -53,6 +53,7 @@ class AdminTest extends TestCase
             ['/admin/legal-documents'],
             ['/admin/menu-items'],
             ['/admin/menu-categories'],
+            ['/admin/customers'],
             ['/admin/users'],
             ['/admin/site-settings'],
         ];
@@ -160,7 +161,7 @@ class AdminTest extends TestCase
         Livewire::test(SiteSettings::class)
             ->fillForm([
                 'site_name' => 'Новое имя',
-                'lime_account_url' => 'https://lime.example/account',
+                'lime_booking_url' => 'https://lime.example/booking',
                 'phones' => [['number' => '+7 423 111-11-11', 'label' => null]],
                 'messengers' => [['type' => 'telegram', 'value' => '@new']],
             ])
@@ -169,7 +170,7 @@ class AdminTest extends TestCase
 
         $settings = SiteSetting::current();
         $this->assertSame('Новое имя', $settings->site_name);
-        $this->assertSame('https://lime.example/account', $settings->lime_account_url);
+        $this->assertSame('https://lime.example/booking', $settings->lime_booking_url);
         $this->assertCount(1, $settings->phones);
         $this->assertSame([['type' => 'telegram', 'value' => '@new']], $settings->messengers);
     }

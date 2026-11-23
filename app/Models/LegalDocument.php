@@ -24,6 +24,9 @@ class LegalDocument extends Model
 {
     use Publishable;
 
+    /** @var array<string, int> */
+    protected $attributes = ['version' => 1];
+
     protected function casts(): array
     {
         return [
