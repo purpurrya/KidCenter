@@ -1,12 +1,15 @@
 <script setup>
 import { usePage } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { createBrandMapStyle, initialZoom } from '../maps/balaganchik-style';
+import { createBrandMapStyle, initialZoom, venueMapBounds } from '../maps/balaganchik-style';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
 const site = computed(() => usePage().props.layout.site);
 const venueCoordinates = site.value.coordinates ?? [131.951206, 43.212514];
+const [[west, south], [east, north]] = venueMapBounds;
+const [longitude, latitude] = venueCoordinates;
+const withinCoverage = longitude >= west && longitude <= east && latitude >= south && latitude <= north;
 const venueZoom = site.value.mapZoom ?? initialZoom;
 const root = ref(null);
 const host = ref(null);
@@ -55,6 +58,8 @@ async function initialize() {
             ...camera(),
             minZoom: 10,
             maxZoom: 19,
+            maxBounds: venueMapBounds,
+            renderWorldCopies: false,
             cooperativeGestures: true,
             attributionControl: { compact: true },
             locale: {
@@ -114,6 +119,10 @@ async function initialize() {
     }
 }
 onMounted(() => {
+    if (!withinCoverage) {
+        state.value = 'outside-coverage';
+        return;
+    }
     resizeObserver = new ResizeObserver(() => {
         if (map) {
             map.resize();
@@ -151,16 +160,20 @@ onBeforeUnmount(() => {
         role="region"
         :aria-label="`Интерактивная карта: ${site.name}, ${site.address}`"
     >
-        <div v-if="state !== 'ready'" class="venue-map__fallback" aria-hidden="true"></div>
+        <div v-if="withinCoverage && state !== 'ready'" class="venue-map__fallback" aria-hidden="true"></div>
         <div ref="host" class="venue-map__canvas"></div>
         <button v-if="state === 'ready'" class="venue-map__recenter" type="button" @click="recenter">К центру</button>
         <div v-if="state === 'loading'" class="venue-map__status" role="status">Загружаем карту…</div>
+        <div v-if="state === 'outside-coverage'" class="venue-map__status venue-map__status--error" role="status">
+            <p>Этот адрес за пределами локальной карты.</p>
+            <a v-if="site.routeUrl" :href="site.routeUrl" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+        </div>
         <div v-if="state === 'error'" class="venue-map__status venue-map__status--error" role="status">
             <p>Не удалось загрузить карту. Проверьте соединение.</p>
             <button type="button" @click="initialize">Повторить</button>
         </div>
         <a
-            v-if="state !== 'ready'"
+            v-if="withinCoverage && state !== 'ready'"
             class="venue-map__fallback-credit"
             href="https://www.openstreetmap.org/copyright"
             target="_blank"

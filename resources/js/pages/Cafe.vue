@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import SeoHead from '@/components/SeoHead.vue';
+import { useCatalogueScrollSpy } from '@/site/composables/useCatalogueScrollSpy';
 import type { MenuCategory, SectionPage, Seo } from '@/types';
 
-defineProps<{
+const props = defineProps<{
     page: SectionPage;
     seo: Seo;
     categories: MenuCategory[];
 }>();
 
-const active = ref('all');
+const categoriesNav = ref<HTMLElement | null>(null);
+const sectionIds = computed(() => props.categories.map((category) => `cafe-${category.id}`));
+const { activeId } = useCatalogueScrollSpy({ nav: categoriesNav, sectionIds });
+const sectionId = (id: string) => `cafe-${id}`;
 const money = (value: number) => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
 
 function navigateCategory(event: MouseEvent, id: string) {
@@ -18,8 +22,7 @@ function navigateCategory(event: MouseEvent, id: string) {
     }
 
     event.preventDefault();
-    active.value = id;
-    const hash = id === 'all' ? '#cafe-menu' : '#cafe-' + id;
+    const hash = id === 'all' ? '#cafe-menu' : '#' + sectionId(id);
 
     if (location.hash !== hash) {
         history.pushState(history.state, '', hash);
@@ -40,25 +43,25 @@ function navigateCategory(event: MouseEvent, id: string) {
         </header>
         <div class="cafe-page__layout">
             <div id="cafe-menu" class="cafe-catalogue">
-                <nav v-if="categories.length > 1" class="cafe-categories" aria-label="Категории меню">
+                <nav v-if="categories.length > 1" ref="categoriesNav" class="cafe-categories" aria-label="Категории меню">
                     <a
                         href="#cafe-menu"
-                        :aria-current="active === 'all' ? 'location' : undefined"
+                        :aria-current="activeId === null ? 'location' : undefined"
                         @click="navigateCategory($event, 'all')"
                         >Все</a
                     >
                     <a
                         v-for="category in categories"
                         :key="category.id"
-                        :href="'#cafe-' + category.id"
-                        :aria-current="active === category.id ? 'location' : undefined"
+                        :href="'#' + sectionId(category.id)"
+                        :aria-current="activeId === sectionId(category.id) ? 'location' : undefined"
                         @click="navigateCategory($event, category.id)"
                         >{{ category.title }}</a
                     >
                 </nav>
                 <section
                     v-for="category in categories"
-                    :id="'cafe-' + category.id"
+                    :id="sectionId(category.id)"
                     :key="category.id"
                     class="cafe-menu-section"
                     :aria-labelledby="'cafe-heading-' + category.id"

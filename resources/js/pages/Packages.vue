@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SeoHead from '@/components/SeoHead.vue';
+import CardLinkTitle from '@/site/components/CardLinkTitle.vue';
 import BrandStars from '@/site/components/BrandStars.vue';
 import UiIcon from '@/site/components/UiIcon.vue';
 import { useBooking } from '@/site/composables/useBooking';
@@ -105,7 +106,7 @@ const directions = [
                     <div class="direction-card__media">
                         <img :src="item.image" :alt="item.alt" width="655" height="641" loading="lazy" />
                     </div>
-                    <h3>{{ item.title }}</h3>
+                    <h3><CardLinkTitle :title="item.title" /></h3>
                     <a class="packages-services__link" :href="item.href" :aria-label="item.title"></a>
                 </article>
             </div>

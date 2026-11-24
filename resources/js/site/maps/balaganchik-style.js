@@ -1,4 +1,10 @@
 export const initialZoom = 15.7;
+export const venueMapBounds = [
+    [131.75, 43.02],
+    [132.16, 43.4],
+];
+
+const mapAssetRoot = '/maps/vladivostok-v1';
 
 export function createBrandMapStyle() {
     const roadWidth = ['interpolate', ['linear'], ['zoom'], 10, 1, 14, 3, 17, 12, 20, 28];
@@ -6,11 +12,14 @@ export function createBrandMapStyle() {
     return {
         version: 8,
         name: 'Балаганчик — сливочный, бирюза, золото',
-        glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+        glyphs: `${globalThis.location.origin}${mapAssetRoot}/fonts/{fontstack}/{range}.pbf`,
         sources: {
             openmaptiles: {
                 type: 'vector',
-                url: 'https://tiles.openfreemap.org/planet',
+                tiles: [`${globalThis.location.origin}${mapAssetRoot}/tiles/{z}/{x}/{y}.pbf`],
+                minzoom: 10,
+                maxzoom: 14,
+                bounds: venueMapBounds.flat(),
                 attribution:
                     '<a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>',
             },

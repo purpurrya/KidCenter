@@ -1,0 +1,218 @@
+.news-section,
+.news-detail {
+    padding-block: clamp(36px, 6vw, 88px);
+}
+
+.news-section__title {
+    font: clamp(42px, 6vw, 80px)/1 var(--display);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.news-section__title span {
+    color: var(--red);
+}
+
+.news-section--home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title all' 'cards cards';
+    align-items: center;
+    column-gap: 24px;
+}
+
+.news-section--home .news-section__title {
+    grid-area: title;
+}
+
+.news-section--home .news-grid {
+    grid-area: cards;
+}
+
+.news-section__all {
+    grid-area: all;
+    justify-self: end;
+}
+
+.news-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: clamp(24px, 4vw, 48px);
+}
+
+.news-pagination :is(a, span) {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.news-pagination :is([aria-current], a:hover) {
+    background: var(--red);
+    color: var(--cream);
+}
+
+.news-pagination svg {
+    width: 20px;
+    height: 20px;
+}
+
+.news-pagination__back {
+    transform: rotate(180deg);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+    margin-top: clamp(20px, 3vw, 40px);
+}
+
+.news-card {
+    min-width: 0;
+    background: #fff;
+}
+
+.news-card a {
+    display: block;
+    height: 100%;
+}
+
+.news-card__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.news-card__image--empty {
+    background: var(--page);
+}
+
+.news-card__content {
+    display: grid;
+    gap: 8px;
+    padding: clamp(16px, 2vw, 28px);
+}
+
+.news-card h3 {
+    font: clamp(24px, 3vw, 40px)/1.05 var(--display);
+    text-transform: uppercase;
+}
+
+.news-card h3 svg {
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    vertical-align: baseline;
+}
+
+.news-card a:is(:hover, :focus-visible) h3,
+.news-detail__latest a:is(:hover, :focus-visible) span {
+    color: var(--red);
+}
+
+.news-card time,
+.news-detail__latest time {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.news-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px clamp(28px, 6vw, 96px);
+}
+
+.news-detail__back {
+    --rooms-unit: max(1px, 0.0694444444vw);
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.news-detail .news-detail__article {
+    max-width: none;
+    padding-block: 0;
+}
+
+.news-detail__heading {
+    display: grid;
+    gap: 8px;
+}
+
+.news-detail__heading h1 {
+    margin: 0;
+    text-align: left;
+}
+
+.news-detail__heading .text-page__lead {
+    margin-top: 4px;
+}
+
+.news-detail__article .text-page__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.news-detail__latest h2 {
+    font: clamp(25px, 3vw, 36px)/1 var(--display);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.news-detail__latest ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.news-detail__latest a {
+    display: grid;
+    gap: 5px;
+    padding: 12px 0;
+    border-top: 1px solid var(--sand);
+}
+
+.news-detail__latest span {
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .news-section--home {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'title' 'cards' 'all';
+    }
+
+    .news-section__all {
+        justify-self: start;
+        margin-top: 20px;
+    }
+
+    .news-detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .news-detail__latest {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 540px) {
+    .news-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

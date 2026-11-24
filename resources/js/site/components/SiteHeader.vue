@@ -1,6 +1,7 @@
 <script setup>
 import { usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import HeaderSocialLinks from './HeaderSocialLinks.vue';
 import UiIcon from './UiIcon.vue';
 import { cataloguePath, sectionHref, useSiteRoute } from '../router';
 import { trapDialogTab } from '../composables/trapDialogTab';
@@ -231,6 +232,7 @@ onBeforeUnmount(() => {
                 <div class="site-header__hours">{{ site.workingDays }}<br />{{ site.workingHours }}</div>
             </div>
             <div class="site-header__actions">
+                <HeaderSocialLinks class="site-header__socials" :links="layout.messengers" />
                 <a v-if="phone" class="site-header__phone" :href="phone.href" :aria-label="'Позвонить: ' + phone.number">
                     <UiIcon name="phoneFill" /><span>{{ phone.number }}</span>
                 </a>
@@ -287,9 +289,55 @@ onBeforeUnmount(() => {
                 </template>
             </nav>
             <div class="mobile-drawer__bottom">
+                <HeaderSocialLinks class="header-socials--drawer" :links="layout.messengers" />
                 <a v-if="phone" :href="phone.href" class="mobile-drawer__phone"><UiIcon name="phoneFill" />{{ phone.number }}</a>
                 <a class="button mobile-drawer__account" href="/account/" @click.prevent="openFromMenu">Личный кабинет</a>
             </div>
         </dialog>
     </Teleport>
 </template>
+
+<style scoped>
+.site-header__socials {
+    flex-shrink: 0;
+    margin-inline-end: -12px;
+}
+
+@media (min-width: 1280px) and (max-width: 1379px) {
+    .site-header:not(.is-compact) .site-header__inner {
+        grid-template-columns: 304px minmax(0, 1fr) auto;
+        column-gap: 24px;
+    }
+
+    .site-header:not(.is-compact) .site-header__wordmark img {
+        width: 304px;
+        height: auto;
+    }
+
+    .site-header__meta {
+        gap: 16px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+    .site-header__socials {
+        margin-inline-end: 12px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .site-header__socials {
+        flex-shrink: 1;
+        min-width: 44px;
+    }
+
+    .site-header__account {
+        padding-inline: 16px;
+    }
+}
+@media (max-width: 767px) {
+    .site-header__socials {
+        display: none;
+    }
+}
+</style>

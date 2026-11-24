@@ -26,12 +26,17 @@
 }
 .cafe-catalogue {
     min-width: 0;
+    /* Высота липкой панели категорий (8 + 48 + 8) и зазор до линии активации секции.
+       Зазор повторяет ACTIVATION_GAP в useCatalogueScrollSpy: клик по чипу ставит секцию
+       ровно по линии активации, поэтому активной остаётся выбранная категория. */
+    --cafe-sticky-nav-h: 64px;
+    --cafe-category-gap: 16px;
 }
 .cafe-catalogue {
     scroll-margin-top: var(--compact-header-h, 98px);
 }
 .cafe-menu-section[id] {
-    scroll-margin-top: calc(var(--compact-header-h, 98px) + 90px);
+    scroll-margin-top: calc(var(--compact-header-h, 98px) + var(--cafe-sticky-nav-h) + var(--cafe-category-gap));
 }
 .cafe-menu-section + .cafe-menu-section {
     margin-top: calc(48 * var(--cafe-unit));
@@ -60,7 +65,7 @@
     max-width: 100%;
     margin-bottom: calc(24 * var(--cafe-unit));
     padding-bottom: 8px;
-    scrollbar-width: thin;
+    scrollbar-width: none;
 }
 .cafe-categories a {
     display: flex;
@@ -507,7 +512,8 @@
 }
 @media (max-width: 767px) {
     .cafe-page {
-        width: calc(100% - 40px);
+        --cafe-mobile-gutter: 20px;
+        width: calc(100% - 2 * var(--cafe-mobile-gutter));
         padding-top: 24px;
     }
     .cafe-page__intro {
@@ -518,6 +524,9 @@
     }
     .cafe-categories {
         margin-bottom: 20px;
+        max-width: none;
+        margin-inline: calc(-1 * var(--cafe-mobile-gutter));
+        padding-inline: var(--cafe-mobile-gutter);
     }
     .cafe-categories a {
         padding-inline: 20px;
@@ -552,7 +561,7 @@
 }
 @media (max-width: 359px) {
     .cafe-page {
-        width: calc(100% - 32px);
+        --cafe-mobile-gutter: 16px;
     }
     .cafe-page h1 {
         font-size: 42px;

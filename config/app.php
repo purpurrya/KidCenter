@@ -15,6 +15,8 @@ return [
 
     'demo_content' => (bool) env('DEMO_CONTENT', false),
 
+    'news_preview' => (bool) env('NEWS_PREVIEW', parse_url((string) env('APP_URL'), PHP_URL_HOST) === 'sdc-blgn.t.feip.dev'),
+
     'locale' => env('APP_LOCALE', 'ru'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),

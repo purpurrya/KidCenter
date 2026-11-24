@@ -1,4 +1,5 @@
 <script setup>
+import CardLinkTitle from './CardLinkTitle.vue';
 const directions = [
     {
         id: 'attractions',
@@ -59,7 +60,7 @@ const directions = [
                 <div class="direction-card__media">
                     <img :src="'/images/' + item.image + '.webp'" :alt="item.alt" width="655" height="641" loading="lazy" />
                 </div>
-                <h3>{{ item.title }}</h3>
+                <h3><CardLinkTitle :title="item.title" /></h3>
                 <a class="direction-card__hit" :href="item.href" :aria-label="item.title"></a>
             </article>
         </div>
@@ -133,8 +134,10 @@ const directions = [
     .directions__grid--seven .direction-card img {
         aspect-ratio: 169 / 200;
     }
+
     .directions__grid--seven .direction-card h3 {
         font-size: 24px;
+        text-align: center;
     }
 }
 </style>

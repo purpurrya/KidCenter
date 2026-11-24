@@ -17,6 +17,7 @@
 @import './site/contacts.css';
 @import './site/venue-map.css';
 @import './site/account.css';
+@import './site/news.css';
 
 .text-page {
     display: grid;

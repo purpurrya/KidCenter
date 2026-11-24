@@ -116,6 +116,9 @@
     .button--gold:not(:disabled):hover {
         background: #d99b12;
     }
+    .button--secondary:not(:disabled):hover {
+        background: color-mix(in srgb, var(--sand) 90%, var(--ink));
+    }
     .button:not(:disabled):hover:active {
         transform: translateY(1px);
         box-shadow: none;

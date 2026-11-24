@@ -21,6 +21,7 @@ class HomeController extends Controller
             ...$section->handle(PageKey::Home),
             'tickets' => TicketResource::collection(Ticket::query()->published()->ordered()->get()),
             'faq' => Faq::forSection(FaqSection::Visit),
+            'newsPreview' => app()->environment('local') || config('app.news_preview'),
         ]);
     }
 }

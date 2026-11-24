@@ -3,7 +3,7 @@
     isolation: isolate;
     overflow: hidden;
 }
-.venue-map__canvas,
+.venue-map > .venue-map__canvas,
 .venue-map__fallback {
     position: absolute;
     inset: 0;

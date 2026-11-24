@@ -1,4 +1,5 @@
 <script setup>
+import CardLinkTitle from './CardLinkTitle.vue';
 import { services } from '../config/services';
 defineProps({
     headingTag: {
@@ -22,7 +23,7 @@ defineProps({
                 />
             </div>
             <div class="catalogue-entry__body">
-                <component :is="headingTag" class="catalogue-entry__title">{{ item.title }}</component>
+                <component :is="headingTag" class="catalogue-entry__title"><CardLinkTitle :title="item.title" /></component>
                 <p class="catalogue-entry__text">{{ item.text }}</p>
             </div>
             <a class="catalogue-entry__hit" :href="'/' + item.id + '/'" :aria-label="item.title"></a>
