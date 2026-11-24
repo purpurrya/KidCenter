@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Integrations\Iiko\IikoClient;
+use App\Integrations\Lime\LimeClient;
 use App\Integrations\Max\MaxClient;
 use App\Integrations\RedSms\RedSmsClient;
 use App\Integrations\YooKassa\YooKassaClient;
@@ -31,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
             apiKey: (string) config('services.redsms.api_key'),
             sender: (string) config('services.redsms.sender'),
             route: (string) config('services.redsms.route'),
+        ));
+
+        $this->app->singleton(LimeClient::class, fn () => new LimeClient(
+            baseUrl: config('services.lime.url'),
+            token: (string) config('services.lime.token'),
+            installationId: (int) config('services.lime.installation_id'),
         ));
 
         $this->app->singleton(MaxClient::class, fn () => new MaxClient(

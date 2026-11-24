@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Http\Controllers\Account\AccountController;
 use App\Http\Controllers\Account\ChildController;
 use App\Http\Controllers\Account\LoginController;
+use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\BookingRequestController;
 use App\Http\Controllers\ContactRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
@@ -33,6 +35,10 @@ Route::post('/contact-requests', ContactRequestController::class)
     ->middleware('throttle:contact-requests')
     ->name('contact-requests.store');
 
+Route::post('/booking-requests', BookingRequestController::class)
+    ->middleware('throttle:contact-requests')
+    ->name('booking-requests.store');
+
 Route::middleware('throttle:login-codes')->group(function (): void {
     Route::post('/account/code', [LoginController::class, 'code'])->name('account.code');
     Route::post('/account/login', [LoginController::class, 'login'])->name('account.login');
@@ -41,6 +47,8 @@ Route::middleware('throttle:login-codes')->group(function (): void {
 Route::middleware('auth:customer')->prefix('account')->group(function (): void {
     Route::get('/', [AccountController::class, 'visits'])->name('account');
     Route::get('/children', [AccountController::class, 'children'])->name('account.children');
+    Route::get('/profile', [AccountController::class, 'profile'])->name('account.profile');
+    Route::put('/profile', ProfileController::class)->name('account.profile.update');
     Route::post('/children', [ChildController::class, 'store'])->name('account.children.store');
     Route::put('/children/{child}', [ChildController::class, 'update'])->whereNumber('child')->name('account.children.update');
     Route::delete('/children/{child}', [ChildController::class, 'destroy'])->whereNumber('child')->name('account.children.destroy');

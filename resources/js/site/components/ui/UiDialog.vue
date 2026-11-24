@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 import UiIcon from '../UiIcon.vue';
 import { lockScroll } from '../../composables/useScrollLock';
 import { trapDialogTab } from '../../composables/trapDialogTab';
@@ -18,6 +18,7 @@ const props = defineProps({
 });
 const emit = defineEmits(['update:modelValue']);
 const dialog = ref(null);
+const mounted = ref(false);
 const phase = ref('closed');
 const titleId = useId();
 let restoreTarget;
@@ -57,12 +58,16 @@ async function animateDialog(open) {
         return;
     }
 }
+onMounted(() => {
+    mounted.value = true;
+});
+const shouldOpen = () => mounted.value && props.modelValue;
 watch(
-    () => props.modelValue,
+    shouldOpen,
     async (open) => {
         const current = ++transitionId;
         await nextTick();
-        if (!dialog.value || open !== props.modelValue || current !== transitionId) return;
+        if (!dialog.value || open !== shouldOpen() || current !== transitionId) return;
         if (open) {
             if (!dialog.value.open) {
                 restoreTarget = document.activeElement;
@@ -98,7 +103,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Teleport to="body">
+    <Teleport v-if="mounted" to="body">
         <dialog
             ref="dialog"
             class="ui-dialog"

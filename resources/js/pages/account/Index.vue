@@ -14,10 +14,30 @@ interface Child {
     birthday: string;
 }
 
+interface Booking {
+    id: string;
+    title: string;
+    place: string | null;
+    from: string | null;
+    to: string | null;
+    seats: number;
+    total: number;
+    status: 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'requested' | 'processed';
+    children: string[];
+}
+
+interface Profile {
+    name: string | null;
+    phone: string;
+    email: string | null;
+}
+
 const props = defineProps<{
-    section: 'visits' | 'children';
+    section: 'visits' | 'children' | 'profile';
+    profile: Profile;
     children: Child[];
-    bookings: unknown[];
+    bookings: Booking[];
+    bookingsFailed: boolean;
     seo: Seo;
 }>();
 
@@ -25,7 +45,10 @@ const childrenPage = computed(() => props.section === 'children');
 const sections = [
     { id: 'visits', href: '/account/', label: 'Посещения', icon: 'calendar' },
     { id: 'children', href: '/account/children/', label: 'Дети', icon: 'baby' },
+    { id: 'profile', href: '/account/profile/', label: 'Профиль', icon: 'user' },
 ];
+const current = computed(() => sections.find((item) => item.id === props.section) ?? sections[0]);
+const phoneLabel = computed(() => props.profile.phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4'));
 
 const menuOpen = ref(false);
 const navigationRoot = ref<HTMLElement | null>(null);
@@ -62,9 +85,59 @@ watch(
 const displayModal = computed(() => modal.value || lastModal.value);
 const dialogTitle = computed(() => {
     if (displayModal.value === 'delete') return 'Удалить профиль?';
+    if (displayModal.value === 'profile') return 'Ваши данные';
+    if (displayModal.value === 'booking') return 'Бронирование';
 
     return childId.value ? 'Профиль ребёнка' : 'Новый профиль';
 });
+
+const statusLabels: Record<Booking['status'], string> = {
+    confirmed: 'Подтверждена',
+    pending: 'Ожидает оплаты',
+    completed: 'Завершена',
+    cancelled: 'Отменена',
+    requested: 'Заявка отправлена',
+    processed: 'Заявка обработана',
+};
+const selected = ref<Booking | null>(null);
+const money = (value: number) => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Vladivostok' });
+const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Vladivostok',
+});
+
+function number(booking: Booking) {
+    return booking.id.startsWith('З-') ? `Заявка № ${booking.id.slice(2)}` : `Бронь № ${booking.id}`;
+}
+
+function when(booking: Booking) {
+    if (!booking.from) return 'Дата уточняется';
+    if (!booking.from.includes('T')) {
+        return dateFormat.format(new Date(booking.from + 'T12:00:00+10:00')).replace(/ г\.$/, '');
+    }
+    const from = new Date(booking.from);
+    const date = dateFormat.format(from).replace(/ г\.$/, '');
+    const start = timeFormat.format(from);
+    const end = booking.to ? timeFormat.format(new Date(booking.to)) : '';
+    return `${date} · ${end && end !== start ? `${start}–${end}` : start}`;
+}
+
+function guests(booking: Booking) {
+    const seats = booking.seats;
+    if (booking.id.startsWith('З-')) return `Детей: ${seats}`;
+    const last = seats % 10;
+    const teen = seats % 100;
+    const unit = teen >= 11 && teen <= 14 ? 'мест' : last === 1 ? 'место' : last >= 2 && last <= 4 ? 'места' : 'мест';
+    return `${seats} ${unit}`;
+}
+
+function openBooking(booking: Booking) {
+    selected.value = booking;
+    modal.value = 'booking';
+}
 
 const childId = ref<number | null>(null);
 const childName = ref('');
@@ -137,6 +210,32 @@ function saveChild() {
     }
 }
 
+const profileName = ref('');
+const profileEmail = ref('');
+
+function openProfile() {
+    profileName.value = props.profile.name ?? '';
+    profileEmail.value = props.profile.email ?? '';
+    formError.value = '';
+    modal.value = 'profile';
+}
+
+function saveProfile() {
+    const name = profileName.value.trim();
+    if (!name) {
+        formError.value = 'Введите имя.';
+        return;
+    }
+    router.put(
+        '/account/profile',
+        { name, email: profileEmail.value.trim() },
+        {
+            ...requestOptions('Данные сохранены.'),
+            onError: (errors) => (formError.value = Object.values(errors).join(' ') || 'Не получилось сохранить.'),
+        },
+    );
+}
+
 function deleteChild() {
     router.delete(`/account/children/${childId.value}`, requestOptions('Профиль удалён.'));
 }
@@ -165,8 +264,8 @@ function setDialogOpen(value: boolean) {
                 aria-controls="account-navigation"
                 @click="menuOpen = !menuOpen"
             >
-                <AccountIcon :name="childrenPage ? 'baby' : 'calendar'" />
-                <span>{{ childrenPage ? 'Дети' : 'Посещения' }}</span
+                <AccountIcon :name="current.icon" />
+                <span>{{ current.label }}</span
                 ><AccountIcon name="caret" />
             </button>
             <nav
@@ -188,13 +287,25 @@ function setDialogOpen(value: boolean) {
         </aside>
         <div class="account-content">
             <div class="account-heading" data-reveal="fade">
-                <h1>{{ childrenPage ? 'Дети' : 'Посещения' }}</h1>
+                <h1>{{ current.label }}</h1>
                 <button v-if="childrenPage && children.length" class="button account-add" type="button" @click="openChild()">
                     Добавить ребёнка
                 </button>
             </div>
             <p v-if="notice" class="sr-only" role="status">{{ notice }}</p>
-            <template v-if="childrenPage">
+            <div v-if="section === 'profile'" class="account-cards">
+                <article class="account-child account-profile" data-reveal="fade">
+                    <div class="account-child__info">
+                        <h2>{{ profile.name || 'Как к вам обращаться?' }}</h2>
+                        <p>{{ phoneLabel }}</p>
+                        <p>{{ profile.email || 'Почта не указана' }}</p>
+                    </div>
+                    <button type="button" class="account-edit" aria-label="Изменить данные" @click="openProfile">
+                        <AccountIcon name="pencil" />
+                    </button>
+                </article>
+            </div>
+            <template v-else-if="childrenPage">
                 <div v-if="children.length" class="account-cards">
                     <article
                         v-for="(child, index) in children"
@@ -226,6 +337,38 @@ function setDialogOpen(value: boolean) {
                     <button type="button" class="button" @click="openChild()">Добавить ребёнка</button>
                 </div>
             </template>
+            <p v-else-if="bookingsFailed" class="account-error" role="alert">
+                Не получилось загрузить историю бронирований. Обновите страницу чуть позже.
+            </p>
+            <div v-else-if="bookings.length" class="account-cards">
+                <article
+                    v-for="(booking, index) in bookings"
+                    :key="booking.id"
+                    class="account-booking"
+                    data-reveal="fade"
+                    :style="{ '--reveal-delay': `${index * 70}ms` }"
+                >
+                    <div class="account-booking__body">
+                        <div class="account-booking__title">
+                            <p class="account-eyebrow">{{ number(booking) }}</p>
+                            <h2>
+                                <button type="button" @click="openBooking(booking)">{{ booking.title }}</button>
+                            </h2>
+                        </div>
+                        <div class="account-booking__info">
+                            <p>{{ when(booking) }}</p>
+                            <p v-if="booking.children.length">Дети: {{ booking.children.join(', ') }}</p>
+                            <p v-else>{{ guests(booking) }}</p>
+                        </div>
+                        <div class="account-booking__bottom">
+                            <span class="account-price">{{ money(booking.total) }}</span
+                            ><span class="account-status" :class="`account-status--${booking.status}`">{{
+                                statusLabels[booking.status]
+                            }}</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
             <div v-else class="account-empty" data-reveal="fade">
                 <AccountIcon name="calendar" />
                 <div class="account-empty__copy">
@@ -240,7 +383,10 @@ function setDialogOpen(value: boolean) {
     <UiDialog
         :model-value="Boolean(modal)"
         :title="dialogTitle"
-        panel-class="account-modal account-modal--compact"
+        :hide-title="displayModal === 'booking'"
+        :panel-class="
+            ['account-modal', displayModal === 'booking' ? 'account-modal--booking' : 'account-modal--compact'].join(' ')
+        "
         @update:model-value="setDialogOpen"
     >
         <form v-if="displayModal === 'child'" class="account-form" @submit.prevent="saveChild">
@@ -278,6 +424,64 @@ function setDialogOpen(value: boolean) {
             <button type="submit" class="button" :disabled="saving">Сохранить</button>
             <button v-if="childId" class="account-delete" type="button" @click="modal = 'delete'">Удалить профиль</button>
         </form>
+        <form v-else-if="displayModal === 'profile'" class="account-form" @submit.prevent="saveProfile">
+            <label class="account-field"
+                ><span>Имя</span
+                ><UiInput
+                    v-model="profileName"
+                    type="text"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Как к вам обращаться"
+                    maxlength="120"
+                    required
+            /></label>
+            <label class="account-field"
+                ><span>Почта</span
+                ><UiInput
+                    v-model="profileEmail"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="name@example.ru"
+                    maxlength="254"
+            /></label>
+            <p class="account-note">Телефон {{ phoneLabel }} — это ваш логин, его нельзя изменить.</p>
+            <p v-if="formError" class="account-error" role="alert">{{ formError }}</p>
+            <button type="submit" class="button" :disabled="saving">Сохранить</button>
+        </form>
+        <template v-else-if="displayModal === 'booking' && selected">
+            <div class="account-booking-detail">
+                <div class="account-booking-detail__title">
+                    <p class="account-eyebrow">{{ number(selected) }}</p>
+                    <h3>{{ selected.title }}</h3>
+                </div>
+                <div class="account-booking-detail__meta">
+                    <div>
+                        <p>{{ when(selected) }}</p>
+                        <p>
+                            {{ guests(selected) }}<template v-if="selected.place"> · {{ selected.place }}</template>
+                        </p>
+                    </div>
+                    <span class="account-status" :class="`account-status--${selected.status}`">{{
+                        statusLabels[selected.status]
+                    }}</span>
+                </div>
+            </div>
+            <section v-if="selected.children.length" class="account-food account-food--children" aria-label="Дети в бронировании">
+                <div class="account-summary-line">
+                    <h3>Дети</h3>
+                </div>
+                <ul>
+                    <li v-for="name in selected.children" :key="name">
+                        <AccountIcon name="baby" /><span>{{ name }}</span>
+                    </li>
+                </ul>
+            </section>
+            <div class="account-room-fee account-summary-line">
+                <b>Итого</b><b>{{ money(selected.total) }}</b>
+            </div>
+        </template>
         <template v-else-if="displayModal === 'delete'">
             <p>Профиль {{ childName }} будет удалён.</p>
             <div class="account-confirm-actions">

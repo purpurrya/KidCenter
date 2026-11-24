@@ -15,11 +15,21 @@ class NotifyAboutContactRequest
     public function handle(ContactRequest $request): bool
     {
         $lines = [
-            'Новая заявка с сайта',
+            $request->booking_title ? 'Новая заявка на бронирование' : 'Новая заявка с сайта',
             '',
             $request->name,
             $request->phone,
         ];
+
+        if ($request->booking_title) {
+            $lines[] = '';
+            $lines[] = $request->booking_title;
+            $lines[] = implode(', ', array_filter([
+                $request->visit_date?->format('d.m.Y'),
+                $request->visit_time,
+                $request->children_count ? 'детей: '.$request->children_count : null,
+            ]));
+        }
 
         if (filled($request->comment)) {
             $lines[] = '';

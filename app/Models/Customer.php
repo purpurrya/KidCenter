@@ -12,6 +12,8 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property string $phone
+ * @property ?string $name
+ * @property ?string $email
  * @property ?int $privacy_version
  * @property ?Carbon $privacy_accepted_at
  * @property ?Carbon $last_login_at

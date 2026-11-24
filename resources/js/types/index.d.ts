@@ -55,6 +55,7 @@ export interface Ticket {
 
 export interface Service {
     id: string;
+    type: 'room' | 'quest' | 'package' | 'animator';
     title: string;
     description: string | null;
     price: number;
@@ -99,10 +100,11 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             layout: Layout;
-            customer: { phone: string } | null;
+            customer: { phone: string; name: string | null } | null;
             flash: {
                 contactRequestSent: boolean;
                 loginCodeSent: string | null;
+                bookingRequestSent: boolean | null;
             };
         };
     }

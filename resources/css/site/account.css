@@ -198,8 +198,12 @@
 .account-status--confirmed {
     background: var(--teal);
 }
-.account-status--pending {
+.account-status--pending,
+.account-status--requested {
     background: var(--gold);
+}
+.account-status--processed {
+    background: var(--teal);
 }
 .account-status--cancelled {
     color: var(--ink);
@@ -569,4 +573,15 @@
             background-color 0.15s,
             color 0.15s;
     }
+}
+.account-note {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+}
+.account-food--children li {
+    grid-template-columns: 28px minmax(0, 1fr);
+}
+.account-food--children .account-icon {
+    color: var(--muted);
 }

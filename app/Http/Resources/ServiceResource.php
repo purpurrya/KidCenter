@@ -16,6 +16,7 @@ class ServiceResource extends JsonResource
     {
         return [
             'id' => 'service-'.$this->id,
+            'type' => $this->type->value,
             'title' => $this->title,
             'description' => $this->description,
             'price' => $this->price,

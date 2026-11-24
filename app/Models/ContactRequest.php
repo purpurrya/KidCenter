@@ -10,10 +10,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
+ * @property ?int $customer_id
  * @property string $name
  * @property string $phone
  * @property ?string $comment
  * @property ?string $source
+ * @property ?string $booking_title
+ * @property ?Carbon $visit_date
+ * @property ?string $visit_time
+ * @property ?int $children_count
+ * @property ?int $price
  * @property ContactRequestStatus $status
  * @property ?string $manager_note
  * @property ?int $privacy_version
@@ -34,6 +40,9 @@ class ContactRequest extends Model
             'status' => ContactRequestStatus::class,
             'privacy_version' => 'integer',
             'processed_at' => 'datetime',
+            'visit_date' => 'date',
+            'children_count' => 'integer',
+            'price' => 'integer',
         ];
     }
 }

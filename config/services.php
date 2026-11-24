@@ -19,6 +19,12 @@ return [
         'test_code' => env('REDSMS_TEST_CODE', ''),
     ],
 
+    'lime' => [
+        'url' => env('LIME_API_URL', 'https://admin.lime-it.ru'),
+        'token' => env('LIME_API_TOKEN', ''),
+        'installation_id' => (int) env('LIME_INSTALLATION_ID', 0),
+    ],
+
     'max' => [
         'url' => env('MAX_API_URL', 'https://platform-api.max.ru'),
         'token' => env('MAX_BOT_TOKEN', ''),

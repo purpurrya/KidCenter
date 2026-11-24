@@ -2,6 +2,7 @@
 import { router, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import AccountLoginModal from '@/site/components/account/AccountLoginModal.vue';
+import BookingDialog from '@/site/components/booking/BookingDialog.vue';
 import SiteFooter from '@/site/components/SiteFooter.vue';
 import SiteHeader from '@/site/components/SiteHeader.vue';
 import VisitContactsSection from '@/site/components/VisitContactsSection.vue';
@@ -76,4 +77,5 @@ onBeforeUnmount(() => {
     </main>
     <SiteFooter />
     <AccountLoginModal :open="loginOpen" @close="loginOpen = false" />
+    <BookingDialog />
 </template>

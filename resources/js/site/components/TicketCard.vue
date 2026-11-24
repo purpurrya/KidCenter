@@ -2,8 +2,10 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import UiIcon from './UiIcon.vue';
+import { useBooking } from '../composables/useBooking';
 
 const props = defineProps({ tariff: { type: Object, required: true } });
+const book = useBooking();
 const bookingUrl = computed(() => props.tariff.bookingUrl ?? usePage().props.layout.site.bookingUrl);
 </script>
 <template>
@@ -23,15 +25,14 @@ const bookingUrl = computed(() => props.tariff.bookingUrl ?? usePage().props.lay
         </div>
         <div class="ticket__stub">
             <span class="ticket__perforation" aria-hidden="true"></span>
-            <a
-                class="ticket__action"
-                :href="bookingUrl ?? '/contacts/'"
-                :target="bookingUrl ? '_blank' : undefined"
-                rel="noopener"
-            >
+            <a v-if="bookingUrl" class="ticket__action" :href="bookingUrl" target="_blank" rel="noopener">
                 <span>Выбрать дату</span>
                 <span class="round-arrow"><UiIcon name="arrow" /></span>
             </a>
+            <button v-else type="button" class="ticket__action" @click="book(tariff, 'ticket')">
+                <span>Выбрать дату</span>
+                <span class="round-arrow"><UiIcon name="arrow" /></span>
+            </button>
         </div>
     </article>
 </template>

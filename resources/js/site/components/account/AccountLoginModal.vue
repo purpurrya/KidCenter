@@ -98,11 +98,13 @@ function startTimer() {
 }
 
 function focusCodeField(index) {
-    nextTick(() => {
+    const focus = () => {
         const field = codeFields.value[index];
         field?.focus();
         field?.select();
-    });
+        return field !== undefined && document.activeElement === field;
+    };
+    if (!focus()) nextTick(focus);
 }
 
 function resetState() {
@@ -334,7 +336,6 @@ onBeforeUnmount(stopTimer);
                         type="text"
                         inputmode="numeric"
                         pattern="[0-9]*"
-                        maxlength="1"
                         :autocomplete="index === 0 ? 'one-time-code' : 'off'"
                         :aria-label="`Цифра ${index + 1}`"
                         :aria-invalid="codeError ? 'true' : undefined"

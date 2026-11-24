@@ -17,10 +17,11 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'layout' => fn () => app(GetLayoutData::class)->handle(),
-            'customer' => fn () => $request->user('customer')?->only('phone'),
+            'customer' => fn () => $request->user('customer')?->only('phone', 'name'),
             'flash' => [
                 'contactRequestSent' => (bool) $request->session()->get('contactRequestSent'),
                 'loginCodeSent' => $request->session()->get('loginCodeSent'),
+                'bookingRequestSent' => $request->session()->get('bookingRequestSent'),
             ],
         ];
     }

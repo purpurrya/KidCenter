@@ -15,6 +15,7 @@ const routes = {
     '/contacts': 'contacts',
     '/account': 'account',
     '/account/children': 'account-children',
+    '/account/profile': 'account-profile',
 };
 
 export function routeName(url) {

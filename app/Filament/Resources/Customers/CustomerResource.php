@@ -46,7 +46,9 @@ class CustomerResource extends Resource
     {
         return $schema
             ->components([
+                TextEntry::make('name')->label('Имя')->placeholder('—'),
                 TextEntry::make('phone')->label('Телефон')->url(fn (Customer $record) => 'tel:'.$record->phone),
+                TextEntry::make('email')->label('Email')->placeholder('—'),
                 TextEntry::make('last_login_at')->label('Последний вход')->dateTime('d.m.Y H:i')->placeholder('—'),
                 TextEntry::make('privacy_accepted_at')->label('Согласие на обработку данных')->dateTime('d.m.Y H:i')->placeholder('—'),
                 TextEntry::make('privacy_version')->label('Редакция политики')->placeholder('—'),
@@ -72,6 +74,7 @@ class CustomerResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('phone')->label('Телефон')->searchable()->copyable(),
+                TextColumn::make('name')->label('Имя')->searchable()->placeholder('—'),
                 TextColumn::make('children_count')->label('Детей')->counts('children'),
                 TextColumn::make('last_login_at')->label('Последний вход')->dateTime('d.m.Y H:i')->sortable(),
                 TextColumn::make('created_at')->label('Зарегистрирован')->dateTime('d.m.Y')->sortable(),

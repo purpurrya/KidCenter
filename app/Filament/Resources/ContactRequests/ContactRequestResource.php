@@ -55,6 +55,13 @@ class ContactRequestResource extends Resource
             ->components([
                 TextEntry::make('name')->label('Имя'),
                 TextEntry::make('phone')->label('Телефон')->url(fn (ContactRequest $record) => 'tel:'.$record->phone),
+                TextEntry::make('booking_title')->label('Бронирование')->placeholder('—'),
+                TextEntry::make('visit_date')
+                    ->label('Дата визита')
+                    ->formatStateUsing(fn ($state, ContactRequest $record) => trim($record->visit_date?->format('d.m.Y').' '.$record->visit_time))
+                    ->placeholder('—'),
+                TextEntry::make('children_count')->label('Детей')->placeholder('—'),
+                TextEntry::make('price')->label('Цена')->suffix(' ₽')->placeholder('—'),
                 TextEntry::make('comment')->label('Комментарий')->placeholder('—')->columnSpanFull(),
                 TextEntry::make('source')->label('Страница')->placeholder('—'),
                 TextEntry::make('created_at')->label('Получена')->dateTime('d.m.Y H:i'),
@@ -72,6 +79,13 @@ class ContactRequestResource extends Resource
                 TextColumn::make('created_at')->label('Получена')->dateTime('d.m.Y H:i')->sortable(),
                 TextColumn::make('name')->label('Имя')->searchable(),
                 TextColumn::make('phone')->label('Телефон')->searchable()->copyable(),
+                TextColumn::make('booking_title')
+                    ->label('Бронирование')
+                    ->description(fn (ContactRequest $record) => $record->visit_date
+                        ? trim($record->visit_date->format('d.m.Y').' '.$record->visit_time).' · детей: '.$record->children_count
+                        : null)
+                    ->placeholder('—')
+                    ->wrap(),
                 TextColumn::make('comment')->label('Комментарий')->limit(80)->wrap()->placeholder('—'),
                 TextColumn::make('status')->label('Статус')->badge(),
             ])

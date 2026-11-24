@@ -97,7 +97,7 @@ class AccountTest extends TestCase
     #[Test]
     public function parent_manages_own_children(): void
     {
-        $customer = Customer::query()->create(['phone' => '+79001234567']);
+        $customer = Customer::query()->create(['phone' => '+79001234567'])->refresh();
         $this->actingAs($customer, 'customer');
 
         $this->post('/account/children', ['name' => ' Анна ', 'birthday' => '2019-03-14'])->assertSessionHasNoErrors();
@@ -121,7 +121,7 @@ class AccountTest extends TestCase
     #[Test]
     public function birthday_cannot_be_in_future(): void
     {
-        $this->actingAs(Customer::query()->create(['phone' => '+79001234567']), 'customer');
+        $this->actingAs(Customer::query()->create(['phone' => '+79001234567'])->refresh(), 'customer');
 
         $this->post('/account/children', ['name' => 'Анна', 'birthday' => now()->addDay()->toDateString()])
             ->assertSessionHasErrors(['birthday' => 'Дата рождения не может быть позже сегодняшней.']);
@@ -133,11 +133,37 @@ class AccountTest extends TestCase
         $other = Customer::query()->create(['phone' => '+79009999999']);
         $child = $other->children()->create(['name' => 'Чужой', 'birthday' => '2018-01-01']);
 
-        $this->actingAs(Customer::query()->create(['phone' => '+79001234567']), 'customer');
+        $this->actingAs(Customer::query()->create(['phone' => '+79001234567'])->refresh(), 'customer');
 
         $this->put("/account/children/{$child->id}", ['name' => 'Мой', 'birthday' => '2018-01-01'])->assertNotFound();
         $this->delete("/account/children/{$child->id}")->assertNotFound();
         $this->assertSame('Чужой', $child->fresh()->name);
+    }
+
+    #[Test]
+    public function parent_edits_profile(): void
+    {
+        $customer = Customer::query()->create(['phone' => '+79001234567'])->refresh();
+        $this->actingAs($customer, 'customer');
+
+        $this->get('/account/profile')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('account/Index')
+                ->where('section', 'profile')
+                ->where('profile.phone', '+79001234567')
+                ->where('profile.name', null));
+
+        $this->put('/account/profile', ['name' => '  Ольга Иванова ', 'email' => 'Olga@Example.ru'])
+            ->assertSessionHasNoErrors();
+
+        $customer->refresh();
+        $this->assertSame('Ольга Иванова', $customer->name);
+        $this->assertSame('olga@example.ru', $customer->email);
+        $this->assertSame('+79001234567', $customer->phone);
+
+        $this->put('/account/profile', ['name' => '', 'email' => 'не почта'])
+            ->assertSessionHasErrors(['name' => 'Введите имя.', 'email' => 'Проверьте адрес почты.']);
     }
 
     #[Test]
