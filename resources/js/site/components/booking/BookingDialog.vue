@@ -6,6 +6,7 @@ import UiDialog from '../ui/UiDialog.vue';
 import UiInput from '../ui/UiInput.vue';
 import UiSelect from '../ui/UiSelect.vue';
 import BookingDatePicker from './BookingDatePicker.vue';
+import BookingIncluded from './BookingIncluded.vue';
 import { useBookingOffer } from '../../composables/useBooking';
 
 const page = usePage();
@@ -222,16 +223,7 @@ function goToAccount() {
                     />
                 </label>
             </div>
-            <div v-if="offer.included?.length" class="booking-included">
-                <h3 class="booking-included__title">В пакете</h3>
-                <ul>
-                    <li v-for="(entry, index) in offer.included" :key="index">
-                        <span>{{ entry.title }}</span>
-                        <span v-if="entry.details" class="booking-included__leader" aria-hidden="true"></span>
-                        <small v-if="entry.details">{{ entry.details }}</small>
-                    </li>
-                </ul>
-            </div>
+            <BookingIncluded :items="offer.included" />
             <div class="booking-total">
                 <span
                     >Стоимость<small v-if="offer.priceUnit">{{ offer.priceUnit }}</small></span
@@ -263,6 +255,7 @@ function goToAccount() {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 24px;
+    align-items: start;
 }
 .booking-form__datetime {
     display: contents;
@@ -279,7 +272,6 @@ function goToAccount() {
 }
 .booking-form label {
     display: flex;
-    flex: 1;
     min-width: 0;
     flex-direction: column;
     gap: 4px;
@@ -323,35 +315,6 @@ function goToAccount() {
     width: 24px;
     height: 24px;
 }
-.booking-included {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.booking-included ul {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.booking-included li {
-    display: grid;
-    grid-template-columns: max-content minmax(16px, 1fr) minmax(0, auto);
-    align-items: baseline;
-    gap: 12px;
-}
-.booking-included__leader {
-    border-bottom: 1px solid #d9cbb4;
-    min-width: 16px;
-}
-.booking-included small {
-    max-width: 320px;
-}
-.booking-included small {
-    white-space: pre-line;
-    text-align: right;
-}
 .booking-form__actions .booking-button {
     flex: 1;
 }
@@ -359,7 +322,6 @@ function goToAccount() {
     padding-top: 16px;
     border-top: 1px solid #d9cbb4;
 }
-.booking-included small,
 .booking-form__details {
     font-size: 14px;
     line-height: 20px;
@@ -446,16 +408,7 @@ function goToAccount() {
 .booking-success .booking-button {
     width: 100%;
 }
-.booking-included__title {
-    font-family: var(--display);
-    font-size: 28px;
-    line-height: 1.08;
-    text-transform: uppercase;
-}
 @media (max-width: 767px) {
-    .booking-included__title {
-        font-size: 24px;
-    }
     .booking-form__fields {
         grid-template-columns: minmax(0, 1fr) 160px;
     }

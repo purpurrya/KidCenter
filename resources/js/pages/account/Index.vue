@@ -4,6 +4,7 @@ import { Head, router } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import SeoHead from '@/components/SeoHead.vue';
 import AccountIcon from '@/site/components/account/AccountIcon.vue';
+import BookingIncluded from '@/site/components/booking/BookingIncluded.vue';
 import UiDialog from '@/site/components/ui/UiDialog.vue';
 import UiInput from '@/site/components/ui/UiInput.vue';
 import type { Seo } from '@/types';
@@ -24,6 +25,7 @@ interface Booking {
     total: number;
     status: 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'requested' | 'processed';
     children: string[];
+    included?: { title: string; details?: string | null }[];
 }
 
 interface Profile {
@@ -504,6 +506,7 @@ function setDialogOpen(value: boolean) {
                     </li>
                 </ul>
             </section>
+            <BookingIncluded :items="selected.included" />
             <div class="account-room-fee account-summary-line">
                 <b>Итого</b><b>{{ money(selected.total) }}</b>
             </div>

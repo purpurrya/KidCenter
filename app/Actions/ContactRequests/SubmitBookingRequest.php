@@ -32,6 +32,7 @@ class SubmitBookingRequest
             'comment' => $data['comment'] ?? null,
             'source' => 'Бронирование',
             'booking_title' => $offer instanceof Service ? self::title($offer) : $offer->title,
+            'booking_included' => $offer instanceof Service && $offer->type === ServiceType::Package ? ($offer->included ?? []) : [],
             'visit_date' => $data['date'],
             'visit_time' => $offer instanceof Ticket ? null : ($data['time'] ?? null),
             'children_count' => $data['children'],

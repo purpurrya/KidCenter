@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property ?string $comment
  * @property ?string $source
  * @property ?string $booking_title
+ * @property ?list<array{title: string, details: ?string}> $booking_included
  * @property ?Carbon $visit_date
  * @property ?string $visit_time
  * @property ?int $children_count
@@ -41,6 +42,7 @@ class ContactRequest extends Model
             'privacy_version' => 'integer',
             'processed_at' => 'datetime',
             'visit_date' => 'date',
+            'booking_included' => 'array',
             'children_count' => 'integer',
             'price' => 'integer',
         ];
