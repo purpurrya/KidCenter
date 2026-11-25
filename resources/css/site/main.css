@@ -36,14 +36,23 @@
     font-synthesis: none;
     font-weight: 400;
     line-height: 1.4;
-    scroll-behavior: smooth;
     scrollbar-gutter: stable;
+}
+
+/* Native backdrops stop at the root scrollbar gutter in some browsers. */
+:root:has(.ui-dialog[open], .mobile-drawer[open]) {
+    background-color: color-mix(in srgb, var(--page), var(--ink) 48%);
+}
+
+:root:has(.mobile-drawer[open]) {
+    background-color: color-mix(in srgb, var(--page), var(--ink) 52.16%);
 }
 * {
     box-sizing: border-box;
 }
 body {
     margin: 0;
+    background: var(--page);
 }
 #app {
     display: flex;

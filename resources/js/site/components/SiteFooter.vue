@@ -17,6 +17,7 @@ const links = computed(() => [
     { label: 'Квесты', path: '/quests/' },
     { label: 'Аниматоры', path: '/animators/' },
     { label: 'Кафе', path: '/cafe/' },
+    ...(usePage().props.showNewsNavigation ? [{ label: 'Новости', path: '/news' }] : []),
     { label: 'Контакты', path: '/contacts/' },
     ...layout.value.footer.pages.map((item) => ({ label: item.title, path: item.href })),
 ]);

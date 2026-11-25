@@ -30,7 +30,7 @@ useEntranceMotion();
     <DirectionsSection />
     <TicketsSection :tickets="tickets" />
     <section v-if="latestNews.length" class="news-section news-section--home container" aria-labelledby="home-news-title">
-        <h2 id="home-news-title" class="news-section__title">Новости <span>Балаганчика</span></h2>
+        <h2 id="home-news-title" class="news-section__title" data-reveal="fade">Новости <span>Балаганчика</span></h2>
         <div class="news-grid">
             <NewsCard v-for="item in latestNews" :key="item.slug" :item="item" />
         </div>

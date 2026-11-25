@@ -13,6 +13,7 @@ const routes = {
     '/animators': 'animators',
     '/cafe': 'cafe',
     '/contacts': 'contacts',
+    '/news': 'news',
     '/account': 'account',
     '/account/children': 'account-children',
     '/account/profile': 'account-profile',
@@ -21,7 +22,7 @@ const routes = {
 export function routeName(url) {
     const path = new URL(url, 'http://localhost').pathname.replace(/\/+$/, '') || '/';
 
-    return routes[path] ?? 'page';
+    return routes[path] ?? (path.startsWith('/news/') ? 'news' : 'page');
 }
 
 export function useSiteRoute() {

@@ -106,7 +106,7 @@
         text-decoration-color 160ms ease;
 }
 @media (hover: hover) {
-    .mobile-drawer a:hover,
+    .mobile-drawer a:hover:not(:where(.header-socials a)),
     .mobile-drawer__phone:hover {
         rotate: var(--hover-tilt, 0deg);
         color: var(--red);

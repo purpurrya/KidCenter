@@ -12,13 +12,14 @@ const layout = computed(() => usePage().props.layout);
 const site = computed(() => layout.value.site);
 const phone = computed(() => layout.value.phones[0] ?? null);
 const { openAccount } = useAccountLogin();
-const nav = [
+const nav = computed(() => [
     { label: 'Пространство', path: '/space/', route: 'space' },
     { label: 'Билеты и услуги', path: cataloguePath, route: 'tickets' },
     { label: 'Праздники', path: '/party-packages/', route: 'packages' },
     { label: 'Кафе', path: '/cafe/', route: 'cafe' },
+    ...(usePage().props.showNewsNavigation ? [{ label: 'Новости', path: '/news', route: 'news' }] : []),
     { label: 'Контакты', path: '/contacts/', route: 'contacts' },
-];
+]);
 
 const menu = ref(null);
 const mounted = ref(false);
@@ -232,13 +233,13 @@ onBeforeUnmount(() => {
                 <div class="site-header__hours">{{ site.workingDays }}<br />{{ site.workingHours }}</div>
             </div>
             <div class="site-header__actions">
-                <HeaderSocialLinks class="site-header__socials" :links="layout.messengers" />
                 <a v-if="phone" class="site-header__phone" :href="phone.href" :aria-label="'Позвонить: ' + phone.number">
                     <UiIcon name="phoneFill" /><span>{{ phone.number }}</span>
                 </a>
                 <a class="button button--small site-header__account" href="/account/" @click.prevent="openAccount"
                     >Личный кабинет</a
                 >
+                <HeaderSocialLinks class="site-header__socials site-header__socials--tablet" :links="layout.messengers" />
                 <button
                     ref="burger"
                     type="button"
@@ -257,6 +258,7 @@ onBeforeUnmount(() => {
                         item.label
                     }}</a>
                 </template>
+                <HeaderSocialLinks class="site-header__socials site-header__socials--desktop" :links="layout.messengers" />
             </nav>
         </div>
     </header>
@@ -298,46 +300,29 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.site-header__socials {
-    flex-shrink: 0;
-    margin-inline-end: -12px;
+.site-header__socials,
+.site-header.is-compact .site-header__socials {
+    display: none;
 }
 
-@media (min-width: 1280px) and (max-width: 1379px) {
-    .site-header:not(.is-compact) .site-header__inner {
-        grid-template-columns: 304px minmax(0, 1fr) auto;
-        column-gap: 24px;
-    }
-
-    .site-header:not(.is-compact) .site-header__wordmark img {
-        width: 304px;
-        height: auto;
-    }
-
-    .site-header__meta {
-        gap: 16px;
+@media (min-width: 1280px) {
+    .site-header__socials--desktop {
+        display: flex;
+        flex-shrink: 0;
+        align-self: center;
+        margin-inline-start: auto;
     }
 }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-    .site-header__socials {
-        margin-inline-end: 12px;
+    .site-header__socials--tablet {
+        display: flex;
     }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-    .site-header__socials {
-        flex-shrink: 1;
-        min-width: 44px;
-    }
-
     .site-header__account {
         padding-inline: 16px;
-    }
-}
-@media (max-width: 767px) {
-    .site-header__socials {
-        display: none;
     }
 }
 </style>

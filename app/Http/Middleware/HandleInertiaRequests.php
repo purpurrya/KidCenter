@@ -17,6 +17,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'layout' => fn () => app(GetLayoutData::class)->handle(),
+            'showNewsNavigation' => app()->environment('local') || config('app.news_preview'),
             'customer' => fn () => $request->user('customer')?->only('phone', 'name'),
             'flash' => [
                 'contactRequestSent' => (bool) $request->session()->get('contactRequestSent'),

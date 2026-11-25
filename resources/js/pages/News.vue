@@ -35,12 +35,12 @@ const href = (page: number) => (page === 1 ? '/news' : `/news?page=${page}`);
     <SeoHead v-if="seo" :seo="seo" />
     <Head v-else title="Новости" />
     <section class="news-section container" aria-labelledby="news-title">
-        <h1 id="news-title" class="news-section__title">Новости</h1>
+        <h1 id="news-title" class="news-section__title" data-reveal="fade">Новости</h1>
         <p v-if="!cards.length">Пока нет новостей.</p>
         <div v-else class="news-grid">
             <NewsCard v-for="item in visibleCards" :key="item.slug" :item="item" />
         </div>
-        <nav v-if="pageCount > 1" class="news-pagination" aria-label="Страницы новостей">
+        <nav v-if="pageCount > 1" class="news-pagination" data-reveal="fade" aria-label="Страницы новостей">
             <a v-if="currentPage > 1" :href="href(currentPage - 1)" aria-label="Предыдущая страница">
                 <UiIcon name="arrow" class="news-pagination__back" />
             </a>

@@ -16,7 +16,9 @@ export function newsDate(value: string) {
         month: 'long',
         year: 'numeric',
         timeZone: 'UTC',
-    }).format(new Date(value));
+    })
+        .format(new Date(value))
+        .replace(/\s+г\.$/u, '');
 }
 
 export function mockArticle(slug?: string, preview = false) {

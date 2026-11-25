@@ -28,7 +28,7 @@
     .ticket__action:hover,
     .social-icon:hover,
     .venue-map__recenter:hover,
-    .site-header a:hover,
+    .site-header a:hover:not(:where(.header-socials a)),
     .site-header__phone:hover,
     .site-footer a:hover,
     .site-footer__legal button:hover,

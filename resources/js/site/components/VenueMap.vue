@@ -61,12 +61,11 @@ async function initialize() {
             maxBounds: venueMapBounds,
             renderWorldCopies: false,
             cooperativeGestures: true,
-            attributionControl: { compact: true },
+            attributionControl: false,
             locale: {
                 'NavigationControl.ZoomIn': 'Приблизить',
                 'NavigationControl.ZoomOut': 'Отдалить',
                 'NavigationControl.ResetBearing': 'Повернуть на север',
-                'AttributionControl.ToggleAttribution': 'Источники карты',
                 'Popup.Close': 'Закрыть информацию',
                 'CooperativeGesturesHandler.WindowsHelpText': 'Для изменения масштаба удерживайте Ctrl',
                 'CooperativeGesturesHandler.MacHelpText': 'Для изменения масштаба удерживайте ⌘',
@@ -100,7 +99,7 @@ async function initialize() {
             .addTo(map);
         markerButton.setAttribute('aria-label', `${site.value.name} — показать адрес и режим работы`);
         function markReady() {
-            if (current !== generation || !map) return;
+            if (current !== generation || !map || state.value === 'ready') return;
             if (map.queryRenderedFeatures().length > 0) {
                 state.value = 'ready';
                 clearTimeout(timer);
@@ -158,12 +157,27 @@ onBeforeUnmount(() => {
         :data-map-state="state"
         :data-map-zoom="zoom"
         role="region"
+        :aria-busy="state === 'waiting' || state === 'loading'"
         :aria-label="`Интерактивная карта: ${site.name}, ${site.address}`"
     >
-        <div v-if="withinCoverage && state !== 'ready'" class="venue-map__fallback" aria-hidden="true"></div>
+        <div v-if="state === 'waiting' || state === 'loading'" class="venue-map__skeleton" aria-hidden="true"></div>
         <div ref="host" class="venue-map__canvas"></div>
         <button v-if="state === 'ready'" class="venue-map__recenter" type="button" @click="recenter">К центру</button>
-        <div v-if="state === 'loading'" class="venue-map__status" role="status">Загружаем карту…</div>
+        <details v-if="state === 'ready'" class="venue-map__attribution">
+            <summary aria-label="Источники карты" title="Источники карты">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <circle cx="8" cy="4" r="1.25" />
+                    <rect x="7" y="6.5" width="2" height="6.5" rx="1" />
+                </svg>
+            </summary>
+            <div class="venue-map__attribution-links">
+                <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> ·
+                <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · ©
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer"
+                    >OpenStreetMap contributors</a
+                >
+            </div>
+        </details>
         <div v-if="state === 'outside-coverage'" class="venue-map__status venue-map__status--error" role="status">
             <p>Этот адрес за пределами локальной карты.</p>
             <a v-if="site.routeUrl" :href="site.routeUrl" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
@@ -172,13 +186,5 @@ onBeforeUnmount(() => {
             <p>Не удалось загрузить карту. Проверьте соединение.</p>
             <button type="button" @click="initialize">Повторить</button>
         </div>
-        <a
-            v-if="withinCoverage && state !== 'ready'"
-            class="venue-map__fallback-credit"
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noopener noreferrer"
-            >© OpenStreetMap contributors</a
-        >
     </div>
 </template>

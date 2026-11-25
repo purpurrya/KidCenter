@@ -1,7 +1,6 @@
 export interface NewsCardData {
     slug: string;
     title: string;
-    excerpt: string;
     image: string | null;
     imageAlt: string;
     publishedAt: string;
