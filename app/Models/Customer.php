@@ -23,6 +23,12 @@ class Customer extends Authenticatable
 {
     protected $hidden = ['remember_token'];
 
+    public function getAuthPassword(): ?string
+    {
+        // Customers authenticate with one-time SMS codes, not passwords.
+        return null;
+    }
+
     protected function casts(): array
     {
         return [

@@ -41,11 +41,42 @@
 
 /* Native backdrops stop at the root scrollbar gutter in some browsers. */
 :root:has(.ui-dialog[open], .mobile-drawer[open]) {
-    background-color: color-mix(in srgb, var(--page), var(--ink) 48%);
+    --dialog-gutter-color: color-mix(in srgb, var(--page), var(--ink) 48%);
+    background-color: var(--dialog-gutter-color);
 }
 
 :root:has(.mobile-drawer[open]) {
     background-color: color-mix(in srgb, var(--page), var(--ink) 52.16%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:has(.ui-dialog[open][data-state='opening']) {
+        animation: dialog-gutter-dim 240ms ease-out both;
+    }
+
+    :root:has(.ui-dialog[open][data-state='closing']) {
+        animation: dialog-gutter-undim 180ms ease-in both;
+    }
+}
+
+@keyframes dialog-gutter-dim {
+    from {
+        background-color: var(--page);
+    }
+
+    to {
+        background-color: var(--dialog-gutter-color);
+    }
+}
+
+@keyframes dialog-gutter-undim {
+    from {
+        background-color: var(--dialog-gutter-color);
+    }
+
+    to {
+        background-color: var(--page);
+    }
 }
 * {
     box-sizing: border-box;

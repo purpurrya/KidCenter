@@ -26,7 +26,7 @@ class LoginController extends Controller
     {
         $customer = $signIn->handle($request->validated('phone'), $request->validated('code'));
 
-        Auth::guard('customer')->login($customer, remember: true);
+        Auth::guard('customer')->login($customer);
         $request->session()->regenerate();
 
         return redirect()->route('account');

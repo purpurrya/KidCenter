@@ -239,7 +239,6 @@ onBeforeUnmount(() => {
                 <a class="button button--small site-header__account" href="/account/" @click.prevent="openAccount"
                     >Личный кабинет</a
                 >
-                <HeaderSocialLinks class="site-header__socials site-header__socials--tablet" :links="layout.messengers" />
                 <button
                     ref="burger"
                     type="button"
@@ -311,12 +310,6 @@ onBeforeUnmount(() => {
         flex-shrink: 0;
         align-self: center;
         margin-inline-start: auto;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1279px) {
-    .site-header__socials--tablet {
-        display: flex;
     }
 }
 

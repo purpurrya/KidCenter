@@ -85,7 +85,6 @@ watch(
 const displayModal = computed(() => modal.value || lastModal.value);
 const dialogTitle = computed(() => {
     if (displayModal.value === 'delete') return 'Удалить профиль?';
-    if (displayModal.value === 'profile') return 'Ваши данные';
     if (displayModal.value === 'booking') return 'Бронирование';
 
     return childId.value ? 'Профиль ребёнка' : 'Новый профиль';
@@ -210,28 +209,48 @@ function saveChild() {
     }
 }
 
-const profileName = ref('');
-const profileEmail = ref('');
+const profileName = ref(props.profile.name ?? '');
+const profileEmail = ref(props.profile.email ?? '');
+const profileError = ref('');
+const profileNotice = ref('');
+const profileSaving = ref(false);
 
-function openProfile() {
-    profileName.value = props.profile.name ?? '';
-    profileEmail.value = props.profile.email ?? '';
-    formError.value = '';
-    modal.value = 'profile';
-}
+watch(
+    () => [props.section, props.profile.name, props.profile.email],
+    () => {
+        profileName.value = props.profile.name ?? '';
+        profileEmail.value = props.profile.email ?? '';
+        profileError.value = '';
+        profileNotice.value = '';
+    },
+);
 
 function saveProfile() {
+    if (profileSaving.value) return;
+    profileError.value = '';
+    profileNotice.value = '';
     const name = profileName.value.trim();
     if (!name) {
-        formError.value = 'Введите имя.';
+        profileError.value = 'Введите имя.';
         return;
     }
     router.put(
         '/account/profile',
         { name, email: profileEmail.value.trim() },
         {
-            ...requestOptions('Данные сохранены.'),
-            onError: (errors) => (formError.value = Object.values(errors).join(' ') || 'Не получилось сохранить.'),
+            preserveScroll: true,
+            onStart: () => {
+                profileSaving.value = true;
+            },
+            onSuccess: () => {
+                profileNotice.value = 'Данные сохранены.';
+            },
+            onError: (errors) => {
+                profileError.value = Object.values(errors).join(' ') || 'Не получилось сохранить.';
+            },
+            onFinish: () => {
+                profileSaving.value = false;
+            },
         },
     );
 }
@@ -293,18 +312,51 @@ function setDialogOpen(value: boolean) {
                 </button>
             </div>
             <p v-if="notice" class="sr-only" role="status">{{ notice }}</p>
-            <div v-if="section === 'profile'" class="account-cards">
-                <article class="account-child account-profile" data-reveal="fade">
-                    <div class="account-child__info">
-                        <h2>{{ profile.name || 'Как к вам обращаться?' }}</h2>
-                        <p>{{ phoneLabel }}</p>
-                        <p>{{ profile.email || 'Почта не указана' }}</p>
-                    </div>
-                    <button type="button" class="account-edit" aria-label="Изменить данные" @click="openProfile">
-                        <AccountIcon name="pencil" />
-                    </button>
-                </article>
-            </div>
+            <form
+                v-if="section === 'profile'"
+                class="account-form account-profile-form"
+                data-reveal="fade"
+                @submit.prevent="saveProfile"
+            >
+                <label class="account-field">
+                    <span>Имя</span>
+                    <UiInput
+                        v-model="profileName"
+                        name="name"
+                        autocomplete="name"
+                        placeholder="Как к вам обращаться"
+                        maxlength="120"
+                        required
+                    />
+                </label>
+                <label class="account-field">
+                    <span>Почта</span>
+                    <UiInput
+                        v-model="profileEmail"
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="name@example.ru"
+                        maxlength="254"
+                    />
+                </label>
+                <div class="account-field">
+                    <label for="account-profile-phone">Телефон</label>
+                    <UiInput
+                        id="account-profile-phone"
+                        type="tel"
+                        :value="phoneLabel"
+                        aria-describedby="account-profile-phone-note"
+                        disabled
+                    />
+                    <p id="account-profile-phone-note" class="account-note">Номер используется для входа. Изменить его нельзя.</p>
+                </div>
+                <p v-if="profileError" class="account-error" role="alert">{{ profileError }}</p>
+                <div class="account-profile-form__actions">
+                    <button type="submit" class="button" :disabled="profileSaving">Сохранить</button>
+                    <p v-if="profileNotice" class="account-note" role="status">{{ profileNotice }}</p>
+                </div>
+            </form>
             <template v-else-if="childrenPage">
                 <div v-if="children.length" class="account-cards">
                     <article
@@ -423,32 +475,6 @@ function setDialogOpen(value: boolean) {
             <p v-if="formError" class="account-error" role="alert">{{ formError }}</p>
             <button type="submit" class="button" :disabled="saving">Сохранить</button>
             <button v-if="childId" class="account-delete" type="button" @click="modal = 'delete'">Удалить профиль</button>
-        </form>
-        <form v-else-if="displayModal === 'profile'" class="account-form" @submit.prevent="saveProfile">
-            <label class="account-field"
-                ><span>Имя</span
-                ><UiInput
-                    v-model="profileName"
-                    type="text"
-                    name="name"
-                    autocomplete="name"
-                    placeholder="Как к вам обращаться"
-                    maxlength="120"
-                    required
-            /></label>
-            <label class="account-field"
-                ><span>Почта</span
-                ><UiInput
-                    v-model="profileEmail"
-                    type="email"
-                    name="email"
-                    autocomplete="email"
-                    placeholder="name@example.ru"
-                    maxlength="254"
-            /></label>
-            <p class="account-note">Телефон {{ phoneLabel }} — это ваш логин, его нельзя изменить.</p>
-            <p v-if="formError" class="account-error" role="alert">{{ formError }}</p>
-            <button type="submit" class="button" :disabled="saving">Сохранить</button>
         </form>
         <template v-else-if="displayModal === 'booking' && selected">
             <div class="account-booking-detail">

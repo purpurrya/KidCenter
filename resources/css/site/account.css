@@ -269,6 +269,23 @@
     flex-direction: column;
     gap: 24px;
 }
+.account-profile-form {
+    padding: clamp(24px, 3vw, 32px);
+    background: #fff;
+}
+.account-profile-form > * {
+    width: min(100%, 480px);
+}
+.account-profile-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+.account-profile-form .account-field > label {
+    font-size: 14px;
+    line-height: 20px;
+}
 .account-field {
     display: flex;
     flex-direction: column;
