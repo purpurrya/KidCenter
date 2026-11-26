@@ -30,7 +30,7 @@ class Page extends Model
 
     public const RESERVED_SLUGS = [
         'admin', 'account', 'tickets-and-services', 'space', 'party-rooms', 'quests', 'party-packages',
-        'animators', 'cafe', 'contacts', 'documents', 'contact-requests', 'storage', 'images',
+        'animators', 'cafe', 'contacts', 'documents', 'news', 'contact-requests', 'storage', 'images',
         'fonts', 'build', 'sitemap.xml', 'robots.txt', 'up', 'livewire',
     ];
 

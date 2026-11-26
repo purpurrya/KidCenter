@@ -7,6 +7,7 @@ import AccountIcon from '@/site/components/account/AccountIcon.vue';
 import BookingIncluded from '@/site/components/booking/BookingIncluded.vue';
 import UiDialog from '@/site/components/ui/UiDialog.vue';
 import UiInput from '@/site/components/ui/UiInput.vue';
+import { useBooking } from '@/site/composables/useBooking';
 import type { Seo } from '@/types';
 
 interface Child {
@@ -26,6 +27,7 @@ interface Booking {
     status: 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'requested' | 'processed';
     children: string[];
     included?: { title: string; details?: string | null }[];
+    repeat?: { kind: 'service' | 'ticket'; item: Record<string, unknown>; childIds: number[] } | null;
 }
 
 interface Profile {
@@ -133,6 +135,15 @@ function guests(booking: Booking) {
     const teen = seats % 100;
     const unit = teen >= 11 && teen <= 14 ? 'мест' : last === 1 ? 'место' : last >= 2 && last <= 4 ? 'места' : 'мест';
     return `${seats} ${unit}`;
+}
+
+const book = useBooking();
+
+function repeatBooking(booking: Booking) {
+    if (!booking.repeat) return;
+    const { item, kind, childIds } = booking.repeat;
+    modal.value = '';
+    book(item, kind, { childIds });
 }
 
 function openBooking(booking: Booking) {
@@ -391,10 +402,10 @@ function setDialogOpen(value: boolean) {
                     <button type="button" class="button" @click="openChild()">Добавить ребёнка</button>
                 </div>
             </template>
-            <p v-else-if="bookingsFailed" class="account-error" role="alert">
-                Не получилось загрузить историю бронирований. Обновите страницу чуть позже.
+            <p v-if="section === 'visits' && bookingsFailed" class="account-error account-error--banner" role="alert">
+                Не получилось загрузить брони из системы центра. Ниже — только заявки с сайта, обновите страницу чуть позже.
             </p>
-            <div v-else-if="bookings.length" class="account-cards">
+            <div v-if="section === 'visits' && bookings.length" class="account-cards">
                 <article
                     v-for="(booking, index) in bookings"
                     :key="booking.id"
@@ -423,7 +434,7 @@ function setDialogOpen(value: boolean) {
                     </div>
                 </article>
             </div>
-            <div v-else class="account-empty" data-reveal="fade">
+            <div v-else-if="section === 'visits' && !bookingsFailed" class="account-empty" data-reveal="fade">
                 <AccountIcon name="calendar" />
                 <div class="account-empty__copy">
                     <h2>Пока нет посещений</h2>
@@ -510,6 +521,9 @@ function setDialogOpen(value: boolean) {
             <div class="account-room-fee account-summary-line">
                 <b>Итого</b><b>{{ money(selected.total) }}</b>
             </div>
+            <button v-if="selected.repeat" type="button" class="button account-repeat" @click="repeatBooking(selected)">
+                Повторить заявку
+            </button>
         </template>
         <template v-else-if="displayModal === 'delete'">
             <p>Профиль {{ childName }} будет удалён.</p>

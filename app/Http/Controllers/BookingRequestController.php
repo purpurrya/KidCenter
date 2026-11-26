@@ -17,7 +17,7 @@ class BookingRequestController extends Controller
         $customer = $request->user('customer');
 
         $submit->handle(
-            $request->safe()->only(['offer_type', 'offer_id', 'date', 'time', 'children', 'name', 'phone', 'comment']),
+            $request->safe()->only(['offer_type', 'offer_id', 'date', 'time', 'children', 'child_ids', 'name', 'phone', 'comment']),
             $customer,
             $request->ip(),
         );

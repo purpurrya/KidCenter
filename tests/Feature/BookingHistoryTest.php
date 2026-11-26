@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\ContactRequest;
 use App\Models\Customer;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -100,7 +101,19 @@ class BookingHistoryTest extends TestCase
     {
         Http::fake(['lime.test/*' => Http::response('Unauthorized', 401)]);
 
-        $this->get('/account')->assertOk()->assertInertia(fn (Assert $page) => $page->where('bookings', [])->where('bookingsFailed', true));
+        ContactRequest::query()->create([
+            'customer_id' => Customer::query()->value('id'),
+            'name' => 'Ольга',
+            'phone' => '+79001234567',
+            'booking_title' => 'Квест «Тест»',
+            'visit_date' => '2026-11-30',
+            'children_count' => 2,
+        ]);
+
+        $this->get('/account')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('bookings', 1)
+            ->where('bookings.0.title', 'Квест «Тест»')
+            ->where('bookingsFailed', true));
     }
 
     #[Test]

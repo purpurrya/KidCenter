@@ -22,6 +22,8 @@ class StoreBookingRequest extends FormRequest
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', 'before_or_equal:'.now()->addYear()->toDateString()],
             'time' => ['required_if:offer_type,service', 'nullable', 'regex:/^(1\d|2[01]):00$/'],
             'children' => ['required', 'integer', 'min:1', 'max:50'],
+            'child_ids' => ['nullable', 'array', 'max:50'],
+            'child_ids.*' => ['integer'],
             'name' => ['required', 'string', 'max:100'],
             'phone' => ['required', 'regex:/^\+7\d{10}$/'],
             'comment' => ['nullable', 'string', 'max:1000'],

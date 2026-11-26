@@ -21,6 +21,7 @@ class Fields
         string $label,
         array $reserved = [],
         bool|Closure $hidden = false,
+        string $prefix = '',
     ): Group {
         return Group::make([
             TextInput::make($name)
@@ -35,7 +36,7 @@ class Fields
                 }),
             TextInput::make('slug')
                 ->label('Адрес')
-                ->prefix(url('/').'/')
+                ->prefix(url('/').'/'.$prefix)
                 ->required()
                 ->maxLength(255)
                 ->alphaDash()

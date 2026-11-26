@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Download the pinned Vladivostok OpenMapTiles extract used by VenueMap."""
 
 from concurrent.futures import ThreadPoolExecutor
 from math import asinh, floor, pi, radians, tan
@@ -22,7 +21,6 @@ def tiles():
             return floor((lng + 180) / 360 * n)
         def y(lat):
             return floor((1 - asinh(tan(radians(lat))) / pi) / 2 * n)
-        # One extra tile on each edge for views at the pan boundary.
         for col in range(x(WEST) - 1, x(EAST) + 2):
             for row in range(y(NORTH) - 1, y(SOUTH) + 2):
                 path = f'{z}/{col}/{row}.pbf'

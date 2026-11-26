@@ -7,6 +7,5 @@ export interface NewsCardData {
 }
 
 export interface NewsArticleData extends NewsCardData {
-    // Trusted HTML, prepared by the publishing backend.
     body: string;
 }

@@ -10,7 +10,7 @@ export function useBookingOffer() {
 export function useBooking() {
     const page = usePage();
 
-    return function book(item, kind = 'service') {
+    return function book(item, kind = 'service', options = {}) {
         const url = item.bookingUrl ?? page.props.layout.site.bookingUrl;
 
         if (url) {
@@ -27,6 +27,7 @@ export function useBooking() {
             priceUnit: item.priceUnit ?? item.unit ?? null,
             details: kind === 'ticket' ? item.days : (item.facts ?? []).map((fact) => fact.text).join(' · '),
             included: item.included ?? [],
+            childIds: options.childIds ?? [],
         };
     };
 }

@@ -10,11 +10,11 @@ use App\Http\Controllers\BookingRequestController;
 use App\Http\Controllers\ContactRequestController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SectionController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -58,16 +58,8 @@ Route::middleware('auth:customer')->prefix('account')->group(function (): void {
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
-// Demo routes: real news integration replaces these when available.
-if (app()->environment('local') || config('app.news_preview')) {
-    Route::get('/news', static fn () => Inertia::render('News', ['newsPreview' => true]))->name('news');
-    Route::get('/news/{slug}', static fn (string $slug) => Inertia::render('news/Show', [
-        'slug' => $slug,
-        'newsPreview' => true,
-    ]))
-        ->where('slug', '[a-z0-9-]+')
-        ->name('news.show');
-}
+Route::get('/news', [NewsController::class, 'index'])->name('news');
+Route::get('/news/{slug}', [NewsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('news.show');
 
 Route::get('/{slug}', PageController::class)
     ->where('slug', '[a-z0-9-]+')

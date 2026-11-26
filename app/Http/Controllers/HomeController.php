@@ -9,6 +9,7 @@ use App\Enums\FaqSection;
 use App\Enums\PageKey;
 use App\Http\Resources\TicketResource;
 use App\Models\Faq;
+use App\Models\News;
 use App\Models\Ticket;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -21,7 +22,7 @@ class HomeController extends Controller
             ...$section->handle(PageKey::Home),
             'tickets' => TicketResource::collection(Ticket::query()->published()->ordered()->get()),
             'faq' => Faq::forSection(FaqSection::Visit),
-            'newsPreview' => app()->environment('local') || config('app.news_preview'),
+            'news' => News::query()->visible()->limit(3)->get()->map(fn (News $news) => $news->card())->values(),
         ]);
     }
 }

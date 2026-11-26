@@ -1,29 +1,15 @@
 import { onBeforeUnmount, onMounted, ref, toValue, watch, type MaybeRefOrGetter } from 'vue';
 
-// Зазор между нижней кромкой липкой панели категорий и линией активации секции.
-// Повторяет зазор в scroll-margin-top секций каталога (--cafe-category-gap в cafe.css),
-// поэтому клик по чипу оставляет активной именно ту секцию, к которой проскроллили.
-// Он меньше отступа под панелью, иначе в начале страницы активной стала бы первая секция.
 const ACTIVATION_GAP = 16;
-// Допуск на субпиксельное округление: секция, вставшая ровно по линии активации, уже активна.
 const ACTIVATION_EPSILON = 1;
-// Погрешность определения «докрутили до конца страницы».
 const BOTTOM_EPSILON = 2;
-// Поля, в пределах которых активный чип считается видимым в панели.
 const CHIP_MARGIN = 8;
 
 export interface CatalogueScrollSpyOptions {
-    /** ref на <nav> с чипами категорий: его нижняя кромка задаёт линию активации. */
     nav: MaybeRefOrGetter<HTMLElement | null | undefined>;
-    /** id секций в порядке вывода. */
     sectionIds: MaybeRefOrGetter<string[] | null | undefined>;
 }
 
-/**
- * Активная секция каталога при ручной прокрутке.
- * Возвращает ref с DOM id видимой секции или null, пока страница не дошла до первой.
- * Активный чип сам доводится до видимой части горизонтальной панели.
- */
 export function useCatalogueScrollSpy({ nav, sectionIds }: CatalogueScrollSpyOptions) {
     const activeId = ref<string | null>(null);
 
@@ -62,7 +48,6 @@ export function useCatalogueScrollSpy({ nav, sectionIds }: CatalogueScrollSpyOpt
         const max = panel.scrollWidth - panel.clientWidth;
         if (max <= 0) return;
 
-        // До первой секции актуален первый чип, то есть начало панели.
         if (!id) {
             if (panel.scrollLeft > 0) panel.scrollTo({ left: 0, behavior: scrollBehavior() });
             return;
@@ -106,7 +91,6 @@ export function useCatalogueScrollSpy({ nav, sectionIds }: CatalogueScrollSpyOpt
             if (section.element.getBoundingClientRect().top <= line + ACTIVATION_EPSILON) next = section.id;
         }
 
-        // Короткая последняя секция не доходит до линии активации: у конца страницы она активна.
         const scrollable = document.documentElement.scrollHeight - window.innerHeight > BOTTOM_EPSILON;
         if (scrollable && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - BOTTOM_EPSILON) {
             next = list[list.length - 1].id;

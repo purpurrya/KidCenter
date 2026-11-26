@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Account;
 
 use App\Enums\LegalDocumentKind;
+use App\Models\ContactRequest;
 use App\Models\Customer;
 use App\Models\LegalDocument;
 use Illuminate\Support\Facades\Cache;
@@ -41,6 +42,12 @@ class SignInWithCode
         Cache::forget($key);
 
         $customer = Customer::query()->firstOrCreate(['phone' => $phone]);
+        ContactRequest::query()
+            ->whereNull('customer_id')
+            ->where('phone', $phone)
+            ->whereNotNull('booking_title')
+            ->update(['customer_id' => $customer->id]);
+
         $customer->update([
             'privacy_version' => LegalDocument::query()->published()
                 ->where('kind', LegalDocumentKind::Privacy)

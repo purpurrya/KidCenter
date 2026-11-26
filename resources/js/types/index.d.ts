@@ -100,7 +100,8 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             layout: Layout;
-            customer: { phone: string; name: string | null } | null;
+            showNewsNavigation: boolean;
+            customer: { phone: string; name: string | null; children: { id: number; name: string }[] } | null;
             flash: {
                 contactRequestSent: boolean;
                 loginCodeSent: string | null;

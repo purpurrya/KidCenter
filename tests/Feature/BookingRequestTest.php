@@ -108,6 +108,62 @@ class BookingRequestTest extends TestCase
     }
 
     #[Test]
+    public function parent_picks_saved_children_and_repeats_request(): void
+    {
+        $customer = Customer::query()->create(['phone' => '+79001234567'])->refresh();
+        $anna = $customer->children()->create(['name' => 'Анна', 'birthday' => '2019-03-14']);
+        $misha = $customer->children()->create(['name' => 'Миша', 'birthday' => '2021-05-01']);
+        $stranger = Customer::query()->create(['phone' => '+79009999999'])->children()->create(['name' => 'Чужой', 'birthday' => '2020-01-01']);
+        $quest = Service::query()->ofType(ServiceType::Quest)->firstOrFail();
+        $this->actingAs($customer, 'customer');
+
+        $this->post('/booking-requests', [
+            'offer_type' => 'service',
+            'offer_id' => $quest->id,
+            'date' => '2026-11-30',
+            'time' => '17:00',
+            'children' => 1,
+            'child_ids' => [$anna->id, $misha->id, $stranger->id],
+            'name' => 'Ольга',
+            'phone' => '+79001234567',
+        ])->assertSessionHasNoErrors();
+
+        $request = ContactRequest::query()->sole();
+        $this->assertSame(2, $request->children_count);
+        $this->assertSame([['id' => $anna->id, 'name' => 'Анна'], ['id' => $misha->id, 'name' => 'Миша']], $request->booking_children);
+
+        $this->get('/account')->assertInertia(fn (Assert $page) => $page
+            ->where('bookings.0.children', ['Анна', 'Миша'])
+            ->where('bookings.0.repeat.kind', 'service')
+            ->where('bookings.0.repeat.item.id', 'service-'.$quest->id)
+            ->where('bookings.0.repeat.childIds', [$anna->id, $misha->id]));
+
+        $quest->update(['is_published' => false]);
+
+        $this->get('/account')->assertInertia(fn (Assert $page) => $page->where('bookings.0.repeat', null));
+    }
+
+    #[Test]
+    public function guest_requests_join_account_after_sign_in(): void
+    {
+        config(['services.redsms.test_code' => '1234']);
+        ContactRequest::query()->create([
+            'name' => 'Ольга',
+            'phone' => '+79001234567',
+            'booking_title' => 'Квест «Тест»',
+            'visit_date' => '2026-11-30',
+            'children_count' => 3,
+        ]);
+        ContactRequest::query()->create(['name' => 'Ольга', 'phone' => '+79001234567', 'comment' => 'Перезвоните']);
+
+        $this->post('/account/code', ['phone' => '+79001234567'])->assertSessionHasNoErrors();
+        $this->post('/account/login', ['phone' => '+79001234567', 'code' => '1234'])->assertRedirect('/account');
+
+        $customerId = Customer::query()->where('phone', '+79001234567')->value('id');
+        $this->assertSame(1, ContactRequest::query()->where('customer_id', $customerId)->count());
+    }
+
+    #[Test]
     public function unpublished_offer_cannot_be_booked(): void
     {
         $room = Service::query()->ofType(ServiceType::Room)->firstOrFail();

@@ -21,10 +21,12 @@ const children = ref(1);
 const name = ref('');
 const phone = ref('');
 const comment = ref('');
+const childIds = ref([]);
 const errors = ref({});
 const successHeading = ref(null);
 
 const customer = computed(() => page.props.customer);
+const savedChildren = computed(() => customer.value?.children ?? []);
 const privacyUrl = computed(() => page.props.layout.site.privacyUrl);
 const withTime = computed(() => offer.value?.kind === 'service');
 const hours = Array.from({ length: 12 }, (_, index) => `${String(index + 10).padStart(2, '0')}:00`);
@@ -65,7 +67,8 @@ watch(offer, (value) => {
     errors.value = {};
     date.value = '';
     time.value = '';
-    children.value = 1;
+    childIds.value = (value.childIds ?? []).filter((id) => savedChildren.value.some((child) => child.id === id));
+    children.value = Math.max(1, childIds.value.length);
     comment.value = '';
     name.value = customer.value?.name ?? name.value;
     if (customer.value) phone.value = formatPhone(customer.value.phone.replace(/^\+7/, ''));
@@ -80,6 +83,12 @@ watch([date, time, children, name, phone], ([nextDate, nextTime, nextChildren, n
         }
     });
 });
+
+function toggleChild(id) {
+    const removing = childIds.value.includes(id);
+    childIds.value = removing ? childIds.value.filter((item) => item !== id) : [...childIds.value, id];
+    children.value = Math.max(1, childIds.value.length, Number(children.value) - (removing ? 1 : 0));
+}
 
 function setOpen(value) {
     open.value = value;
@@ -97,6 +106,7 @@ function submit() {
             date: date.value,
             time: withTime.value ? time.value : null,
             children: children.value,
+            child_ids: childIds.value,
             name: name.value.trim(),
             phone: digits.length === 10 ? `+7${digits}` : phone.value,
             comment: comment.value.trim() || null,
@@ -169,14 +179,29 @@ function goToAccount() {
                     </UiSelect>
                     <p v-if="errors.time" class="booking-error" role="alert">{{ errors.time }}</p>
                 </div>
+                <fieldset v-if="savedChildren.length" class="booking-field--wide booking-kids">
+                    <legend>Кто пойдёт</legend>
+                    <div class="booking-kids__list">
+                        <button
+                            v-for="child in savedChildren"
+                            :key="child.id"
+                            type="button"
+                            class="booking-kids__chip"
+                            :aria-pressed="childIds.includes(child.id)"
+                            @click="toggleChild(child.id)"
+                        >
+                            <UiIcon v-if="childIds.includes(child.id)" name="check" />{{ child.name }}
+                        </button>
+                    </div>
+                </fieldset>
                 <label class="booking-field--participants" :for="`${uid}-children`"
                     >Детей
                     <span class="booking-counter">
                         <button
                             type="button"
                             aria-label="Уменьшить количество детей"
-                            :disabled="children <= 1"
-                            @click="children = Math.max(1, Number(children) - 1)"
+                            :disabled="children <= Math.max(1, childIds.length)"
+                            @click="children = Math.max(1, childIds.length, Number(children) - 1)"
                         >
                             <UiIcon name="minus" />
                         </button>
@@ -478,6 +503,46 @@ function goToAccount() {
 }
 .booking-form--no-time .booking-field--participants {
     grid-column: 1 / -1;
+}
+.booking-kids {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.booking-kids legend {
+    padding: 0;
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 20px;
+}
+.booking-kids__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.booking-kids__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid #d9cbb4;
+    font-size: 16px;
+    line-height: 20px;
+}
+.booking-kids__chip svg {
+    width: 18px;
+    height: 18px;
+}
+.booking-kids__chip[aria-pressed='true'] {
+    background: #c83b4a;
+    border-color: #c83b4a;
+    color: #fff8eb;
 }
 .booking-field--wide {
     grid-column: 1 / -1;

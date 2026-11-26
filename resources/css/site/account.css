@@ -602,3 +602,9 @@
 .account-food--children .account-icon {
     color: var(--muted);
 }
+.account-repeat {
+    width: 100%;
+}
+.account-error--banner {
+    margin-bottom: 16px;
+}

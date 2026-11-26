@@ -25,7 +25,6 @@ class Customer extends Authenticatable
 
     public function getAuthPassword(): ?string
     {
-        // Customers authenticate with one-time SMS codes, not passwords.
         return null;
     }
 

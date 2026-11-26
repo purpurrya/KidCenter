@@ -7,7 +7,6 @@ import TicketsSection from '@/site/components/TicketsSection.vue';
 import VisitContactsSection from '@/site/components/VisitContactsSection.vue';
 import VisitFaq from '@/site/components/VisitFaq.vue';
 import NewsCard from '@/site/components/news/NewsCard.vue';
-import { newsList } from '@/site/news/source';
 import type { NewsCardData } from '@/site/news/types';
 import { useEntranceMotion } from '@/site/composables/useEntranceMotion';
 import type { Faq, Seo, Ticket } from '@/types';
@@ -16,11 +15,10 @@ const props = defineProps<{
     seo: Seo;
     tickets: Ticket[];
     faq: Faq[];
-    news?: NewsCardData[];
-    newsPreview?: boolean;
+    news: NewsCardData[];
 }>();
 
-const latestNews = computed(() => newsList(props.news, props.newsPreview).slice(0, 3));
+const latestNews = computed(() => props.news.slice(0, 3));
 useEntranceMotion();
 </script>
 

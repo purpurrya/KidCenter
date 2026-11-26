@@ -12,6 +12,7 @@ use App\Models\Attraction;
 use App\Models\Faq;
 use App\Models\LegalDocument;
 use App\Models\MenuCategory;
+use App\Models\News;
 use App\Models\Page;
 use App\Models\Service;
 use App\Models\SiteSetting;
@@ -73,7 +74,23 @@ class DemoSeeder extends Seeder
         }
 
         $this->seedGallery();
+        $this->seedNews();
         $this->seedAdmin();
+    }
+
+    private function seedNews(): void
+    {
+        $items = json_decode(File::get(database_path('seeders/demo/news.json')), true);
+
+        foreach ($items as $item) {
+            News::query()->firstOrCreate(['slug' => $item['slug']], [
+                'title' => $item['title'],
+                'image' => $this->image($item['image']),
+                'image_alt' => $item['image_alt'],
+                'body' => $item['body'],
+                'published_at' => $item['published_at'].' 10:00:00',
+            ]);
+        }
     }
 
     private function seedSettings(): void
