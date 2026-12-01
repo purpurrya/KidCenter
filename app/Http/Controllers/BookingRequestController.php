@@ -16,12 +16,12 @@ class BookingRequestController extends Controller
         /** @var ?Customer $customer */
         $customer = $request->user('customer');
 
-        $submit->handle(
+        $bookingRequest = $submit->handle(
             $request->safe()->only(['offer_type', 'offer_id', 'date', 'time', 'children', 'child_ids', 'name', 'phone', 'comment']),
             $customer,
             $request->ip(),
         );
 
-        return back()->with('bookingRequestSent', true);
+        return back()->with('bookingRequestSent', $bookingRequest->id);
     }
 }

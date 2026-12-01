@@ -105,7 +105,7 @@ declare module '@inertiajs/core' {
             flash: {
                 contactRequestSent: boolean;
                 loginCodeSent: string | null;
-                bookingRequestSent: boolean | null;
+                bookingRequestSent: number | null;
             };
         };
     }

@@ -14,6 +14,7 @@ const offer = useBookingOffer();
 const uid = useId();
 const open = ref(false);
 const sent = ref(false);
+const requestNumber = ref(null);
 const sending = ref(false);
 const date = ref('');
 const time = ref('');
@@ -119,6 +120,7 @@ function submit() {
                 sending.value = true;
             },
             onSuccess: async () => {
+                requestNumber.value = page.props.flash?.bookingRequestSent ?? null;
                 sent.value = true;
                 await nextTick();
                 successHeading.value?.focus({ preventScroll: true });
@@ -150,7 +152,9 @@ function goToAccount() {
         <div v-if="offer && sent" class="booking-success">
             <div class="booking-success__graphic"><UiIcon name="check" /></div>
             <div class="booking-success__text">
-                <h3 ref="successHeading" tabindex="-1">Заявка отправлена</h3>
+                <h3 ref="successHeading" tabindex="-1">
+                    {{ requestNumber ? `Заявка № ${requestNumber} отправлена` : 'Заявка отправлена' }}
+                </h3>
                 <p>Администратор позвонит, чтобы подтвердить бронь и рассказать об оплате.</p>
             </div>
             <button v-if="customer" type="button" class="booking-button booking-button--primary" @click="goToAccount">

@@ -43,7 +43,7 @@ class BookingRequestTest extends TestCase
             'phone' => '8 900 123-45-67',
             'comment' => 'День рождения Анны',
             'consent' => true,
-        ])->assertSessionHasNoErrors()->assertSessionHas('bookingRequestSent', true);
+        ])->assertSessionHasNoErrors()->assertSessionHas('bookingRequestSent', fn ($id) => $id === ContactRequest::query()->sole()->id);
 
         $request = ContactRequest::query()->sole();
         $this->assertNull($request->customer_id);
