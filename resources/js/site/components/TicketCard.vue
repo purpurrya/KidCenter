@@ -26,7 +26,7 @@ const bookingUrl = computed(() => props.tariff.bookingUrl ?? usePage().props.lay
         <div class="ticket__stub">
             <span class="ticket__perforation" aria-hidden="true"></span>
             <a v-if="bookingUrl" class="ticket__action" :href="bookingUrl" target="_blank" rel="noopener">
-                <span>Выбрать дату</span>
+                <span>Купить билет</span>
                 <span class="round-arrow"><UiIcon name="arrow" /></span>
             </a>
             <button v-else type="button" class="ticket__action" @click="book(tariff, 'ticket')">
