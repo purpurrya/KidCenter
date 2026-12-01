@@ -160,6 +160,14 @@ const childBirthday = computed({
         birthdayText.value = value ? value.split('-').reverse().join('.') : '';
     },
 });
+
+function onBirthdayInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/\D/g, '').slice(0, 8);
+    const value = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('.');
+    birthdayText.value = value;
+    input.value = value;
+}
 const formError = ref('');
 const saving = ref(false);
 const notice = ref('');
@@ -470,13 +478,14 @@ function setDialogOpen(value: boolean) {
                 ><span>Дата рождения</span
                 ><span class="account-date-control"
                     ><UiInput
-                        v-model="birthdayText"
+                        :model-value="birthdayText"
                         type="text"
                         name="birthday"
                         inputmode="numeric"
                         placeholder="ДД.ММ.ГГГГ"
                         maxlength="10"
-                        required /><AccountIcon name="calendar" /><UiInput
+                        required
+                        @input="onBirthdayInput" /><AccountIcon name="calendar" /><UiInput
                         v-model="childBirthday"
                         class="account-date-native"
                         type="date"
