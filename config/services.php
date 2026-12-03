@@ -23,6 +23,8 @@ return [
         'url' => env('LIME_API_URL', 'https://admin.lime-it.ru'),
         'token' => env('LIME_API_TOKEN', ''),
         'installation_id' => (int) env('LIME_INSTALLATION_ID', 0),
+        'shop_url' => env('LIME_SHOP_URL', env('LIME_API_URL', 'https://admin.lime-it.ru')),
+        'integration_id' => (int) env('LIME_INTEGRATION_ID', 0),
     ],
 
     'max' => [

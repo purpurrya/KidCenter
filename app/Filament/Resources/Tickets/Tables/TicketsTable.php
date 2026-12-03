@@ -20,7 +20,7 @@ class TicketsTable
             ->columns([
                 TextColumn::make('title')->label('Название')->description(fn ($record) => $record->days),
                 TextColumn::make('price')->label('Цена')->money('RUB', decimalPlaces: 0),
-                IconColumn::make('booking_url')->label('Lime')->boolean()->state(fn ($record) => filled($record->booking_url)),
+                IconColumn::make('booking_url')->label('Lime')->boolean()->state(fn ($record) => filled($record->booking_url) || $record->lime_good_type_id !== null),
                 IconColumn::make('is_published')->label('Опубликован')->boolean(),
             ])
             ->recordActions([

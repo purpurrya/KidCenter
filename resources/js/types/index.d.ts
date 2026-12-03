@@ -101,7 +101,12 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             layout: Layout;
             showNewsNavigation: boolean;
-            customer: { phone: string; name: string | null; children: { id: number; name: string }[] } | null;
+            customer: {
+                phone: string;
+                name: string | null;
+                email: string | null;
+                children: { id: number; name: string }[];
+            } | null;
             flash: {
                 contactRequestSent: boolean;
                 loginCodeSent: string | null;

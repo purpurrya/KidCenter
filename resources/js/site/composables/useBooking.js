@@ -2,6 +2,11 @@ import { usePage } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 const offer = ref(null);
+const ticketPurchase = ref(null);
+
+export function useTicketPurchase() {
+    return ticketPurchase;
+}
 
 export function useBookingOffer() {
     return offer;

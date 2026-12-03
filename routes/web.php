@@ -14,6 +14,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SectionController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\TicketOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -39,6 +40,17 @@ Route::post('/contact-requests', ContactRequestController::class)
 Route::post('/booking-requests', BookingRequestController::class)
     ->middleware('throttle:contact-requests')
     ->name('booking-requests.store');
+
+Route::post('/ticket-orders', [TicketOrderController::class, 'store'])
+    ->middleware('throttle:contact-requests')
+    ->name('ticket-orders.store');
+Route::get('/ticket-orders/{publicId}', [TicketOrderController::class, 'show'])
+    ->whereUuid('publicId')
+    ->name('ticket-orders.show');
+Route::post('/ticket-orders/{publicId}/pay', [TicketOrderController::class, 'pay'])
+    ->whereUuid('publicId')
+    ->middleware('throttle:contact-requests')
+    ->name('ticket-orders.pay');
 
 Route::middleware('throttle:login-codes')->group(function (): void {
     Route::post('/account/code', [LoginController::class, 'code'])->name('account.code');

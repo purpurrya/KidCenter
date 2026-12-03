@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property list<string> $features
  * @property TicketStyle $style
  * @property ?string $booking_url
+ * @property ?int $lime_good_type_id
  */
 #[Guarded(['id'])]
 class Ticket extends Model
@@ -27,6 +28,7 @@ class Ticket extends Model
     {
         return [
             'price' => 'integer',
+            'lime_good_type_id' => 'integer',
             'features' => 'array',
             'style' => TicketStyle::class,
             'is_published' => 'boolean',

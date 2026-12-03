@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Integrations\Lime\LimeShopClient;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,6 +23,8 @@ class TicketResource extends JsonResource
             'unit' => $this->unit,
             'features' => $this->features,
             'bookingUrl' => $this->booking_url,
+            'amount' => $this->price,
+            'onlinePurchase' => $this->lime_good_type_id !== null && app(LimeShopClient::class)->isConfigured(),
         ];
     }
 }

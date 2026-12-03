@@ -42,6 +42,7 @@ class HandleInertiaRequests extends Middleware
         return [
             'phone' => $customer->phone,
             'name' => $customer->name,
+            'email' => $customer->email,
             'children' => $customer->children->map(fn (Child $child) => ['id' => $child->id, 'name' => $child->name])->values()->all(),
         ];
     }
